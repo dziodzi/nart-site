@@ -233,13 +233,14 @@ a:hover .bar { transform: rotate(-62deg); }
 .room-description { grid-row: 2; max-width: 58ch; }
 .room-note { grid-row: 3; margin-top: 8px; color: var(--grey); font-size: 14px; }
 .room-empty { grid-row: 4; align-self: start; margin-top: 14px; }
-.room-list { grid-row: 4; align-self: start; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); grid-auto-rows: 10rem; gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
-.room-list li { display: flex; flex-direction: column; min-inline-size: 0; padding: 16px; background: #e4e0d7; }
+.room-list { --room-card-inset: 16px; grid-row: 4; align-self: start; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); grid-auto-rows: 12rem; gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
+.room-list li { position: relative; min-inline-size: 0; padding: var(--room-card-inset); padding-block-end: 4rem; background: #e4e0d7; }
 .room-list .room-card--occupied { background: #e7e4dc; color: #635f58; }
 .room-list h4 { margin: 0; font: 800 24px/1.1 var(--f-cond); }
 .room-list li p { margin-top: 6px; }
-.room-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: auto; padding-top: 12px; }
+.room-links { position: absolute; inset-inline: var(--room-card-inset); inset-block-end: var(--room-card-inset); display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; line-height: 1.25; }
 .room-links a { font-weight: 600; text-underline-offset: 3px; }
+.room-links a[href="#territoriya"] { order: 1; white-space: nowrap; }
 
 /* ---------- Доступ и охрана ---------- */
 .site-rules {
@@ -408,8 +409,7 @@ a:hover .bar { transform: rotate(-62deg); }
   .estate__aside { padding-top: 10px; text-align: center; }
   .hero__intro { margin-inline: auto; }
   .estate__index { text-align: left; }
-  .room-list { gap: 8px; }
-  .room-list li { padding: 12px; }
+  .room-list { --room-card-inset: 12px; gap: 8px; }
   .rules { grid-template-columns: 1fr; }
   .contact h3, .contact__direct { text-align: center; }
   .contact__direct { justify-items: center; }
