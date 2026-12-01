@@ -855,16 +855,19 @@
     <div class="filter" hidden role="group" aria-label="Тип помещения">
       <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Склад" data-description="Подойдут для хранения, сортировки и сборки заказов. Грузовик может подъехать прямо к воротам.">Склады</button>
       <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Офис" data-description="Можно снять небольшой кабинет или целый этаж рядом со складом или цехом.">Офисы</button>
-      <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Производство" data-description="Цеха и мастерские для технического и пищевого производства.">Производство</button>
+      <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Производство" data-description="Сдаём цеха и мастерские для технического и пищевого производства. Условия для оборудования обсудим при просмотре.">Производство</button>
       <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Свободная" data-description="Под шоурум, кафе или мастерскую. Если нужна перепланировка, обсудим её до заключения договора.">Свободная планировка</button>
     </div>
-    <div class="room-results" id="room-results" hidden>
-      <h3 id="room-results-title"></h3>
-      <p id="room-results-description"></p>
-      <p id="room-results-note" hidden>Площади и статусы приведены для примера. Фактическое наличие уточняйте у отдела аренды.</p>
-      <ul class="room-list" id="room-list"></ul>
-      <p id="room-empty" hidden>По этому типу пока нет опубликованных вариантов. Позвоните в отдел аренды: <a href="tel:+79819845555">+7 981 984-55-55</a>.</p>
-    </div>
+    <div class="room-results" id="room-results" hidden></div>
+    <template id="room-panel-template">
+      <section class="room-panel" inert>
+        <h3></h3>
+        <p class="room-description"></p>
+        <p class="room-note" hidden>Площади и статусы приведены для примера. Фактическое наличие уточняйте у отдела аренды.</p>
+        <ul class="room-list"></ul>
+        <p class="room-empty" hidden>По этому типу пока нет опубликованных вариантов. Позвоните в отдел аренды: <a href="tel:+79819845555">+7 981 984-55-55</a>.</p>
+      </section>
+    </template>
     <p class="visually-hidden" id="freeStatus" role="status"></p>
     <noscript><p>Для подбора по типу включите JavaScript.</p></noscript>
   </div>

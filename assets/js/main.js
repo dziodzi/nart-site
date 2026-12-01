@@ -196,20 +196,21 @@
   var catalog = D.free.concat(occupiedRooms);
   var filters = $$('.filter button');
   var results = $('#room-results');
-  var resultTitle = $('#room-results-title');
-  var roomList = $('#room-list');
+  var panelTemplate = $('#room-panel-template');
 
-  var resultDescription = $('#room-results-description');
-
-  function renderRooms(filter, announce) {
-    var type = filter.dataset.f;
-    var list = catalog.filter(function (room) { return room.type === type; });
-    filters.forEach(function (button) { button.setAttribute('aria-pressed', String(button === filter)); });
-    resultTitle.textContent = filter.textContent;
-    resultDescription.textContent = filter.dataset.description;
-    $('#room-results-note').hidden = !demoOffers || !list.length;
-    $('#room-empty').hidden = list.length > 0;
-    roomList.replaceChildren();
+  function buildRoomPanel(filter, index) {
+    var list = catalog.filter(function (room) { return room.type === filter.dataset.f; });
+    var panel = panelTemplate.content.firstElementChild.cloneNode(true);
+    var title = $('h3', panel);
+    panel.id = 'room-panel-' + index;
+    title.id = panel.id + '-title';
+    panel.setAttribute('aria-labelledby', title.id);
+    filter.setAttribute('aria-controls', panel.id);
+    title.textContent = filter.textContent;
+    $('.room-description', panel).textContent = filter.dataset.description;
+    $('.room-note', panel).hidden = !demoOffers || !list.length;
+    $('.room-empty', panel).hidden = list.length > 0;
+    var roomList = $('.room-list', panel);
     list.forEach(function (room) {
       var building = buildingData.find(function (item) { return item.key === String(room.building); });
       var label = building ? building.label : 'Корпус ' + room.building;
@@ -246,15 +247,27 @@
       links.appendChild(inquiry);
       item.appendChild(links);
     });
-    results.hidden = false;
-    if (announce) $('#freeStatus').textContent = filter.textContent + '. Вариантов в списке: ' + list.length;
+    results.appendChild(panel);
+    return { filter: filter, panel: panel, count: list.length };
   }
 
-  $('.filter').hidden = false;
-  filters.forEach(function (button) {
-    button.addEventListener('click', function () { renderRooms(button, true); });
+  var roomPanels = filters.map(buildRoomPanel);
+  function showRoomPanel(selected, announce) {
+    roomPanels.forEach(function (entry) {
+      var active = entry === selected;
+      entry.filter.setAttribute('aria-pressed', String(active));
+      entry.panel.inert = !active;
+      entry.panel.classList.toggle('is-current', active);
+    });
+    if (announce) $('#freeStatus').textContent = selected.filter.textContent + '. Вариантов в списке: ' + selected.count;
+  }
+
+  roomPanels.forEach(function (entry) {
+    entry.filter.addEventListener('click', function () { showRoomPanel(entry, true); });
   });
-  renderRooms(filters[0], false);
+  showRoomPanel(roomPanels[0], false);
+  $('.filter').hidden = false;
+  results.hidden = false;
 
   /* ---------- Резиденты ---------- */
   if (!demoOffers && D.residents.length) {
