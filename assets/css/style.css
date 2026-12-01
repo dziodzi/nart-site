@@ -367,9 +367,10 @@ a:hover .bar { transform: rotate(-62deg); }
   .pass { width: min(100%, 290px); }
 }
 @media (min-width: 701px) and (max-width: 1050px) {
-  .site-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "entry pass" "booking booking" "video video"; grid-template-rows: auto; }
+  .site-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "entry pass" "video video" "booking booking"; grid-template-rows: auto; }
   #video { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; align-items: start; }
   .cctv__demo { grid-row: span 3; margin-bottom: 0; }
+  .contact__direct .links { justify-content: center; }
 }
 @media (max-width: 700px) {
   body { font-size: 16px; }

@@ -73,6 +73,7 @@
   var plan = $('#plan');
   var desktopPlanFrame = plan.getAttribute('viewBox');
   var mobileLayout = window.matchMedia('(max-width: 700px)');
+  var midWidthLayout = window.matchMedia('(min-width: 701px) and (max-width: 1050px)');
   var booking = $('#svyaz');
   var video = $('#video');
   var visit = $('.visit');
@@ -84,13 +85,14 @@
 
   function updateResponsiveLayout() {
     plan.setAttribute('viewBox', mobileLayout.matches ? '-412 -480 866 548' : desktopPlanFrame);
+    if (mobileLayout.matches || midWidthLayout.matches) video.after(booking);
+    else video.before(booking);
+
     if (mobileLayout.matches) {
-      video.after(booking);
       visitNext.before(visit);
       contactDirect.prepend(contactChannels);
       booking.setAttribute('aria-labelledby', 'svyaz-h');
     } else {
-      video.before(booking);
       bookingDetails.before(visit);
       visitButton.before(contactChannels);
       booking.setAttribute('aria-labelledby', 'visit-h');
@@ -99,6 +101,7 @@
 
   updateResponsiveLayout();
   mobileLayout.addEventListener('change', updateResponsiveLayout);
+  midWidthLayout.addEventListener('change', updateResponsiveLayout);
   var mapBuildings = $$('.building', plan);
   var buildingSelect = $('#building-select');
   var buildingInfo = $('#mapInfo');
