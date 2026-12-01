@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>НАРТ — бренд</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .bk { padding: clamp(48px, 7vw, 96px) var(--pad); border-bottom: var(--rule); }
+    .bk__h { display: grid; grid-template-columns: minmax(160px, 1fr) 3fr; gap: clamp(20px, 3vw, 48px); margin-bottom: 40px; align-items: baseline; }
+    .bk__h h2 { font: 900 clamp(36px, 5vw, 72px)/.95 var(--f-cond); text-transform: uppercase; }
+    .bk__h p.n { font: 400 13px var(--f-mono); color: var(--grey); }
+    .bk__txt { max-width: 62ch; font-size: 18px; margin-left: calc((100% - 0px) * 0); }
+    .indent { display: grid; grid-template-columns: minmax(160px, 1fr) 3fr; gap: clamp(20px, 3vw, 48px); }
+    .indent > * { grid-column: 2; }
+    .cover { background: var(--ink); color: var(--paper); padding: clamp(40px, 6vw, 80px) var(--pad); }
+    .cover svg { width: 100%; height: auto; aspect-ratio: 60 / 22; color: var(--paper); }
+    .cover p { font: 400 13px var(--f-mono); text-transform: uppercase; margin-top: 24px; color: rgba(238,236,231,.6); }
+    .story { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--ink); border: var(--rule); }
+    .story figure { margin: 0; background: var(--paper); padding: 24px; display: grid; gap: 16px; }
+    .story svg { width: auto; height: clamp(120px, 14vw, 200px); }
+    .story figcaption { font-size: 15px; }
+    .story figcaption b { display: block; font: 800 20px var(--f-cond); text-transform: uppercase; }
+    .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .tile { aspect-ratio: 16 / 8; display: grid; place-items: center; position: relative; padding: 32px; }
+    .tile svg { width: 64%; height: auto; aspect-ratio: 60 / 22; }
+    .tile.sq svg { width: auto; height: 62%; aspect-ratio: 18 / 22; }
+    .tile span { position: absolute; left: 14px; bottom: 10px; font: 400 11px var(--f-mono); text-transform: uppercase; opacity: .6; }
+    .t-paper { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+    .t-ink { background: var(--ink); color: var(--paper); }
+    .t-red { background: var(--red); color: var(--white); }
+    .t-white { background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+    .colors { display: grid; grid-template-columns: 2fr 2fr 1fr 1fr 1fr; border: var(--rule); }
+    .col { min-height: 220px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; border-right: var(--rule); }
+    .col:last-child { border-right: 0; }
+    .col b { font: 900 26px var(--f-cond); text-transform: uppercase; }
+    .col span { font: 400 12px/1.6 var(--f-mono); }
+    .fonts { border-top: var(--rule); }
+    .font { display: grid; grid-template-columns: minmax(160px, 1fr) 3fr; gap: clamp(20px, 3vw, 48px); padding: 24px 0; border-bottom: var(--rule); align-items: baseline; }
+    .font p:first-child { font: 400 12px/1.6 var(--f-mono); color: var(--grey); text-transform: uppercase; }
+    .rules2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border: var(--rule); }
+    .rules2 div { padding: 20px; border-bottom: var(--rule); }
+    .rules2 div:nth-child(odd) { border-right: var(--rule); }
+    .rules2 div:nth-last-child(-n+2) { border-bottom: 0; }
+    .rules2 h3 { font: 800 22px var(--f-cond); text-transform: uppercase; margin-bottom: 6px; }
+    .rules2 h3 em { font-style: normal; color: var(--red); }
+    .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .app { border: var(--rule); padding: 24px; display: grid; gap: 16px; align-content: start; background: var(--white); }
+    .app h3 { font: 800 22px var(--f-cond); text-transform: uppercase; }
+    .vest { height: 160px; background: #262626; position: relative; display: grid; place-items: center; }
+    .vest::before, .vest::after { content: ""; position: absolute; left: 0; right: 0; height: 14px; background: repeating-linear-gradient(90deg, #d9d9d9 0 10px, #9a9a9a 10px 20px); }
+    .vest::before { top: 36px; } .vest::after { bottom: 36px; }
+    .vest svg { width: 46%; height: auto; aspect-ratio: 60 / 22; color: var(--paper); position: relative; z-index: 1; }
+    .gatebar { height: 160px; background: var(--paper); position: relative; }
+    .gatebar i { position: absolute; left: 10%; bottom: 30px; width: 18px; height: 90px; background: var(--ink); }
+    .gatebar b { position: absolute; left: calc(10% + 18px); bottom: 92px; width: 75%; height: 16px; background: repeating-linear-gradient(90deg, var(--red) 0 24px, var(--white) 24px 48px); box-shadow: inset 0 0 0 2px var(--ink); }
+    .gatebar span { position: absolute; left: calc(10% + 40%); bottom: 112px; background: var(--white); border: 2px solid var(--ink); padding: 4px 8px; font: 900 18px var(--f-cond); }
+    .truck { height: 160px; background: var(--white); position: relative; overflow: hidden; }
+    .truck div { position: absolute; left: 6%; right: 6%; top: 30px; height: 90px; background: var(--paper); border: 2px solid var(--ink); display: grid; place-items: center; }
+    .truck div svg { width: 40%; height: auto; aspect-ratio: 60 / 22; }
+    .truck div::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: repeating-linear-gradient(-45deg, var(--red) 0 8px, var(--white) 8px 16px); }
+    .truck::after { content: ""; position: absolute; left: 14%; bottom: 14px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); box-shadow: 160px 0 0 var(--ink); }
+    @media (max-width: 900px) {
+      .story, .apps { grid-template-columns: 1fr; }
+      .tiles { grid-template-columns: 1fr; }
+      .colors { grid-template-columns: 1fr 1fr; }
+      .col { border-bottom: var(--rule); min-height: 140px; }
+      .bk__h, .indent, .font { grid-template-columns: 1fr; }
+      .indent > * { grid-column: 1; }
+      .rules2 { grid-template-columns: 1fr; }
+      .rules2 div { border-right: 0 !important; border-bottom: var(--rule) !important; }
+    }
+  </style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="stripes" width="3.2" height="5.2" patternUnits="userSpaceOnUse" patternTransform="translate(4.2 7.4) skewX(-30)">
+      <rect width="1.6" height="5.2" fill="#E1251B"/>
+    </pattern>
+  </defs>
+  <symbol id="mark" viewBox="-1 -1 18 22">
+    <path fill="currentColor" d="M0 0H4.2V20H0Z M11.8 0H16V20H11.8Z"/>
+    <g class="bar"><rect x="4.2" y="7.4" width="7.6" height="5.2" fill="#fff"/><rect x="4.2" y="7.4" width="7.6" height="5.2" fill="url(#stripes)"/></g>
+  </symbol>
+  <symbol id="logo" viewBox="-1 -1 60 22">
+    <use href="#mark" x="-1" y="-1" width="18" height="22"/>
+    <g fill="currentColor" fill-rule="evenodd">
+      <path transform="translate(18 0)" d="M0 20L3.2 0H8.8L12 20H7.9L7.4 16.2H4.6L4.1 20ZM4.9 12.6H7.1L6.3 5H5.7Z"/>
+      <path transform="translate(32 0)" d="M0 0H8Q12 0 12 4.4V7.8Q12 12.2 8 12.2H4.2V20H0ZM4.2 3.8H7Q7.8 3.8 7.8 4.8V7.2Q7.8 8.4 7 8.4H4.2Z"/>
+      <path transform="translate(46 0)" d="M0 0H12V4H8.1V20H3.9V4H0Z"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="top">
+  <a class="top__logo" href="../index.html" aria-label="На сайт"><svg viewBox="-1 -1 60 22"><use href="#logo"/></svg></a>
+  <nav class="top__nav"><a href="#idea">Идея</a><a href="#logo-s">Логотип</a><a href="#color">Цвет</a><a href="#type">Шрифты</a><a href="#voice">Голос</a><a href="#apps">Носители</a></nav>
+  <a class="top__tel" href="../index.html">На сайт →</a>
+</header>
+
+<section class="cover">
+  <svg class="biglogo" viewBox="-1 -1 60 22" aria-label="НАРТ"><use href="#logo"/></svg>
+  <p>Айдентика «Шлагбаум» · версия 1.0 · 2026</p>
+</section>
+
+<section class="bk" id="idea">
+  <div class="bk__h"><p class="n">01</p><h2>Идея</h2></div>
+  <div class="indent">
+    <p class="bk__txt">НАРТ — не бизнес-центр и не склад в чистом поле. Это <b>своя закрытая территория</b>: въезд через КПП, охрана, камеры, понятные правила. Самый узнаваемый предмет такой территории — шлагбаум. Он и стал перекладиной буквы «Н».</p>
+  </div>
+  <div class="indent" style="margin-top:32px">
+    <div class="story">
+      <figure>
+        <svg viewBox="-2 -2 20 24"><path fill="#111" d="M0 0H4.2V20H0Z M11.8 0H16V20H11.8Z"/><rect x="4.2" y="7.4" width="7.6" height="5.2" fill="#111"/></svg>
+        <figcaption><b>Буква «Н»</b>Две стойки и перекладина.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="-2 -2 20 24"><path fill="#111" d="M0 0H4.2V20H0Z M11.8 0H16V20H11.8Z"/><rect x="4.2" y="7.4" width="7.6" height="5.2" fill="url(#stripes)" stroke="#E1251B" stroke-width=".3"/></svg>
+        <figcaption><b>Шлагбаум</b>Перекладина — красно-белая стрела КПП.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="-2 -2 20 24"><path fill="#111" d="M0 0H4.2V20H0Z M11.8 0H16V20H11.8Z"/><g transform="rotate(-62 4.2 10)"><rect x="4.2" y="7.4" width="7.6" height="5.2" fill="#fff"/><rect x="4.2" y="7.4" width="7.6" height="5.2" fill="url(#stripes)"/></g></svg>
+        <figcaption><b>Въезд открыт</b>В цифровых носителях стрела поднимается — при загрузке сайта и наведении.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="bk" id="logo-s">
+  <div class="bk__h"><p class="n">02</p><h2>Логотип</h2></div>
+  <div class="tiles">
+    <div class="tile t-paper"><svg viewBox="-1 -1 60 22"><use href="#logo"/></svg><span>Основной · logo-color.svg</span></div>
+    <div class="tile t-ink"><svg viewBox="-1 -1 60 22"><use href="#logo"/></svg><span>На тёмном · logo-inverse.svg</span></div>
+    <div class="tile t-white sq"><svg viewBox="-1 -1 18 22"><use href="#mark"/></svg><span>Знак · mark-color.svg</span></div>
+    <div class="tile t-red sq"><img src="../assets/img/favicon.svg" alt="" style="width:auto;height:62%"><span>Иконка, аватар · favicon.svg</span></div>
+  </div>
+  <div class="indent" style="margin-top:32px">
+    <div class="rules2">
+      <div><h3>Охранное поле</h3><p>Ширина стойки «Н» со всех сторон.</p></div>
+      <div><h3>Минимальный размер</h3><p>Логотип — 80 px / 18 мм в ширину. Знак — 16 px / 5 мм.</p></div>
+      <div><h3><em>Нельзя</em> перекрашивать стрелу</h3><p>Только красный с белым. В одноцветной печати — штрихи цветом логотипа (файлы mono).</p></div>
+      <div><h3><em>Нельзя</em> заменять буквы шрифтом</h3><p>Буквы нарисованы вручную. Используйте только SVG-файлы из <code>assets/img/</code>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bk" id="color">
+  <div class="bk__h"><p class="n">03</p><h2>Цвет</h2></div>
+  <div class="colors">
+    <div class="col" style="background:#EEECE7"><b>Бумага</b><span>#EEECE7<br>RGB 238 236 231<br>Основной фон</span></div>
+    <div class="col" style="background:#111;color:#EEECE7"><b>Асфальт</b><span>#111111<br>RGB 17 17 17<br>Текст, линии 2 px</span></div>
+    <div class="col" style="background:#E1251B;color:#fff"><b>Стрела</b><span>#E1251B<br>Pantone 485 C<br>Акцент</span></div>
+    <div class="col" style="background:#fff"><b>Белый</b><span>#FFFFFF<br>Полосы стрелы</span></div>
+    <div class="col" style="background:#1C3F94;color:#fff"><b>Табличка</b><span>#1C3F94<br>Только адресная табличка</span></div>
+  </div>
+  <div class="indent" style="margin-top:24px"><p class="bk__txt">Никаких градиентов, теней и скруглённых карточек. Плоские плоскости, чёрные линии 2&nbsp;px, красный — только там, где нужно остановить взгляд: стрела, телефон, вопросительный знак, кнопка.</p></div>
+  <div class="tape" style="margin-top:32px"></div>
+</section>
+
+<section class="bk" id="type">
+  <div class="bk__h"><p class="n">04</p><h2>Шрифты</h2></div>
+  <div class="fonts">
+    <div class="font"><p>Заголовки<br>Fira Sans Extra Condensed<br>800–900, капс</p><p style="font:900 clamp(40px,6vw,88px)/.9 var(--f-cond);text-transform:uppercase">Склады, офисы, производство</p></div>
+    <div class="font"><p>Текст<br>Golos Text 400–600</p><p style="font:500 22px/1.35 var(--f-text);max-width:40ch">Своя территория для бизнеса на Софийской, 60. Сдаём склады, офисы и производственные помещения — без посредников.</p></div>
+    <div class="font"><p>Служебный<br>PT Mono</p><p style="font:400 18px var(--f-mono)">CAM 01 · КПП · 17.10.2026 · ПРОПУСК № 18317</p></div>
+  </div>
+  <div class="indent" style="margin-top:20px"><p class="bk__txt" style="font-size:15px;color:var(--grey)">Все три шрифта бесплатные (лицензия OFL), с кириллицей, хранятся в проекте — сайт не обращается к Google.</p></div>
+</section>
+
+<section class="bk" id="voice">
+  <div class="bk__h"><p class="n">05</p><h2>Голос</h2></div>
+  <div class="indent">
+    <p class="bk__txt">Сайт и реклама разговаривают с клиентом вопросами — теми, что он задаёт сам: <b>Кто вы? Что сдаёте? Чем отличаетесь? Как связаться?</b> Ответ — короткий и конкретный, как у собственника, а не у агентства.</p>
+  </div>
+  <div class="indent" style="margin-top:24px">
+    <div class="rules2">
+      <div><h3>Так</h3><p>«Въезд платный. Поэтому на территории порядок».</p></div>
+      <div><h3><em>Не так</em></h3><p><s>«Инновационное многофункциональное пространство новых решений для вашего бизнеса»</s></p></div>
+      <div><h3>Так</h3><p>«Склад 640 м², корпус Б, ворота на уровне земли».</p></div>
+      <div><h3><em>Не так</em></h3><p><s>«Широкий выбор помещений под любые задачи»</s></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bk" id="apps">
+  <div class="bk__h"><p class="n">06</p><h2>Носители</h2></div>
+  <div class="apps">
+    <div class="app"><div class="gatebar"><i></i><b></b><span>НАРТ · КПП</span></div><h3>Шлагбаум на въезде</h3><p>Главный носитель бренда — сама стрела КПП в фирменной раскраске и табличка на ней.</p></div>
+    <div class="app"><div class="vest"><svg viewBox="-1 -1 60 22"><use href="#logo"/></svg></div><h3>Форма охраны</h3><p>Чёрная куртка, светоотражающие полосы, белый логотип на спине.</p></div>
+    <div class="app"><div class="truck"><div><svg viewBox="-1 -1 60 22"><use href="#logo"/></svg></div></div><h3>Фасады и транспорт</h3><p>Логотип на бумажном фоне, полоса-стрела вдоль низа фасада, ворот или борта.</p></div>
+  </div>
+  <div class="indent" style="margin-top:24px"><p class="bk__txt">На сайте: билет разового въезда, пропуск на осмотр вместо формы заявки, табло резидентов, «камеры» территории — всё это продолжение одной идеи въезда на территорию.</p></div>
+</section>
+
+<footer class="foot">
+  <div class="tape tape--thin" aria-hidden="true"></div>
+  <div class="foot__in">
+    <svg class="foot__logo" viewBox="-1 -1 60 22" aria-label="НАРТ"><use href="#logo"/></svg>
+    <p>Файлы логотипа — <code>assets/img/</code>. Цвета и шрифты — <code>assets/css/style.css</code>, <code>assets/fonts/</code>.</p>
+  </div>
+</footer>
+</body>
+</html>
