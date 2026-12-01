@@ -218,7 +218,13 @@
       var occupied = Boolean(room.resident);
       if (occupied) item.className = 'room-card--occupied';
       var title = document.createElement('h4');
-      title.textContent = [room.unit, fmt(room.area) + ' м²'].filter(Boolean).join(' · ');
+      title.textContent = fmt(room.area) + ' м²';
+      if (room.unit) {
+        var unit = document.createElement('span');
+        unit.className = 'room-unit';
+        unit.textContent = '№ ' + room.unit;
+        title.appendChild(unit);
+      }
       var status = document.createElement('p');
       status.className = 'room-status';
       status.textContent = label + ' · ' + (occupied ? 'Занято' : 'Свободно');

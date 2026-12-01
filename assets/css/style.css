@@ -215,28 +215,29 @@ a:hover .bar { transform: rotate(-62deg); }
   padding: 8px;
   border: 0;
   background: #f7f5ef;
-  font: 800 clamp(18px, 1.65vw, 23px)/1.12 var(--f-cond);
+  font: 600 clamp(14px, 1.45vw, 17px)/1.25 var(--f-text);
   cursor: pointer;
 }
 .filter button:hover { background: #e4e0d7; }
 .filter button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .filter button:focus-visible { outline-offset: -3px; }
 .free { min-width: 0; padding: 20px; background: #e4e0d7; border-top: 4px solid var(--red); }
-.free h3 { margin-bottom: 10px; font: 800 clamp(26px, 2.5vw, 38px)/1.08 var(--f-cond); }
+.free h3 { margin-bottom: 10px; font: 600 clamp(22px, 2vw, 30px)/1.18 var(--f-text); }
 .free__contacts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; }
 .free__contacts a { font-weight: 600; text-underline-offset: 3px; }
 .free__fallback { max-width: 58ch; }
 .room-results { display: grid; grid-template: "title" auto "description" auto "note" auto "list" auto / minmax(0, 1fr); min-width: 0; padding-top: 16px; }
 .room-panel { display: grid; grid-area: title-start / 1 / list-end / -1; grid-template-rows: subgrid; min-width: 0; visibility: hidden; }
 .room-panel.is-current { visibility: visible; }
-.room-panel h3 { grid-row: 1; margin-bottom: 8px; font: 800 clamp(28px, 3vw, 42px)/1.08 var(--f-cond); }
+.room-panel h3 { grid-row: 1; margin-bottom: 8px; font: 600 clamp(22px, 2.2vw, 32px)/1.18 var(--f-text); }
 .room-description { grid-row: 2; max-width: 58ch; }
 .room-note { grid-row: 3; margin-top: 8px; color: var(--grey); font-size: 14px; }
 .room-empty { grid-row: 4; align-self: start; margin-top: 14px; }
 .room-list { --room-card-inset: 16px; grid-row: 4; align-self: start; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); grid-auto-rows: 12rem; gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
 .room-list li { position: relative; min-inline-size: 0; padding: var(--room-card-inset); padding-block-end: 4rem; background: #e4e0d7; }
 .room-list .room-card--occupied { background: #e7e4dc; color: #635f58; }
-.room-list h4 { margin: 0; font: 800 24px/1.1 var(--f-cond); }
+.room-list h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; font: 600 21px/1.2 var(--f-text); }
+.room-unit { font: 400 13px/1.2 var(--f-mono); color: var(--grey); }
 .room-list li p { margin-top: 6px; }
 .room-links { position: absolute; inset-inline: var(--room-card-inset); inset-block-end: var(--room-card-inset); display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; line-height: 1.25; }
 .room-links a { font-weight: 600; text-underline-offset: 3px; }
@@ -293,10 +294,10 @@ a:hover .bar { transform: rotate(-62deg); }
 .rules div { padding: 16px 16px 16px 0; border-bottom: 1px solid rgba(17,17,17,.2); }
 .rules dt { font: 800 20px var(--f-cond); text-transform: uppercase; }
 .rules dd { margin: 4px 0 0; color: #3a3935; font-size: 16px; }
-.link { font: 800 20px var(--f-cond); text-transform: uppercase; text-decoration: none; border-bottom: 3px solid var(--red); justify-self: start; }
+.link { font: 600 16px/1.4 var(--f-text); text-decoration: none; border-bottom: 2px solid var(--red); justify-self: start; }
 .link:hover { color: var(--red); }
 
-.btn { align-self: flex-start; background: var(--action); color: var(--white); text-decoration: none; font: 800 22px/1 var(--f-cond); text-transform: uppercase; padding: 18px 26px; letter-spacing: .02em; }
+.btn { align-self: flex-start; background: var(--action); color: var(--white); text-decoration: none; font: 600 16px/1.25 var(--f-text); padding: 14px 22px; }
 .btn:hover { background: var(--ink); color: var(--white); }
 
 /* ---------- Резиденты: табло ---------- */
