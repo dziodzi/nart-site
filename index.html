@@ -848,51 +848,32 @@
     <h2 id="chto-h" class="sec__a">Помещения в аренду</h2>
   </div>
 
-  <ol class="offer">
-    <li data-type="Склад">
-      <h3>Склады</h3>
-      <p>Подойдут для хранения, сортировки и сборки заказов. Грузовик может подъехать прямо к воротам.</p>
-      <span class="offer__free"></span>
-    </li>
-    <li data-type="Офис">
-      <h3>Офисы</h3>
-      <p>Можно снять небольшой кабинет или целый этаж рядом со складом или цехом.</p>
-      <span class="offer__free"></span>
-    </li>
-    <li data-type="Производство">
-      <h3>Производство</h3>
-      <p>Цеха и мастерские для технического и пищевого производства.</p>
-      <span class="offer__free"></span>
-    </li>
-    <li data-type="Свободная">
-      <h3>Свободная планировка</h3>
-      <p>Под шоурум, кафе или мастерскую. Если нужна перепланировка, обсудим её до заключения договора.</p>
-      <span class="offer__free"></span>
-    </li>
-  </ol>
-
-  <div class="free" id="free">
-    <div class="free__head"><h3>Подобрать помещение</h3></div>
+  <div class="room-picker" id="free">
     <div class="filter" hidden role="group" aria-label="Тип помещения">
-      <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Склад">Склады</button>
-      <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Офис">Офисы</button>
-      <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Производство">Производство</button>
-      <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Свободная">Свободная планировка</button>
+      <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Склад" data-description="Подойдут для хранения, сортировки и сборки заказов. Грузовик может подъехать прямо к воротам.">Склады</button>
+      <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Офис" data-description="Можно снять небольшой кабинет или целый этаж рядом со складом или цехом.">Офисы</button>
+      <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Производство" data-description="Цеха и мастерские для технического и пищевого производства.">Производство</button>
+      <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Свободная" data-description="Под шоурум, кафе или мастерскую. Если нужна перепланировка, обсудим её до заключения договора.">Свободная планировка</button>
     </div>
+    <div class="room-results" id="room-results" hidden>
+      <h3 id="room-results-title"></h3>
+      <p id="room-results-description"></p>
+      <p id="room-results-note" hidden>Площади, этажи и характеристики приведены для примера. Наличие уточняйте у отдела аренды.</p>
+      <ul class="room-list" id="room-list"></ul>
+      <p id="room-empty" hidden>По этому типу пока нет опубликованных вариантов. Позвоните в отдел аренды: <a href="tel:+79819845555">+7 981 984-55-55</a>.</p>
+    </div>
+    <p class="visually-hidden" id="freeStatus" role="status"></p>
+    <noscript><p>Для подбора по типу включите JavaScript.</p></noscript>
+  </div>
+
+  <aside class="free" aria-labelledby="rental-contact-title">
+    <h3 id="rental-contact-title">Отдел аренды</h3>
     <p class="free__fallback">Позвоните или напишите, чтобы уточнить наличие и стоимость.</p>
     <div class="free__contacts">
       <a href="tel:+79819845555">+7 981 984-55-55</a>
       <a href="mailto:info@nart.ru?subject=Аренда%20на%20Софийской%2C%2060">Написать по аренде</a>
     </div>
-    <noscript><p>Для подбора по типу включите JavaScript.</p></noscript>
-  </div>
-  <div class="room-results" id="room-results" hidden>
-    <h3 id="room-results-title" tabindex="-1"></h3>
-    <p id="room-results-note" hidden>Площади, этажи и характеристики приведены для примера. Наличие уточняйте у отдела аренды.</p>
-    <ul class="room-list" id="room-list"></ul>
-    <p id="room-empty" hidden>По этому типу пока нет опубликованных вариантов. Позвоните в отдел аренды: <a href="tel:+79819845555">+7 981 984-55-55</a>.</p>
-  </div>
-  <p class="visually-hidden" id="freeStatus" role="status"></p>
+  </aside>
 </section>
 
 <section class="sec diff" id="otlichie" aria-labelledby="diff-h">

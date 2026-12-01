@@ -151,11 +151,14 @@
   var resultTitle = $('#room-results-title');
   var roomList = $('#room-list');
 
-  function renderRooms(filter) {
+  var resultDescription = $('#room-results-description');
+
+  function renderRooms(filter, announce) {
     var type = filter.dataset.f;
     var list = D.free.filter(function (room) { return room.type === type; });
     filters.forEach(function (button) { button.setAttribute('aria-pressed', String(button === filter)); });
     resultTitle.textContent = filter.textContent;
+    resultDescription.textContent = filter.dataset.description;
     $('#room-results-note').hidden = !demoOffers || !list.length;
     $('#room-empty').hidden = list.length > 0;
     roomList.replaceChildren();
@@ -189,25 +192,14 @@
       roomList.appendChild(item);
     });
     results.hidden = false;
-    $('#freeStatus').textContent = 'Вариантов в списке: ' + list.length;
+    if (announce) $('#freeStatus').textContent = filter.textContent + '. Вариантов в списке: ' + list.length;
   }
 
   $('.filter').hidden = false;
   filters.forEach(function (button) {
-    button.addEventListener('click', function () { renderRooms(button); });
+    button.addEventListener('click', function () { renderRooms(button, true); });
   });
-  $$('.offer li[data-type]').forEach(function (item) {
-    var filter = filters.find(function (button) { return button.dataset.f === item.dataset.type; });
-    if (!filter) return;
-    var link = document.createElement('a');
-    link.href = '#room-results';
-    link.textContent = 'Посмотреть варианты';
-    link.addEventListener('click', function () {
-      renderRooms(filter);
-      resultTitle.focus({ preventScroll: true });
-    });
-    $('.offer__free', item).appendChild(link);
-  });
+  renderRooms(filters[0], false);
 
   /* ---------- Резиденты ---------- */
   if (!demoOffers && D.residents.length) {
