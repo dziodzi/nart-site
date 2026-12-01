@@ -214,16 +214,20 @@
       var building = buildingData.find(function (item) { return item.key === String(room.building); });
       var label = building ? building.label : 'Корпус ' + room.building;
       var item = document.createElement('li');
+      var occupied = Boolean(room.resident);
+      if (occupied) item.className = 'room-card--occupied';
       var title = document.createElement('h4');
       title.textContent = [room.unit, fmt(room.area) + ' м²'].filter(Boolean).join(' · ');
       var status = document.createElement('p');
       status.className = 'room-status';
-      var resident = residentsById.get(room.resident);
-      status.textContent = label + ' · ' + (resident ? 'Занято: ' + resident.name : 'Свободно');
+      status.textContent = label + ' · ' + (occupied ? 'Занято' : 'Свободно');
       item.append(title, status);
       var detail = document.createElement('p');
       detail.textContent = [room.floor ? 'Этаж ' + room.floor : '', room.note].filter(Boolean).join(' · ');
       if (detail.textContent) item.appendChild(detail);
+      roomList.appendChild(item);
+      if (occupied) return;
+
       var links = document.createElement('div');
       links.className = 'room-links';
       if (building) {
@@ -239,9 +243,8 @@
           'Аренда — ' + room.type + ', ' + label + ', ' + fmt(room.area) + ' м²'
       );
       inquiry.textContent = demoOffers ? 'Спросить о похожем' : 'Уточнить наличие';
-      if (!resident) links.appendChild(inquiry);
+      links.appendChild(inquiry);
       item.appendChild(links);
-      roomList.appendChild(item);
     });
     results.hidden = false;
     if (announce) $('#freeStatus').textContent = filter.textContent + '. Вариантов в списке: ' + list.length;

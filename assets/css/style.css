@@ -230,11 +230,12 @@ a:hover .bar { transform: rotate(-62deg); }
 .room-results h3 { margin-bottom: 8px; font: 800 clamp(28px, 3vw, 42px)/1.08 var(--f-cond); }
 .room-results > p { max-width: 58ch; }
 #room-results-note { margin-top: 8px; color: var(--grey); font-size: 14px; }
-.room-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
-.room-list li { padding: 16px; background: #e4e0d7; }
+.room-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); grid-auto-rows: 1fr; gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
+.room-list li { display: flex; flex-direction: column; min-block-size: 154px; padding: 16px; background: #e4e0d7; }
+.room-list .room-card--occupied { background: #e7e4dc; color: #635f58; }
 .room-list h4 { margin: 0; font: 800 24px/1.1 var(--f-cond); }
 .room-list li p { margin-top: 6px; }
-.room-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; }
+.room-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: auto; padding-top: 12px; }
 .room-links a { font-weight: 600; text-underline-offset: 3px; }
 
 /* ---------- Доступ и охрана ---------- */
