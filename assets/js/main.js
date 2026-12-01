@@ -109,6 +109,51 @@
   var buildingData = JSON.parse($('#building-data').textContent);
   buildingSelect.disabled = false;
 
+  var demoOffers = D.demo !== false;
+  var occupiedRooms = D.occupied || [];
+  var residentsById = new Map(D.residents.map(function (resident) { return [resident.id, resident]; }));
+
+  function renderBuildingResidents(buildingKey) {
+    var assignments = new Map();
+    occupiedRooms.forEach(function (room) {
+      var resident = residentsById.get(room.resident);
+      if (String(room.building) !== buildingKey || !resident) return;
+      if (!assignments.has(resident)) assignments.set(resident, []);
+      assignments.get(resident).push(room);
+    });
+    residentExample.hidden = !assignments.size;
+    $('#building-resident-note').hidden = !demoOffers;
+    var list = $('#building-residents');
+    list.replaceChildren();
+    assignments.forEach(function (rooms, resident) {
+      var card = document.createElement('li');
+      card.className = 'resident-card';
+      var logo = document.createElement('div');
+      logo.className = 'resident-card__logo' + (resident.lightLogoPanel ? ' resident-card__logo--light' : '');
+      logo.setAttribute('aria-hidden', 'true');
+      if (resident.logo) {
+        var image = document.createElement('img');
+        image.src = 'assets/img/' + resident.logo;
+        image.alt = '';
+        image.width = image.height = resident.logoSize || 48;
+        logo.appendChild(image);
+      } else {
+        logo.textContent = resident.mark || resident.name.slice(0, 2);
+      }
+      var name = document.createElement('span');
+      name.textContent = resident.name;
+      var units = document.createElement('ul');
+      units.className = 'resident-card__units';
+      rooms.forEach(function (room) {
+        var unit = document.createElement('li');
+        unit.textContent = [room.unit, room.type, fmt(room.area) + ' м²'].filter(Boolean).join(' · ');
+        units.appendChild(unit);
+      });
+      card.append(logo, name, units);
+      list.appendChild(card);
+    });
+  }
+
   function selectBuilding(key) {
     var building = buildingData.find(function (item) { return item.key === key; });
     buildingSelect.value = building ? building.key : '';
@@ -116,7 +161,7 @@
       shape.setAttribute('aria-pressed', String(Boolean(building && shape.dataset.building === building.key)));
     });
     buildingInfo.hidden = !building;
-    residentExample.hidden = key !== residentExample.dataset.buildingKey;
+    renderBuildingResidents(building ? building.key : null);
     if (!building) return;
     $('#building-label').textContent = building.label;
     $('#building-address').textContent = 'Софийская улица, ' + building.address;
@@ -148,7 +193,7 @@
   });
 
   /* ---------- Подбор помещений по типу ---------- */
-  var demoOffers = D.demo !== false;
+  var catalog = D.free.concat(occupiedRooms);
   var filters = $$('.filter button');
   var results = $('#room-results');
   var resultTitle = $('#room-results-title');
@@ -158,7 +203,7 @@
 
   function renderRooms(filter, announce) {
     var type = filter.dataset.f;
-    var list = D.free.filter(function (room) { return room.type === type; });
+    var list = catalog.filter(function (room) { return room.type === type; });
     filters.forEach(function (button) { button.setAttribute('aria-pressed', String(button === filter)); });
     resultTitle.textContent = filter.textContent;
     resultDescription.textContent = filter.dataset.description;
@@ -170,8 +215,12 @@
       var label = building ? building.label : 'Корпус ' + room.building;
       var item = document.createElement('li');
       var title = document.createElement('h4');
-      title.textContent = fmt(room.area) + ' м² · ' + label;
-      item.appendChild(title);
+      title.textContent = [room.unit, fmt(room.area) + ' м²'].filter(Boolean).join(' · ');
+      var status = document.createElement('p');
+      status.className = 'room-status';
+      var resident = residentsById.get(room.resident);
+      status.textContent = label + ' · ' + (resident ? 'Занято: ' + resident.name : 'Свободно');
+      item.append(title, status);
       var detail = document.createElement('p');
       detail.textContent = [room.floor ? 'Этаж ' + room.floor : '', room.note].filter(Boolean).join(' · ');
       if (detail.textContent) item.appendChild(detail);
@@ -190,7 +239,7 @@
           'Аренда — ' + room.type + ', ' + label + ', ' + fmt(room.area) + ' м²'
       );
       inquiry.textContent = demoOffers ? 'Спросить о похожем' : 'Уточнить наличие';
-      links.appendChild(inquiry);
+      if (!resident) links.appendChild(inquiry);
       item.appendChild(links);
       roomList.appendChild(item);
     });
@@ -208,14 +257,16 @@
   if (!demoOffers && D.residents.length) {
     $('#rezidenty').hidden = false;
     var boardRows = $('#boardRows');
-    D.residents.forEach(function (resident) {
+    occupiedRooms.forEach(function (room) {
+      var resident = residentsById.get(room.resident);
+      if (!resident) return;
       var row = document.createElement('div');
       row.className = 'brow';
       row.setAttribute('role', 'row');
-      ['name', 'what', 'building'].forEach(function (key) {
+      [resident.name, room.unit || room.type, room.building].forEach(function (value) {
         var cell = document.createElement('span');
         cell.setAttribute('role', 'cell');
-        cell.textContent = resident[key];
+        cell.textContent = value;
         row.appendChild(cell);
       });
       boardRows.appendChild(row);

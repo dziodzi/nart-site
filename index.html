@@ -827,22 +827,10 @@
         </div>
         <a id="building-inquiry" href="mailto:info@nart.ru">Спросить о свободных помещениях</a>
       </div>
-      <section class="building-example" id="building-resident-example" data-building-key="25" aria-labelledby="building-example-title" hidden>
-        <h3 id="building-example-title">Пример списка резидентов</h3>
-        <ul class="resident-cards" role="list">
-          <li class="resident-card">
-            <div class="resident-card__logo">
-              <img src="assets/img/red-bull-racing.svg" alt="" width="68" height="68" loading="lazy">
-            </div>
-            <span>Red Bull Racing</span>
-          </li>
-          <li class="resident-card">
-            <div class="resident-card__logo resident-card__logo--apple">
-              <img src="assets/img/apple.svg" alt="" width="42" height="42" loading="lazy">
-            </div>
-            <span>Apple</span>
-          </li>
-        </ul>
+      <section class="building-example" id="building-resident-example" aria-labelledby="building-example-title" hidden>
+        <h3 id="building-example-title">Резиденты корпуса</h3>
+        <p id="building-resident-note" hidden>Демо-данные. Компании здесь показаны для примера.</p>
+        <ul class="resident-cards" id="building-residents" role="list"></ul>
       </section>
     </div>
     <div class="estate__index">
@@ -873,7 +861,7 @@
     <div class="room-results" id="room-results" hidden>
       <h3 id="room-results-title"></h3>
       <p id="room-results-description"></p>
-      <p id="room-results-note" hidden>Площади, этажи и характеристики приведены для примера. Наличие уточняйте у отдела аренды.</p>
+      <p id="room-results-note" hidden>Площади, статусы и компании приведены для примера. Фактическое наличие уточняйте у отдела аренды.</p>
       <ul class="room-list" id="room-list"></ul>
       <p id="room-empty" hidden>По этому типу пока нет опубликованных вариантов. Позвоните в отдел аренды: <a href="tel:+79819845555">+7 981 984-55-55</a>.</p>
     </div>
@@ -970,7 +958,7 @@
     <h2 id="res-h" class="sec__a">Резиденты НАРТ</h2>
   </div>
   <div class="board" role="table" aria-label="Список резидентов">
-    <div class="board__head" role="row"><span role="columnheader">Компания</span><span role="columnheader">Чем занимается</span><span role="columnheader">Корп.</span></div>
+    <div class="board__head" role="row"><span role="columnheader">Компания</span><span role="columnheader">Помещение</span><span role="columnheader">Корп.</span></div>
     <div id="boardRows"></div>
   </div>
 </section>
