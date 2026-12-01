@@ -72,17 +72,22 @@
   /* ---------- План корпусов ---------- */
   var plan = $('#plan');
   var desktopPlanFrame = plan.getAttribute('viewBox');
-  var mobilePlan = window.matchMedia('(max-width: 700px)');
+  var mobileLayout = window.matchMedia('(max-width: 700px)');
+  var booking = $('#svyaz');
+  var video = $('#video');
 
-  function updatePlanFrame() {
-    plan.setAttribute('viewBox', mobilePlan.matches ? '-412 -480 866 548' : desktopPlanFrame);
+  function updateResponsiveLayout() {
+    plan.setAttribute('viewBox', mobileLayout.matches ? '-412 -480 866 548' : desktopPlanFrame);
+    if (mobileLayout.matches) video.after(booking);
+    else video.before(booking);
   }
 
-  updatePlanFrame();
-  mobilePlan.addEventListener('change', updatePlanFrame);
+  updateResponsiveLayout();
+  mobileLayout.addEventListener('change', updateResponsiveLayout);
   var mapBuildings = $$('.building', plan);
   var buildingSelect = $('#building-select');
   var buildingInfo = $('#mapInfo');
+  var residentExample = $('#building-resident-example');
   var buildingData = JSON.parse($('#building-data').textContent);
   buildingSelect.disabled = false;
 
@@ -93,6 +98,7 @@
       shape.setAttribute('aria-pressed', String(Boolean(building && shape.dataset.building === building.key)));
     });
     buildingInfo.hidden = !building;
+    residentExample.hidden = key !== residentExample.dataset.buildingKey;
     if (!building) return;
     $('#building-label').textContent = building.label;
     $('#building-address').textContent = 'Софийская улица, ' + building.address;

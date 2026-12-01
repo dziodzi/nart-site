@@ -123,6 +123,13 @@ a:hover .bar { transform: rotate(-62deg); }
 .estate__selection { padding: 12px 14px; margin-top: 14px; background: #e5dfcb; border-left: 4px solid #9a7510; }
 .estate__selection h2 { font: 800 26px/1.1 var(--f-cond); }
 .estate__selection a { display: inline-block; margin-top: 6px; }
+.building-example { margin-top: 12px; padding-top: 10px; border-top: 1px solid #bcb6a9; }
+.building-example > p { font: 400 12px/1.4 var(--f-mono); color: var(--grey); }
+.building-example ul { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 8px 0 0; padding: 0; list-style: none; }
+.building-example li { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.building-example img { flex: none; padding: 7px; background: #f7f5ef; }
+.building-example li:first-child img { padding: 2px; background: #17213d; }
+
 .estate__phone { display: inline-block; margin-top: 12px; font: 800 26px var(--f-cond); text-underline-offset: 3px; }
 
 /* ---------- Появление первого экрана ---------- */
@@ -373,12 +380,13 @@ a:hover .bar { transform: rotate(-62deg); }
   .top__menu { padding-inline: 12px; }
   .top__tel { font-size: 18px; padding: 0 12px; }
   .estate, .site-rules, .rentals, .contact__grid { grid-template-columns: minmax(0, 1fr); }
-  .site-rules { grid-template-areas: "entry" "booking" "video"; grid-template-rows: auto; }
+  .site-rules { grid-template-areas: "entry" "video" "booking"; grid-template-rows: auto; }
   .site-rules .pass { display: none; }
   .estate__map-tools { justify-content: center; gap: 8px 14px; }
   .estate__credit { margin-left: 0; }
   .estate__aside { padding-top: 10px; text-align: center; }
   .hero__intro { margin-inline: auto; }
+  .building-example ul { justify-content: center; }
   .estate__index { text-align: left; }
   .offer li { padding: 12px 10px 12px 0; }
   .offer li:nth-child(even) { padding-inline: 10px 0; }
