@@ -214,25 +214,24 @@ a:hover .bar { transform: rotate(-62deg); }
 .offer__free a { text-underline-offset: 3px; }
 
 .free { min-width: 0; padding: 20px; background: #e4e0d7; border-top: 4px solid var(--red); }
-.rentals.has-catalog .free { grid-column: 1 / -1; }
 .free__contacts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; }
 .free__contacts a { font-weight: 600; text-underline-offset: 3px; }
 .free__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 16px; }
 .free__head h3 { font: 900 clamp(28px, 3vw, 40px)/1 var(--f-cond); text-transform: uppercase; }
-.filter { display: flex; flex-wrap: wrap; gap: 0; border: var(--rule); }
+.filter { margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 0; border: var(--rule); }
 .filter button { border: 0; border-right: var(--rule); background: none; padding: 9px 14px; font: 600 16px var(--f-cond); text-transform: uppercase; cursor: pointer; }
 .filter button:last-child { border-right: 0; }
 .filter button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .free__fallback { max-width: 58ch; }
-.free__scroll { overflow-x: auto; margin-top: 16px; }
-.free__table { min-width: 610px; width: 100%; border-collapse: collapse; font-family: var(--f-mono); font-size: 15px; }
-.free__table th { text-align: left; font-weight: 400; color: var(--grey); font-size: 12px; text-transform: uppercase; padding: 10px 12px 10px 0; border-bottom: var(--rule); }
-.free__table td { padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(17,17,17,.2); vertical-align: middle; }
-.free__table td:first-child { font: 800 22px var(--f-cond); text-transform: uppercase; }
-.free__table td.area { font: 800 24px var(--f-cond); white-space: nowrap; }
-.free__table tr:hover td { background: var(--white); }
-.free__table .ask-btn { font: 600 15px var(--f-cond); text-transform: uppercase; text-decoration: none; border: var(--rule); padding: 6px 10px; white-space: nowrap; }
-.free__table .ask-btn:hover { background: var(--red); border-color: var(--red); color: var(--white); }
+.room-results { grid-column: 1 / -1; min-width: 0; border-top: var(--rule); padding-top: 16px; }
+.room-results h3 { margin-bottom: 8px; font: 800 clamp(28px, 3vw, 42px)/1.08 var(--f-cond); }
+.room-results > p { max-width: 68ch; color: var(--grey); }
+.room-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
+.room-list li { padding: 16px; background: #e4e0d7; }
+.room-list h4 { margin: 0; font: 800 24px/1.1 var(--f-cond); }
+.room-list li p { margin-top: 6px; }
+.room-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; }
+.room-links a { font-weight: 600; text-underline-offset: 3px; }
 
 /* ---------- Доступ и охрана ---------- */
 .site-rules {
@@ -365,16 +364,7 @@ a:hover .bar { transform: rotate(-62deg); }
   .contact > .visit .bigtel { font-size: clamp(27px, 2.5vw, 38px); }
   .contact > .visit .mail { display: none; }
   .contact > .visit .btn { margin-top: 16px; }
-  .contact:has(> .visit) .contact__grid { position: relative; margin-top: 20px; padding-top: 40px; }
-  .contact:has(> .visit) .contact__grid::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 1px;
-    height: 28px;
-    background: var(--red);
-  }
+  .contact:has(> .visit) .contact__grid { margin-top: 26px; }
   .contact:has(> .visit) .addr { margin-top: 0; }
   .contact:has(> .visit) .links { flex-wrap: wrap; }
 }
@@ -414,8 +404,6 @@ a:hover .bar { transform: rotate(-62deg); }
   .offer li { padding: 12px 10px 12px 0; }
   .offer li:nth-child(even) { padding-inline: 10px 0; }
   .offer h3 { font-size: clamp(24px, 5vw, 34px); }
-  .free__table td:first-child { font-size: 18px; }
-  .free__table .ask-btn { padding: 6px 8px; font-size: 13px; }
   .rules { grid-template-columns: 1fr; }
   .contact h3, .contact__direct { text-align: center; }
   .contact__direct { justify-items: center; }

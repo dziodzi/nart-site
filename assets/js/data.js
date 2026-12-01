@@ -10,12 +10,12 @@ window.NART = {
 
   // Свободные площади
   free: [
-    { type: "Склад",        building: "Б", area: 640, floor: "1", note: "ворота на уровне земли" },
-    { type: "Склад",        building: "А", area: 1200, floor: "1", note: "отапливаемый" },
-    { type: "Офис",         building: "Г", area: 38, floor: "2", note: "окна во двор" },
-    { type: "Офис",         building: "Г", area: 96, floor: "3", note: "кабинетная планировка" },
-    { type: "Производство", building: "Е", area: 450, floor: "1", note: "высокие потолки" },
-    { type: "Свободная",    building: "Е", area: 300, floor: "1", note: "под любую задачу" }
+    { type: "Склад",        building: "25", area: 640, floor: "1", note: "ворота на уровне земли" },
+    { type: "Склад",        building: "6", area: 1200, floor: "1", note: "отапливаемый" },
+    { type: "Офис",         building: "24", area: 38, floor: "2", note: "окна во двор" },
+    { type: "Офис",         building: "21", area: 96, floor: "3", note: "кабинетная планировка" },
+    { type: "Производство", building: "29", area: 450, floor: "1", note: "высокие потолки" },
+    { type: "Свободная",    building: "30", area: 300, floor: "1", note: "под любую задачу" }
   ],
 
   // Резиденты: name — название, what — чем занимается, building — корпус, url — сайт (необязательно)

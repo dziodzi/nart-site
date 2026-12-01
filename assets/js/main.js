@@ -144,60 +144,73 @@
     }
   });
 
-  // Публикуем каталог и резидентов после подтверждения данных.
-  if (D.demo !== false) return;
-  $('#chto').classList.add('has-catalog');
-  $('.filter').hidden = false;
-  $('.free__scroll').hidden = false;
+  /* ---------- Подбор помещений по типу ---------- */
+  var demoOffers = D.demo !== false;
+  var filters = $$('.filter button');
+  var results = $('#room-results');
+  var resultTitle = $('#room-results-title');
+  var roomList = $('#room-list');
 
-  /* ---------- Свободные площади ---------- */
-  var rows = $('#freeRows');
-  function renderFree(f) {
-    var list = D.free.filter(function (x) { return f === 'all' || x.type === f; });
-    rows.replaceChildren();
-    list.forEach(function (x) {
-      var row = rows.insertRow();
-      [x.type, x.building, fmt(x.area) + ' м²', x.floor, x.note].forEach(function (value, index) {
-        var cell = row.insertCell();
-        cell.textContent = value == null ? '—' : value;
-        if (index === 2) cell.className = 'area';
-      });
-      var link = document.createElement('a');
-      link.className = 'ask-btn';
-      link.href = 'mailto:info@nart.ru?subject=' + encodeURIComponent('Аренда — ' + x.type + ', корпус ' + x.building + ', ' + fmt(x.area) + ' м²');
-      link.textContent = 'Уточнить';
-      row.insertCell().appendChild(link);
+  function renderRooms(filter) {
+    var type = filter.dataset.f;
+    var list = D.free.filter(function (room) { return room.type === type; });
+    filters.forEach(function (button) { button.setAttribute('aria-pressed', String(button === filter)); });
+    resultTitle.textContent = filter.textContent;
+    $('#room-results-note').hidden = !demoOffers || !list.length;
+    $('#room-empty').hidden = list.length > 0;
+    roomList.replaceChildren();
+    list.forEach(function (room) {
+      var building = buildingData.find(function (item) { return item.key === String(room.building); });
+      var label = building ? building.label : 'Корпус ' + room.building;
+      var item = document.createElement('li');
+      var title = document.createElement('h4');
+      title.textContent = fmt(room.area) + ' м² · ' + label;
+      item.appendChild(title);
+      var detail = document.createElement('p');
+      detail.textContent = [room.floor ? 'Этаж ' + room.floor : '', room.note].filter(Boolean).join(' · ');
+      if (detail.textContent) item.appendChild(detail);
+      var links = document.createElement('div');
+      links.className = 'room-links';
+      if (building) {
+        var mapLink = document.createElement('a');
+        mapLink.href = '#territoriya';
+        mapLink.textContent = 'На карте';
+        mapLink.addEventListener('click', function () { selectBuilding(building.key); });
+        links.appendChild(mapLink);
+      }
+      var inquiry = document.createElement('a');
+      inquiry.href = 'mailto:info@nart.ru?subject=' + encodeURIComponent(
+        demoOffers ? 'Подбор помещения — ' + room.type + ', ' + label :
+          'Аренда — ' + room.type + ', ' + label + ', ' + fmt(room.area) + ' м²'
+      );
+      inquiry.textContent = demoOffers ? 'Спросить о похожем' : 'Уточнить наличие';
+      links.appendChild(inquiry);
+      item.appendChild(links);
+      roomList.appendChild(item);
     });
-    if (!list.length) {
-      var empty = rows.insertRow().insertCell();
-      empty.colSpan = 6;
-      empty.textContent = 'По этому типу сейчас нет опубликованных предложений.';
-    }
+    results.hidden = false;
     $('#freeStatus').textContent = 'Вариантов в списке: ' + list.length;
   }
-  $$('.filter button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      $$('.filter button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-      renderFree(b.dataset.f);
-    });
-  });
-  renderFree('all');
 
-  // Счётчики свободного в списке форматов
-  $$('.offer li[data-type]').forEach(function (li) {
-    var t = li.dataset.type;
-    var n = D.free.filter(function (x) { return x.type === t; }).length;
-    li.querySelector('.offer__free').innerHTML = n
-      ? '<a href="#free" data-filter="' + t + '"><b>' + n + '</b>свободно</a>'
-      : 'нет предложений';
+  $('.filter').hidden = false;
+  filters.forEach(function (button) {
+    button.addEventListener('click', function () { renderRooms(button); });
   });
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('[data-filter]');
-    if (a) { var b = $('.filter button[data-f="' + a.dataset.filter + '"]'); if (b) b.click(); }
+  $$('.offer li[data-type]').forEach(function (item) {
+    var filter = filters.find(function (button) { return button.dataset.f === item.dataset.type; });
+    if (!filter) return;
+    var link = document.createElement('a');
+    link.href = '#room-results';
+    link.textContent = 'Посмотреть варианты';
+    link.addEventListener('click', function () {
+      renderRooms(filter);
+      resultTitle.focus({ preventScroll: true });
+    });
+    $('.offer__free', item).appendChild(link);
   });
 
   /* ---------- Резиденты ---------- */
-  if (D.residents.length) {
+  if (!demoOffers && D.residents.length) {
     $('#rezidenty').hidden = false;
     var boardRows = $('#boardRows');
     D.residents.forEach(function (resident) {
