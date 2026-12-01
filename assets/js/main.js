@@ -86,14 +86,14 @@
     plan.setAttribute('viewBox', mobileLayout.matches ? '-412 -480 866 548' : desktopPlanFrame);
     if (mobileLayout.matches) {
       video.after(booking);
-      bookingDetails.before(visit);
-      visitButton.before(contactChannels);
-      booking.setAttribute('aria-labelledby', 'visit-h');
-    } else {
-      video.before(booking);
       visitNext.before(visit);
       contactDirect.prepend(contactChannels);
       booking.setAttribute('aria-labelledby', 'svyaz-h');
+    } else {
+      video.before(booking);
+      bookingDetails.before(visit);
+      visitButton.before(contactChannels);
+      booking.setAttribute('aria-labelledby', 'visit-h');
     }
   }
 
