@@ -311,6 +311,7 @@ a:hover .bar { transform: rotate(-62deg); }
 .site-rules .contact h3 { font-size: clamp(30px, 3vw, 48px); margin-bottom: clamp(12px, 1.65vw, 24px); }
 .contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(20px, 3vw, 48px); align-items: start; }
 .contact__direct { display: grid; gap: 6px; }
+.contact__mobile-guide { display: none; }
 .bigtel { font: 900 clamp(30px, 3.5vw, 56px)/1 var(--f-cond); text-decoration: none; letter-spacing: -.01em; }
 .bigtel:hover { color: var(--red); }
 .mail { font: 800 clamp(24px, 2.4vw, 34px) var(--f-cond); text-decoration: none; margin-top: 14px; border-bottom: 3px solid var(--red); justify-self: start; }
@@ -397,6 +398,8 @@ a:hover .bar { transform: rotate(-62deg); }
   .contact h3, .contact__direct { text-align: center; }
   .contact__direct { justify-items: center; }
   .contact__direct .mail { justify-self: center; }
+  .site-rules .contact__mobile-guide { display: block; max-width: 34ch; margin: 10px 0 2px; }
+  .visit { display: none; }
   .contact__direct .links { flex-wrap: wrap; justify-content: center; }
   .docs { padding: 14px 0 0; border-top: 1px solid #bcb6a9; border-left: 0; }
   .foot__in { grid-template-columns: 1fr; }
