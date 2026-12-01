@@ -373,16 +373,23 @@ a:hover .bar { transform: rotate(-62deg); }
   .top__menu { padding-inline: 12px; }
   .top__tel { font-size: 18px; padding: 0 12px; }
   .estate, .site-rules, .rentals, .contact__grid { grid-template-columns: minmax(0, 1fr); }
-  .site-rules { grid-template-areas: "entry" "pass" "booking" "video"; grid-template-rows: auto; }
-  .estate__map-tools { gap: 8px; }
+  .site-rules { grid-template-areas: "entry" "booking" "video"; grid-template-rows: auto; }
+  .site-rules .pass { display: none; }
+  .estate__map-tools { justify-content: center; gap: 8px 14px; }
   .estate__credit { margin-left: 0; }
-  .estate__aside { padding-top: 10px; }
+  .estate__aside { padding-top: 10px; text-align: center; }
+  .hero__intro { margin-inline: auto; }
+  .estate__index { text-align: left; }
   .offer li { padding: 12px 10px 12px 0; }
   .offer li:nth-child(even) { padding-inline: 10px 0; }
   .offer h3 { font-size: clamp(24px, 5vw, 34px); }
   .free__table td:first-child { font-size: 18px; }
   .free__table .ask-btn { padding: 6px 8px; font-size: 13px; }
   .rules { grid-template-columns: 1fr; }
+  .contact h3, .contact__direct { text-align: center; }
+  .contact__direct { justify-items: center; }
+  .contact__direct .mail { justify-self: center; }
+  .contact__direct .links { flex-wrap: wrap; justify-content: center; }
   .docs { padding: 14px 0 0; border-top: 1px solid #bcb6a9; border-left: 0; }
   .foot__in { grid-template-columns: 1fr; }
   .foot__logo { grid-row: auto; }
