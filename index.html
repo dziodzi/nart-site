@@ -820,15 +820,30 @@
     <h1 id="h1">Софийская, 60</h1>
     <p class="hero__intro">Сдаём склады, офисы и помещения под производство напрямую, без посредников.</p>
     <div class="estate__selection" id="mapInfo" hidden>
-      <div role="status"><h2 id="building-label"></h2><p id="building-address"></p></div>
-      <a id="building-inquiry" href="mailto:info@nart.ru">Спросить о свободных помещениях</a>
-      <div class="building-example" id="building-resident-example" data-building-key="25" hidden>
-        <p>Пример списка резидентов</p>
-        <ul>
-          <li><img src="assets/img/red-bull-racing.svg" alt="" width="42" height="42" loading="lazy">Red Bull Racing</li>
-          <li><img src="assets/img/apple.svg" alt="" width="42" height="42" loading="lazy">Apple</li>
-        </ul>
+      <div class="estate__selection-head">
+        <div role="status">
+          <h2 id="building-label"></h2>
+          <p id="building-address"></p>
+        </div>
+        <a id="building-inquiry" href="mailto:info@nart.ru">Спросить о свободных помещениях</a>
       </div>
+      <section class="building-example" id="building-resident-example" data-building-key="25" aria-labelledby="building-example-title" hidden>
+        <h3 id="building-example-title">Пример списка резидентов</h3>
+        <ul class="resident-cards" role="list">
+          <li class="resident-card">
+            <div class="resident-card__logo">
+              <img src="assets/img/red-bull-racing.svg" alt="" width="68" height="68" loading="lazy">
+            </div>
+            <span>Red Bull Racing</span>
+          </li>
+          <li class="resident-card">
+            <div class="resident-card__logo resident-card__logo--apple">
+              <img src="assets/img/apple.svg" alt="" width="42" height="42" loading="lazy">
+            </div>
+            <span>Apple</span>
+          </li>
+        </ul>
+      </section>
     </div>
     <div class="estate__index">
       <a href="#chto">Помещения в аренду</a>
