@@ -238,14 +238,15 @@
         mapLink.addEventListener('click', function () { selectBuilding(building.key); });
         links.appendChild(mapLink);
       }
-      var inquiry = document.createElement('a');
-      inquiry.href = 'mailto:info@nart.ru?subject=' + encodeURIComponent(
-        demoOffers ? 'Подбор помещения — ' + room.type + ', ' + label :
+      if (!demoOffers) {
+        var inquiry = document.createElement('a');
+        inquiry.href = 'mailto:info@nart.ru?subject=' + encodeURIComponent(
           'Аренда — ' + room.type + ', ' + label + ', ' + fmt(room.area) + ' м²'
-      );
-      inquiry.textContent = demoOffers ? 'Спросить о похожем' : 'Уточнить наличие';
-      links.appendChild(inquiry);
-      item.appendChild(links);
+        );
+        inquiry.textContent = 'Уточнить наличие';
+        links.appendChild(inquiry);
+      }
+      if (building || !demoOffers) item.appendChild(links);
     });
     results.appendChild(panel);
     return { filter: filter, panel: panel, count: list.length };
