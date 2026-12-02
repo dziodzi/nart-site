@@ -89,7 +89,17 @@ body:has(.pitch-history[open]) { overflow: hidden; }
   padding: 13px clamp(14px,4vw,27px); border-bottom: var(--rule);
 }
 .pitch-history h2 { font-size: clamp(27px,6vw,45px); }
-.pitch-history .floor-close { min-width: 44px; justify-content: center; font-size: 24px; }
 .pitch-history__body { padding: clamp(14px,4vw,27px); }
 .pitch-history__body .history-years { margin-block: 16px; }
 @media (prefers-reduced-motion: reduce) { .pitch-history { transition: none; } }
+
+.pitch-history { border-width: 1px; }
+.pitch-history header { align-items: start; border-bottom: 0; padding-bottom: 0; }
+.pitch-history h2 { line-height: 1.04; padding-top: 5px; }
+.pitch-history-close {
+  display: grid; place-items: center; min-width: 44px; min-height: 44px;
+  padding: 0; border: 0; background: none; color: var(--grey);
+  font: 400 28px/1 var(--f-text); cursor: pointer;
+}
+.pitch-history-close:hover { color: var(--ink); }
+.pitch-history__body .history-years li { border-top-color: #c9c1b4; }

@@ -86,8 +86,10 @@
   var desktopPlanFrame = plan.getAttribute('viewBox');
   var mobileLayout = window.matchMedia('(max-width: 700px)');
   var midWidthLayout = window.matchMedia('(min-width: 701px) and (max-width: 1050px)');
+  var partnersFirstLayout = window.matchMedia('(max-width: 700px), (max-width: 1050px) and (orientation: portrait)');
   var booking = $('#svyaz');
   var video = $('#video');
+  var partners = $('#rezidenty');
   var visit = $('.visit');
   var bookingDetails = $('.contact__grid', booking);
   var contactDirect = $('.contact__direct', booking);
@@ -97,8 +99,13 @@
 
   function updateResponsiveLayout() {
     plan.setAttribute('viewBox', mobileLayout.matches ? '-412 -480 866 548' : desktopPlanFrame);
-    if (mobileLayout.matches || midWidthLayout.matches) video.after(booking);
-    else video.before(booking);
+    if (partnersFirstLayout.matches) {
+      video.after(partners, booking);
+    } else {
+      if (midWidthLayout.matches) video.after(booking);
+      else video.before(booking);
+      booking.after(partners);
+    }
 
     if (mobileLayout.matches) {
       visitNext.before(visit);
@@ -114,6 +121,7 @@
   updateResponsiveLayout();
   mobileLayout.addEventListener('change', updateResponsiveLayout);
   midWidthLayout.addEventListener('change', updateResponsiveLayout);
+  partnersFirstLayout.addEventListener('change', updateResponsiveLayout);
   var mapBuildings = $$('.building', plan);
   var buildingSelect = $('#building-select');
   var buildingInfo = $('#mapInfo');
@@ -133,6 +141,29 @@
   });
   var residentsById = new Map(D.residents.map(function (resident) { return [resident.id, resident]; }));
 
+  function createResidentCard(resident) {
+    var card = document.createElement('li');
+    card.className = 'resident-card';
+    var logo = document.createElement('div');
+    logo.className = 'resident-card__logo' + (resident.lightLogoPanel ? ' resident-card__logo--light' : '');
+    logo.setAttribute('aria-hidden', 'true');
+    if (resident.logo) {
+      var image = document.createElement('img');
+      image.src = 'assets/img/' + resident.logo;
+      image.alt = '';
+      image.width = image.height = resident.logoSize || 48;
+      logo.appendChild(image);
+    } else {
+      logo.textContent = resident.mark || resident.name.slice(0, 2);
+    }
+    var name = document.createElement('span');
+    name.textContent = resident.name;
+    var details = document.createElement('div');
+    details.appendChild(name);
+    card.append(logo, details);
+    return card;
+  }
+
   function renderBuildingResidents(buildingKey) {
     var assignments = new Map();
     occupiedRooms.forEach(function (room) {
@@ -146,22 +177,7 @@
     var list = $('#building-residents');
     list.replaceChildren();
     assignments.forEach(function (rooms, resident) {
-      var card = document.createElement('li');
-      card.className = 'resident-card';
-      var logo = document.createElement('div');
-      logo.className = 'resident-card__logo' + (resident.lightLogoPanel ? ' resident-card__logo--light' : '');
-      logo.setAttribute('aria-hidden', 'true');
-      if (resident.logo) {
-        var image = document.createElement('img');
-        image.src = 'assets/img/' + resident.logo;
-        image.alt = '';
-        image.width = image.height = resident.logoSize || 48;
-        logo.appendChild(image);
-      } else {
-        logo.textContent = resident.mark || resident.name.slice(0, 2);
-      }
-      var name = document.createElement('span');
-      name.textContent = resident.name;
+      var card = createResidentCard(resident);
       var units = document.createElement('ul');
       units.className = 'resident-card__units';
       rooms.forEach(function (room) {
@@ -169,9 +185,7 @@
         unit.textContent = [room.unit, room.type, fmt(room.area) + ' м²'].filter(Boolean).join(' · ');
         units.appendChild(unit);
       });
-      var details = document.createElement('div');
-      details.append(name, units);
-      card.append(logo, details);
+      card.lastElementChild.appendChild(units);
       list.appendChild(card);
     });
   }
@@ -522,23 +536,10 @@
   $('.filter').hidden = false;
   results.hidden = false;
 
-  /* ---------- Резиденты ---------- */
-  if (!demoOffers && D.residents.length) {
-    $('#rezidenty').hidden = false;
-    var boardRows = $('#boardRows');
-    occupiedRooms.forEach(function (room) {
-      var resident = residentsById.get(room.resident);
-      if (!resident) return;
-      var row = document.createElement('div');
-      row.className = 'brow';
-      row.setAttribute('role', 'row');
-      [resident.name, room.unit || room.type, room.building].forEach(function (value) {
-        var cell = document.createElement('span');
-        cell.setAttribute('role', 'cell');
-        cell.textContent = value;
-        row.appendChild(cell);
-      });
-      boardRows.appendChild(row);
-    });
+  if (D.residents.length) {
+    $('#resident-directory-label').textContent = demoOffers ? 'Примеры в демо-каталоге' : 'Все резиденты';
+    var directory = $('#resident-directory-list');
+    D.residents.forEach(function (resident) { directory.appendChild(createResidentCard(resident)); });
+    $('#resident-directory').hidden = false;
   }
 })();

@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/FiraSansExtraCondensed-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=10">
+  <link rel="stylesheet" href="assets/css/style.css?v=11">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -63,10 +63,15 @@
 </svg>
 
 <div class="entry-intro" aria-hidden="true">
-  <svg viewBox="-1 -1 60 22" focusable="false">
-    <use href="#logo-body" x="-1" y="-1" width="60" height="22"/>
-    <use class="entry-intro__arm" href="#logo-arm"/>
-  </svg>
+  <div class="entry-intro__center">
+    <svg viewBox="-4 -4 24 28" focusable="false">
+      <path class="entry-intro__post" d="M0 0h4.2v20H0z"/>
+      <path class="entry-intro__post entry-intro__post--right" d="M11.8 0H16v20h-4.2z"/>
+      <use class="entry-intro__arm" href="#logo-arm"/>
+    </svg>
+    <p class="entry-intro__name">НАРТ</p>
+    <p class="entry-intro__phrase">Территория новых решений</p>
+  </div>
 </div>
 
 <a class="skip" href="#content">К содержанию</a>
@@ -981,6 +986,23 @@
       <p>Можно подключить камеру у ворот, склада или офиса. С телефона можно смотреть и прямой эфир, и записи. Если нужна запись за конкретное время, напишите нам.</p>
       <a class="link" href="mailto:info@nart.ru?subject=Видеонаблюдение">Спросить о подключении камер</a>
     </div>
+    <section class="partner-strip" id="rezidenty" aria-labelledby="res-h">
+      <div class="partner-strip__intro">
+        <h3 id="res-h">Резиденты и партнёры</h3>
+        <p>Посмотрите, кто уже работает на Софийской, 60. Если ищете площадку для своего проекта, обсудим, какой корпус подойдёт.</p>
+        <a href="mailto:info@nart.ru?subject=Партнёрство%20на%20Софийской%2C%2060">Обсудить партнёрство</a>
+      </div>
+      <div class="partner-strip__companies">
+        <div class="partner-strip__case">
+          <div class="partner-strip__case-name"><strong>Орбис</strong><span>Логистика</span></div>
+          <a href="https://www.dp.ru/a/2025/08/14/na-zakrivshejsja-sofijskoj-ovoshhebaze">Об аренде 3 500 м²</a>
+        </div>
+        <details id="resident-directory" hidden>
+          <summary id="resident-directory-label">Резиденты</summary>
+          <ul class="resident-cards" id="resident-directory-list" role="list"></ul>
+        </details>
+      </div>
+    </section>
   </div>
 </section>
 
@@ -990,19 +1012,6 @@
   <p>Отдел аренды согласует время просмотра и сообщит порядок въезда через КПП.</p>
   <a class="btn" href="mailto:info@nart.ru?subject=Просмотр%20помещения%20на%20Софийской%2C%2060">Написать по аренде</a>
 </section>
-
-<!-- РЕЗИДЕНТЫ -->
-<section class="sec res" id="rezidenty" hidden aria-labelledby="res-h">
-  <div class="sec__q">
-
-    <h2 id="res-h" class="sec__a">Резиденты НАРТ</h2>
-  </div>
-  <div class="board" role="table" aria-label="Список резидентов">
-    <div class="board__head" role="row"><span role="columnheader">Компания</span><span role="columnheader">Помещение</span><span role="columnheader">Корп.</span></div>
-    <div id="boardRows"></div>
-  </div>
-</section>
-
 
 <section class="sec territory-news" id="news" aria-labelledby="news-title">
   <h2 class="sec__a" id="news-title">Новости территории</h2>
@@ -1120,6 +1129,6 @@
 
 <script type="application/json" id="building-data">[{"key": "4", "address": "60 к4 литА", "label": "Корпус 4"}, {"key": "5", "address": "60 к5", "label": "Корпус 5"}, {"key": "6", "address": "60 к6", "label": "Корпус 6"}, {"key": "7", "address": "60 к7", "label": "Корпус 7"}, {"key": "8", "address": "60 к8", "label": "Корпус 8"}, {"key": "9", "address": "60 к9", "label": "Корпус 9"}, {"key": "10", "address": "60 к10", "label": "Корпус 10"}, {"key": "12", "address": "60 к12", "label": "Корпус 12"}, {"key": "16", "address": "60 к16", "label": "Корпус 16"}, {"key": "17", "address": "60 к17", "label": "Корпус 17"}, {"key": "18", "address": "60 к18", "label": "Корпус 18"}, {"key": "19", "address": "60 к19", "label": "Корпус 19"}, {"key": "21", "address": "60 к21", "label": "Корпус 21"}, {"key": "22", "address": "60 к22", "label": "Корпус 22"}, {"key": "23", "address": "60 к23", "label": "Корпус 23"}, {"key": "24", "address": "60 к24", "label": "Корпус 24"}, {"key": "25", "address": "60 к25", "label": "Корпус 25"}, {"key": "26", "address": "60 к26", "label": "Корпус 26"}, {"key": "28", "address": "60 к28", "label": "Корпус 28"}, {"key": "29", "address": "60 к29", "label": "Корпус 29"}, {"key": "30", "address": "60 к30", "label": "Корпус 30"}, {"key": "31", "address": "60 к31", "label": "Корпус 31"}, {"key": "32", "address": "60 к32", "label": "Корпус 32"}, {"key": "33-34", "address": "60 к33-34", "label": "Корпус 33-34"}, {"key": "35", "address": "60 к35", "label": "Корпус 35"}, {"key": "60АЯ", "address": "60АЯ", "label": "60АЯ"}, {"key": "60Б", "address": "60Б", "label": "60Б"}]</script>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/main.js?v=9"></script>
+<script src="assets/js/main.js?v=10"></script>
 </body>
 </html>
