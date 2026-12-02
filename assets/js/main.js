@@ -27,16 +27,28 @@
   });
 
   // Подсветка текущего вопроса в навигации
-  var navMap = { kto: 'kto', chto: 'chto', otlichie: 'otlichie', vyezd: 'otlichie', video: 'otlichie', rezidenty: 'otlichie', svyaz: 'svyaz' };
+  var navMap = { kto: 'kto', chto: 'chto', infrastruktura: 'infrastruktura', otlichie: 'infrastruktura', vyezd: 'infrastruktura', video: 'infrastruktura', rezidenty: 'infrastruktura', svyaz: 'svyaz' };
   if ('IntersectionObserver' in window) {
-    var secObs = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var id = navMap[e.target.id];
-        $$('.top__nav a').forEach(function (a) { a.classList.toggle('is-on', a.getAttribute('href') === '#' + id); });
+    var secObs;
+    function observeNavigation() {
+      if (secObs) secObs.disconnect();
+      var height = window.innerHeight;
+      secObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var id = navMap[entry.target.id];
+          $$('.top__nav a').forEach(function (link) {
+            link.classList.toggle('is-on', link.hash === '#' + id);
+          });
+        });
+      }, { rootMargin: '-' + Math.floor(height * .45) + 'px 0px -' + Math.floor(height * .5) + 'px 0px' });
+      Object.keys(navMap).forEach(function (id) {
+        var section = document.getElementById(id);
+        if (section) secObs.observe(section);
       });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(navMap).forEach(function (id) { var el = document.getElementById(id); if (el) secObs.observe(el); });
+    }
+    observeNavigation();
+    window.addEventListener('resize', observeNavigation);
   }
 
   var cameraTimes = $$('.cam__t');
