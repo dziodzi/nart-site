@@ -891,6 +891,15 @@
   </aside>
 </section>
 
+<section class="sec amenities" id="infrastruktura" aria-labelledby="amenities-h">
+  <h2 class="sec__a" id="amenities-h">Что есть на территории</h2>
+  <dl class="amenities__list">
+    <div><dt>Обед на территории</dt><dd>На территории есть пункты питания, где сотрудники могут пообедать.</dd></div>
+    <div><dt>Подъезд к складам</dt><dd>У части складов грузовик может подъехать прямо к воротам для разгрузки.</dd></div>
+    <div><dt>Мощность под оборудование</dt><dd>Доступную электрическую мощность уточняем по конкретному помещению при подборе.</dd></div>
+  </dl>
+</section>
+
 <section class="sec diff" id="otlichie" aria-labelledby="diff-h">
   <h2 id="diff-h" class="sec__a">Доступ и охрана</h2>
   <div class="site-rules">
@@ -958,8 +967,8 @@
 
 <section class="sec visit" aria-labelledby="visit-h">
   <h2 id="visit-h">Как записаться</h2>
-  <p>Позвоните или напишите нам. Скажите, что ищете, сколько места нужно и когда хотите заехать. Если важны отопление, высота ворот или мощность, скажите об этом сразу.</p>
-  <p>Договоримся о времени и подскажем, как проехать через КПП.</p>
+  <p>Для записи на просмотр свяжитесь с отделом аренды. Укажите тип помещения, необходимую площадь и желаемую дату начала аренды. Если есть требования к отоплению, высоте ворот или электрической мощности, сообщите их при обращении.</p>
+  <p>Отдел аренды согласует время просмотра и сообщит порядок въезда через КПП.</p>
   <a class="btn" href="mailto:info@nart.ru?subject=Просмотр%20помещения%20на%20Софийской%2C%2060">Написать по аренде</a>
 </section>
 
@@ -1027,12 +1036,32 @@
 </dialog>
 
 <footer class="foot">
-  <div class="tape tape--thin" aria-hidden="true"></div>
   <div class="foot__in">
-    <svg class="foot__logo" viewBox="-1 -1 60 22" aria-label="НАРТ"><use href="#logo"/></svg>
-    <p>Аренда складов, офисов и&nbsp;производственных помещений от&nbsp;собственника. Санкт-Петербург, Софийская&nbsp;ул.,&nbsp;60.</p>
-    <p><a href="tel:+79819845555">+7 981 984-55-55</a> · <a href="mailto:info@nart.ru">info@nart.ru</a> · <a href="https://nart.ru/conf">Политика конфиденциальности</a></p>
-    <p class="foot__copy">© <span id="year">2026</span> НАРТ</p>
+    <div class="foot__brand">
+      <a href="#top" aria-label="НАРТ — в начало страницы">
+        <svg class="foot__logo" viewBox="-1 -1 60 22" aria-hidden="true"><use href="#logo"/></svg>
+      </a>
+      <address>Санкт-Петербург<br>Софийская улица, 60</address>
+    </div>
+    <nav class="foot__group" aria-labelledby="foot-nav-title">
+      <h2 id="foot-nav-title">Разделы сайта</h2>
+      <a href="#territoriya">План территории</a>
+      <a href="#chto">Помещения в аренду</a>
+      <a href="#infrastruktura">Инфраструктура</a>
+      <a href="#otlichie">Доступ и охрана</a>
+    </nav>
+    <div class="foot__group">
+      <h2>Отдел аренды</h2>
+      <a href="tel:+79819845555">+7 981 984-55-55</a>
+      <a href="tel:+79219448855">+7 921 944-88-55</a>
+      <a href="mailto:info@nart.ru">info@nart.ru</a>
+      <a href="#svyaz">Записаться на просмотр</a>
+    </div>
+    <div class="foot__bottom">
+      <p>© <span id="year">2026</span> НАРТ</p>
+      <a href="https://nart.ru/conf">Политика конфиденциальности</a>
+      <a href="#top">Наверх</a>
+    </div>
   </div>
 </footer>
 
