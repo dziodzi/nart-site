@@ -225,7 +225,6 @@
   var floorLevels = $('#floor-levels');
   var floorUnits = $('#floor-units');
   var floorUnitsSecondary = $('#floor-units-secondary');
-  var floorServices = $('#floor-services');
   var floorRoomList = $('#floor-room-list');
   var floorStairs = $('#floor-stair-links');
   var floorSpecPanel = $('#floor-spec-panel');
@@ -275,15 +274,6 @@
         band.style.gridTemplateColumns = roomsInBand.map(function (room) {
           return 'minmax(0, ' + Math.max(1, Math.sqrt(Number(room.area) || 0)) + 'fr)';
         }).join(' ');
-      });
-      var services = ((D.floorServices || {})[buildingKey] || {})[level] || [];
-      floorServices.hidden = false;
-      floorServices.classList.toggle('is-empty', !services.length);
-      floorServices.replaceChildren();
-      services.forEach(function (name) {
-        var service = document.createElement('span');
-        service.textContent = name;
-        floorServices.appendChild(service);
       });
       floorRoomList.replaceChildren();
       floorRoomList.scrollTop = 0;
