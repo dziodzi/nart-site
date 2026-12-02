@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/img/favicon.svg">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css?v=5">
-  <link rel="stylesheet" href="assets/css/presentation.css?v=2">
+  <link rel="stylesheet" href="assets/css/presentation.css?v=3">
 </head>
 <body class="pitch">
   <a class="skip" href="#content">К содержанию</a>
@@ -36,7 +36,7 @@
         <h2 id="pitch-evidence-title">Склады, офисы и производство по одному адресу</h2>
         <p>Сдаём помещения напрямую. Помогаем подобрать корпус под работу арендатора, согласовать осмотр и организовать въезд через КПП.</p>
         <p>Софийская овощебаза работала здесь десятилетиями. После переезда оптовой торговли в 2024 году часть площадей заняла логистика.</p>
-        <a class="pitch-text-link" href="index.html#history">История Софийской, 60</a>
+        <button class="pitch-text-link pitch-history-trigger" id="pitch-history-open" type="button" aria-haspopup="dialog">История Софийской, 60</button>
       </div>
       <aside class="pitch-lease" aria-label="Пример сделки на площадке">
         <p class="pitch-kicker">Пример аренды · 2025</p>
@@ -111,5 +111,29 @@
     </section>
   </main>
   <footer class="pitch-footer"><a href="index.html#territoriya">План территории НАРТ</a><a href="index.html">На главную</a></footer>
+  <dialog class="pitch-history" id="pitch-history" aria-labelledby="pitch-history-title">
+    <header>
+      <h2 id="pitch-history-title">История Софийской, 60</h2>
+      <form method="dialog"><button type="submit" class="floor-close" aria-label="Закрыть историю" autofocus>×</button></form>
+    </header>
+    <div class="pitch-history__body">
+      <p>Петербуржцы знают этот адрес как Софийскую овощебазу. Здесь десятилетиями принимали, хранили и развозили овощи и фрукты.</p>
+  <ol class="history-years">
+    <li><time datetime="1939">1939</time><p>На карте Ленинграда в этом районе отмечен овощной комбинат № 4. <a href="https://nart.mitusov.com/v5/#history">Историческая справка</a></p></li>
+    <li><time datetime="1976">1976</time><p>В справочнике автобусных маршрутов есть остановка «4-й овощной комбинат». <a href="https://www.kupsilla.ru/archive/tram/bus76r.pdf#page=17">Автобусный справочник</a></p></li>
+    <li><time datetime="1988">1988</time><p>В телефонном справочнике по адресу Софийская, 60 указана база «Невская». <a href="https://www.edu-4.narod.ru/LGTS-88-101-200.pdf#page=12">Телефонный справочник</a></p></li>
+  </ol>
+      <p>После переезда оптовой торговли в 2024 году НАРТ стал развивать площадку для складов, офисов и производства.</p>
+    </div>
+  </dialog>
+  <script>
+    const historyDialog = document.getElementById('pitch-history');
+    document.getElementById('pitch-history-open').addEventListener('click', () => historyDialog.showModal());
+    historyDialog.addEventListener('click', event => {
+      if (event.target !== historyDialog) return;
+      const bounds = historyDialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) historyDialog.close();
+    });
+  </script>
 </body>
 </html>
