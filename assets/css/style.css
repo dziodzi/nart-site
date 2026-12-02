@@ -824,3 +824,42 @@ button.floor-unit:hover { background: #d7dfcd; }
 @media (min-width: 701px) and (max-width: 1050px) and (orientation: portrait) {
   .site-rules { grid-template-areas: "entry pass" "video video" "partners partners" "booking booking"; }
 }
+
+.section-intro { max-width: 62ch; margin-top: 10px; color: var(--grey); }
+.room-search {
+  margin: 12px 0 16px;
+  border-block: 1px solid #bcb6a9;
+}
+.room-search summary {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 12px;
+  padding: 8px 0; cursor: pointer; font-weight: 600;
+}
+.room-search summary::before { content: "+"; margin-inline-end: 2px; font: 400 18px var(--f-mono); }
+.room-search[open] summary::before { content: "−"; }
+#room-search-count { margin-inline-start: auto; font-size: 13px; font-weight: 400; color: var(--grey); }
+.room-search__form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 8px 12px;
+  padding-bottom: 12px;
+}
+.room-search__form label { display: grid; align-content: start; gap: 3px; min-width: 0; font-size: 13px; }
+.room-search__form input, .room-search__form select, .room-search__form button,
+.floor-dialog .floor-close, .floor-dialog .floor-levels button {
+  min-width: 0; min-height: 42px; border: 1px solid #a69e8f; border-radius: 0;
+  background: #f7f5ef; color: var(--ink);
+}
+.room-search__form input, .room-search__form select { width: 100%; padding: 5px 7px; font-size: 16px; }
+.room-search__form button { align-self: end; padding: 6px 8px; cursor: pointer; font-size: 14px; }
+.room-search__form button:hover { border-color: var(--ink); }
+#room-search-error { grid-column: 1 / -1; color: var(--action); font-size: 14px; }
+.floor-dialog .floor-close {
+  display: grid; place-items: center; min-width: 42px; padding: 0;
+  font: 400 25px/1 var(--f-text);
+}
+.floor-dialog .floor-close span { display: block; }
+.floor-dialog .floor-levels button[aria-pressed="true"] { border-color: var(--ink); background: #dfd9cd; color: var(--ink); font-weight: 600; }
+.floor-dialog .floor-close:hover, .floor-dialog .floor-levels button:hover { border-color: var(--ink); background: #dfd9cd; }
+@media (max-width: 820px), (max-width: 950px) and (max-height: 500px) {
+  .floor-dialog .floor-close, .floor-dialog .floor-levels button { min-height: 39px; }
+}

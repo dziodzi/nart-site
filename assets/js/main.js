@@ -446,6 +446,7 @@
     $('.room-note', panel).hidden = !demoOffers || !list.length;
     $('.room-empty', panel).hidden = list.length > 0;
     var roomList = $('.room-list', panel);
+    var cards = [];
     list.forEach(function (room) {
       var building = buildingData.find(function (item) { return item.key === String(room.building); });
       var label = building ? building.label : 'Корпус ' + room.building;
@@ -468,6 +469,7 @@
       detail.textContent = [room.floor ? 'Этаж ' + room.floor : '', room.note].filter(Boolean).join(' · ');
       if (detail.textContent) item.appendChild(detail);
       roomList.appendChild(item);
+      cards.push({ room: room, element: item });
       if (occupied) return;
 
       var links = document.createElement('div');
@@ -498,17 +500,68 @@
       if (building || !demoOffers) item.appendChild(links);
     });
     results.appendChild(panel);
-    return { filter: filter, panel: panel, count: list.length, limit: 6, cards: Array.from(roomList.children) };
+    return { filter: filter, panel: panel, limit: 6, cards: cards };
   }
 
   var roomPanels = filters.map(buildRoomPanel);
   var activeRoomPanel = roomPanels[0];
   var roomMore = $('#room-more');
   var roomMoreWrap = $('#room-more-wrap');
-  function updateRoomCardLimit() {
-    activeRoomPanel.cards.forEach(function (card, index) { card.hidden = index >= activeRoomPanel.limit; });
-    roomMoreWrap.hidden = activeRoomPanel.count <= activeRoomPanel.limit;
+  var search = $('#room-search-form');
+  var searchFields = search.elements;
+  var matches = [];
+  var buildingsWithRooms = new Set(catalog.map(function (room) { return String(room.building); }));
+  buildingData.forEach(function (building) {
+    if (buildingsWithRooms.has(building.key)) searchFields.building.add(new Option(building.label, building.key));
+  });
+  Array.from(new Set(catalog.map(function (room) { return String(room.floor || ''); }).filter(Boolean)))
+    .sort(function (a, b) { return a.localeCompare(b, 'ru', { numeric: true }); })
+    .forEach(function (floor) { searchFields.floor.add(new Option(floor, floor)); });
+
+  function roomSearchKey(value) {
+    return String(value || '').toLowerCase().replace(/[^a-zа-яё0-9]/gi, '');
   }
+
+  function updateRoomCardLimit(announce) {
+    var query = roomSearchKey(searchFields.query.value);
+    var building = searchFields.building.value;
+    var floor = searchFields.floor.value;
+    var min = searchFields.minArea.valueAsNumber;
+    var max = searchFields.maxArea.valueAsNumber;
+    var status = searchFields.status.value;
+    var invalidRange = min > max;
+    $('#room-search-error').hidden = !invalidRange;
+    matches = [];
+    activeRoomPanel.cards.forEach(function (entry) {
+      var room = entry.room;
+      var matchesFilters = !invalidRange
+        && (!query || roomSearchKey(room.unit).includes(query))
+        && (!building || String(room.building) === building)
+        && (!floor || String(room.floor) === floor)
+        && (Number.isNaN(min) || Number(room.area) >= min)
+        && (Number.isNaN(max) || Number(room.area) <= max)
+        && (!status || Boolean(room.resident) === (status === 'occupied'));
+      entry.element.hidden = !matchesFilters || matches.length >= activeRoomPanel.limit;
+      if (matchesFilters) matches.push(entry.element);
+    });
+    $('.room-empty', activeRoomPanel.panel).hidden = matches.length > 0;
+    $('.room-note', activeRoomPanel.panel).hidden = !demoOffers || !matches.length;
+    roomMoreWrap.hidden = matches.length <= activeRoomPanel.limit;
+    $('#room-search-count').textContent = 'Найдено: ' + matches.length;
+    if (announce) $('#freeStatus').textContent = activeRoomPanel.filter.textContent + '. Найдено: ' + matches.length;
+  }
+
+  search.addEventListener('submit', function (event) { event.preventDefault(); });
+  search.addEventListener('input', function () {
+    activeRoomPanel.limit = 6;
+    updateRoomCardLimit(true);
+  });
+  search.addEventListener('reset', function () {
+    requestAnimationFrame(function () {
+      activeRoomPanel.limit = 6;
+      updateRoomCardLimit(true);
+    });
+  });
   function showRoomPanel(selected, announce) {
     activeRoomPanel = selected;
     roomPanels.forEach(function (entry) {
@@ -516,15 +569,14 @@
       entry.filter.setAttribute('aria-pressed', String(active));
       entry.panel.hidden = !active;
     });
-    updateRoomCardLimit();
-    if (announce) $('#freeStatus').textContent = selected.filter.textContent + '. Вариантов в списке: ' + selected.count;
+    updateRoomCardLimit(announce);
   }
 
   roomPanels.forEach(function (entry) {
     entry.filter.addEventListener('click', function () { showRoomPanel(entry, true); });
   });
   roomMore.addEventListener('click', function () {
-    var firstNewCard = activeRoomPanel.cards[activeRoomPanel.limit];
+    var firstNewCard = matches[activeRoomPanel.limit];
     activeRoomPanel.limit += 6;
     updateRoomCardLimit();
     if (firstNewCard) {
@@ -534,6 +586,7 @@
   });
   showRoomPanel(roomPanels[0], false);
   $('.filter').hidden = false;
+  $('#room-search').hidden = false;
   results.hidden = false;
 
   if (D.residents.length) {

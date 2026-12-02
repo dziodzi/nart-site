@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/FiraSansExtraCondensed-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=11">
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -877,6 +877,7 @@
   <div class="sec__q">
 
     <h2 id="chto-h" class="sec__a">Помещения в аренду</h2>
+    <p class="section-intro">Подберите склад, офис или помещение под производство на Софийской, 60 и найдите его на плане территории.</p>
   </div>
 
   <div class="room-picker" id="free">
@@ -886,6 +887,19 @@
       <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Производство" data-description="Сдаём цеха и мастерские для технического и пищевого производства. Условия для оборудования обсудим при просмотре.">Производство</button>
       <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Свободная" data-description="Под шоурум, кафе или мастерскую. Если нужна перепланировка, обсудим её до заключения договора.">Свободная планировка</button>
     </div>
+    <details class="room-search" id="room-search" hidden>
+      <summary>Фильтры и поиск <span id="room-search-count"></span></summary>
+      <form class="room-search__form" id="room-search-form" role="search" aria-label="Поиск помещений">
+        <label>Номер помещения<input type="search" name="query" placeholder="Например, О-207"></label>
+        <label>Корпус<select name="building"><option value="">Все корпуса</option></select></label>
+        <label>Этаж<select name="floor"><option value="">Все этажи</option></select></label>
+        <label>Площадь от, м²<input type="number" name="minArea" min="0" step="any" inputmode="decimal"></label>
+        <label>Площадь до, м²<input type="number" name="maxArea" min="0" step="any" inputmode="decimal"></label>
+        <label>Статус<select name="status"><option value="">Любой</option><option value="free">Свободно</option><option value="occupied">Занято</option></select></label>
+        <button type="reset">Сбросить фильтры</button>
+        <p id="room-search-error" role="status" hidden>Площадь «до» должна быть не меньше площади «от».</p>
+      </form>
+    </details>
     <div class="room-results" id="room-results" hidden></div>
     <div id="room-more-wrap" class="room-more-wrap" hidden>
       <button type="button" class="floor-trigger" id="room-more" aria-controls="room-results">Показать ещё помещения</button>
@@ -896,7 +910,7 @@
         <p class="room-description"></p>
         <p class="room-note" hidden>Площади и статусы приведены для примера. Фактическое наличие уточняйте у отдела аренды.</p>
         <ul class="room-list"></ul>
-        <p class="room-empty" hidden>По этому типу пока нет опубликованных вариантов. Позвоните в отдел аренды: <a href="tel:+79819845555">+7 981 984-55-55</a>.</p>
+        <p class="room-empty" hidden>По заданным условиям помещений нет. Позвоните в отдел аренды: <a href="tel:+79819845555">+7 981 984-55-55</a>.</p>
       </section>
     </template>
     <p class="visually-hidden" id="freeStatus" role="status"></p>
@@ -926,6 +940,7 @@
 
 <section class="sec diff" id="otlichie" aria-labelledby="diff-h">
   <h2 id="diff-h" class="sec__a">Доступ и охрана</h2>
+  <p class="section-intro">Здесь собраны правила въезда через КПП, порядок оформления пропусков и информация о видеонаблюдении.</p>
   <div class="site-rules">
     <div id="vyezd">
       <h3>Въезд через КПП</h3>
@@ -1046,7 +1061,7 @@
 <dialog class="floor-dialog" id="floor-dialog" aria-labelledby="floor-title" aria-describedby="floor-disclaimer">
   <header class="floor-header">
     <div><p class="floor-kicker" id="floor-address"></p><h2 id="floor-title">Планировка корпуса</h2></div>
-    <form method="dialog"><button class="floor-close" type="submit" autofocus aria-label="Закрыть"><span>Закрыть</span><b aria-hidden="true">×</b></button></form>
+    <form method="dialog"><button class="floor-close" type="submit" autofocus aria-label="Закрыть"><span aria-hidden="true">×</span></button></form>
   </header>
   <div class="floor-layout">
     <section class="floor-drawing" aria-label="Схема этажа">
@@ -1129,6 +1144,6 @@
 
 <script type="application/json" id="building-data">[{"key": "4", "address": "60 к4 литА", "label": "Корпус 4"}, {"key": "5", "address": "60 к5", "label": "Корпус 5"}, {"key": "6", "address": "60 к6", "label": "Корпус 6"}, {"key": "7", "address": "60 к7", "label": "Корпус 7"}, {"key": "8", "address": "60 к8", "label": "Корпус 8"}, {"key": "9", "address": "60 к9", "label": "Корпус 9"}, {"key": "10", "address": "60 к10", "label": "Корпус 10"}, {"key": "12", "address": "60 к12", "label": "Корпус 12"}, {"key": "16", "address": "60 к16", "label": "Корпус 16"}, {"key": "17", "address": "60 к17", "label": "Корпус 17"}, {"key": "18", "address": "60 к18", "label": "Корпус 18"}, {"key": "19", "address": "60 к19", "label": "Корпус 19"}, {"key": "21", "address": "60 к21", "label": "Корпус 21"}, {"key": "22", "address": "60 к22", "label": "Корпус 22"}, {"key": "23", "address": "60 к23", "label": "Корпус 23"}, {"key": "24", "address": "60 к24", "label": "Корпус 24"}, {"key": "25", "address": "60 к25", "label": "Корпус 25"}, {"key": "26", "address": "60 к26", "label": "Корпус 26"}, {"key": "28", "address": "60 к28", "label": "Корпус 28"}, {"key": "29", "address": "60 к29", "label": "Корпус 29"}, {"key": "30", "address": "60 к30", "label": "Корпус 30"}, {"key": "31", "address": "60 к31", "label": "Корпус 31"}, {"key": "32", "address": "60 к32", "label": "Корпус 32"}, {"key": "33-34", "address": "60 к33-34", "label": "Корпус 33-34"}, {"key": "35", "address": "60 к35", "label": "Корпус 35"}, {"key": "60АЯ", "address": "60АЯ", "label": "60АЯ"}, {"key": "60Б", "address": "60Б", "label": "60Б"}]</script>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/main.js?v=10"></script>
+<script src="assets/js/main.js?v=11"></script>
 </body>
 </html>
