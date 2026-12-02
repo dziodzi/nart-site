@@ -15,7 +15,17 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/FiraSansExtraCondensed-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=16">
+  <script>
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const finishEntrance = () => document.documentElement.classList.remove('is-entering');
+      document.documentElement.classList.add('is-entering');
+      document.addEventListener('animationend', event => {
+        if (event.animationName === 'welcome-gate') finishEntrance();
+      });
+      window.addEventListener('load', () => setTimeout(finishEntrance, 3300), { once: true });
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css?v=17">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -95,39 +105,10 @@
 
 <!-- 01 КТО -->
 <section class="estate" id="kto" aria-labelledby="h1">
-  <div class="estate__aside">
+  <div class="estate__intro">
     <p class="hero__address">Санкт-Петербург</p>
     <h1 id="h1">Софийская, 60</h1>
     <p class="hero__intro">Сдаём склады, офисы и помещения под производство напрямую, без посредников.</p>
-    <div class="estate__selection" id="mapInfo" hidden>
-      <div class="estate__selection-head">
-        <div role="status">
-          <h2 id="building-label"></h2>
-          <p id="building-address"></p>
-          <p class="building-summary" id="building-summary" hidden></p>
-        </div>
-        <div class="building-actions">
-          <button type="button" class="floor-trigger" id="building-floor" aria-haspopup="dialog" hidden>Планировка</button>
-          <a id="building-inquiry" href="mailto:info@nart.ru">Написать по аренде</a>
-        </div>
-      </div>
-      <section class="building-example" id="building-resident-example" aria-labelledby="building-example-title" hidden>
-        <div class="building-resident-heading">
-          <h3 id="building-example-title">Резиденты</h3>
-          <p id="building-resident-note" hidden>Демо-данные</p>
-        </div>
-        <ul class="resident-cards" id="building-residents" role="list"></ul>
-      </section>
-    </div>
-    <div class="estate__index">
-      <a href="#chto">Помещения в аренду</a>
-      <a href="#vyezd">Въезд и пропуска</a>
-      <a href="#video">Видеонаблюдение</a>
-    </div>
-    <a class="estate__phone" href="tel:+79819845555">+7 981 984-55-55</a>
-    <div class="estate__secondary">
-      <a class="estate__investment" href="presentation.html">Презентация для инвесторов</a>
-    </div>
   </div>
   <div class="estate__map" id="territoriya">
     <div class="estate__map-head">
@@ -856,8 +837,37 @@
       <a class="estate__credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
     </div>
   </div>
-
-
+  <div class="estate__links">
+    <div class="estate__selection" id="mapInfo" hidden>
+      <div class="estate__selection-head">
+        <div role="status">
+          <h2 id="building-label"></h2>
+          <p id="building-address"></p>
+          <p class="building-summary" id="building-summary" hidden></p>
+        </div>
+        <div class="building-actions">
+          <button type="button" class="floor-trigger" id="building-floor" aria-haspopup="dialog" hidden>Планировка</button>
+          <a id="building-inquiry" href="mailto:info@nart.ru">Написать по аренде</a>
+        </div>
+      </div>
+      <section class="building-example" id="building-resident-example" aria-labelledby="building-example-title" hidden>
+        <div class="building-resident-heading">
+          <h3 id="building-example-title">Резиденты</h3>
+          <p id="building-resident-note" hidden>Демо-данные</p>
+        </div>
+        <ul class="resident-cards" id="building-residents" role="list"></ul>
+      </section>
+    </div>
+    <div class="estate__index">
+      <a href="#chto">Помещения в аренду</a>
+      <a href="#vyezd">Въезд и пропуска</a>
+      <a href="#video">Видеонаблюдение</a>
+    </div>
+    <a class="estate__phone" href="tel:+79819845555">+7 981 984-55-55</a>
+    <div class="estate__secondary">
+      <a class="estate__investment" href="presentation.html">Презентация для инвесторов</a>
+    </div>
+  </div>
 </section>
 
 <div class="tape" aria-hidden="true"></div>
@@ -1012,6 +1022,21 @@
       <p>Можно подключить камеру у ворот, склада или офиса. С телефона можно смотреть и прямой эфир, и записи. Если нужна запись за конкретное время, напишите нам.</p>
       <a class="link" href="mailto:info@nart.ru?subject=Видеонаблюдение">Спросить о подключении камер</a>
     </div>
+    <section class="territory-photos" id="photos" aria-labelledby="photos-title">
+      <header>
+        <h2 class="sec__a" id="photos-title">Виды территории</h2>
+        <p class="section-intro">Складские корпуса и проезды между ними с высоты.</p>
+      </header>
+      <div class="pitch-carousel" data-carousel role="region" aria-label="Виды территории">
+        <div class="pitch-carousel__track" tabindex="0">
+          <figure><img src="assets/img/territory.webp" alt="Общий вид производственно-складской территории" loading="lazy"><figcaption>Общий вид · материалы НАРТ</figcaption></figure>
+          <figure><img src="assets/img/territory-west.webp" alt="Ближний вид складских корпусов" loading="lazy"><figcaption>Складские корпуса · фрагмент панорамы</figcaption></figure>
+          <figure><img src="assets/img/territory-east.webp" alt="Вид на проезды между корпусами" loading="lazy"><figcaption>Проезды · фрагмент панорамы</figcaption></figure>
+        </div>
+        <button type="button" class="pitch-carousel__prev" aria-label="Предыдущий кадр">‹</button>
+        <button type="button" class="pitch-carousel__next" aria-label="Следующий кадр">›</button>
+      </div>
+    </section>
     <section class="partner-strip" id="rezidenty" aria-labelledby="res-h">
       <header class="partner-strip__intro">
         <h3 id="res-h">Резиденты и партнёры</h3>
@@ -1035,22 +1060,6 @@
   <p>Для записи на просмотр свяжитесь с отделом аренды. Укажите тип помещения, необходимую площадь и желаемую дату начала аренды. Если есть требования к отоплению, высоте ворот или электрической мощности, сообщите их при обращении.</p>
   <p>Отдел аренды согласует время просмотра и сообщит порядок въезда через КПП.</p>
   <a class="btn" href="mailto:info@nart.ru?subject=Просмотр%20помещения%20на%20Софийской%2C%2060">Написать по аренде</a>
-</section>
-
-<section class="sec territory-photos" id="photos" aria-labelledby="photos-title">
-  <header>
-    <h2 class="sec__a" id="photos-title">Виды территории</h2>
-    <p class="section-intro">Складские корпуса и проезды между ними с высоты.</p>
-  </header>
-      <div class="pitch-carousel" data-carousel role="region" aria-label="Виды территории">
-        <div class="pitch-carousel__track" tabindex="0">
-          <figure><img src="assets/img/territory.webp" alt="Общий вид производственно-складской территории" loading="lazy"><figcaption>Общий вид · материалы НАРТ</figcaption></figure>
-          <figure><img src="assets/img/territory-west.webp" alt="Ближний вид складских корпусов" loading="lazy"><figcaption>Складские корпуса · фрагмент панорамы</figcaption></figure>
-          <figure><img src="assets/img/territory-east.webp" alt="Вид на проезды между корпусами" loading="lazy"><figcaption>Проезды · фрагмент панорамы</figcaption></figure>
-        </div>
-        <button type="button" class="pitch-carousel__prev" aria-label="Предыдущий кадр">‹</button>
-        <button type="button" class="pitch-carousel__next" aria-label="Следующий кадр">›</button>
-      </div>
 </section>
 
 <section class="sec territory-news" id="news" aria-labelledby="news-title">

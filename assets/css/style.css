@@ -59,12 +59,14 @@ a:hover .bar { transform: rotate(-62deg); }
 /* ---------- План и справочная ---------- */
 .estate {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  grid-template-areas: "map intro" "map links";
+  grid-template-rows: auto 1fr;
   align-items: start;
-  gap: clamp(20px, 2.4vw, 36px);
+  gap: 20px clamp(20px, 2.4vw, 36px);
   padding: clamp(22px, 3.2vw, 48px) var(--pad);
 }
-.estate__map { min-width: 0; border-left: var(--rule); padding-left: clamp(16px, 2.4vw, 36px); }
+.estate__map { grid-area: map; min-width: 0; padding-right: clamp(16px, 2.4vw, 36px); border-right: var(--rule); }
 .estate__map-head, .estate__map-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
 .estate__map-head { justify-content: space-between; margin-bottom: 10px; }
 .estate__map-head h2 { font: 800 clamp(24px, 3vw, 42px)/1 var(--f-cond); }
@@ -113,11 +115,13 @@ a:hover .bar { transform: rotate(-62deg); }
 }
 .estate__select select:hover { background: var(--white); }
 .estate__credit { margin-left: auto; font-size: 13px; }
-.estate__aside { min-width: 0; padding-top: 12px; border-top: 5px solid var(--red); }
+.estate__intro { grid-area: intro; min-width: 0; }
+.estate__intro::after { content: ""; display: block; width: 48px; height: 4px; margin-top: 18px; background: var(--red); }
+.estate__links { grid-area: links; min-width: 0; }
 .hero__address { font-size: 15px; color: var(--grey); }
 .estate h1 { margin-top: 8px; font: 900 clamp(42px, 6.15vw, 105px)/.93 var(--f-cond); }
 .hero__intro { margin-top: 14px; max-width: 34ch; }
-.estate__index { display: grid; margin-top: clamp(16px, 2.7vw, 38px); border-bottom: var(--rule); }
+.estate__index { display: grid; border-bottom: var(--rule); }
 .estate__index a { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: var(--rule); text-decoration: none; font-weight: 600; }
 .estate__index a:hover { color: var(--action); }
 .estate__selection {
@@ -150,7 +154,7 @@ a:hover .bar { transform: rotate(-62deg); }
 /* ---------- Появление первого экрана ---------- */
 .entry-intro { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  html:not(:has(:target, :focus-visible)) .entry-intro {
+  .is-entering .entry-intro {
     position: fixed;
     inset: 0;
     z-index: 80;
@@ -167,7 +171,7 @@ a:hover .bar { transform: rotate(-62deg); }
   .entry-intro__arm { transform-box: view-box; transform-origin: 4.2px 10px; animation: lift-logo-arm 1.15s ease-in-out both; }
   .entry-intro__name { margin-top: 6px; font: 800 clamp(32px,6vw,52px)/1 var(--f-cond); animation: reveal-intro-copy .4s .35s both; }
   .entry-intro__phrase { margin-top: 7px; color: var(--grey); font: 400 clamp(12px,2.2vw,17px)/1.3 var(--f-mono); animation: reveal-intro-copy .48s .54s both; }
-  html:not(:has(:target, :focus-visible)) .estate__drawing::after {
+  .is-entering .estate__drawing::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -176,7 +180,7 @@ a:hover .bar { transform: rotate(-62deg); }
     pointer-events: none;
     animation: unfold-plan .4s 1.96s ease-in-out both;
   }
-  html:not(:has(:target)) #plan .entry-marker:not(:hover, :focus-visible, [aria-pressed="true"]) .entry-arm {
+  .is-entering #plan .entry-arm {
     animation: welcome-gate .82s 2.36s ease-in-out;
   }
 }
@@ -272,7 +276,7 @@ a:hover .bar { transform: rotate(-62deg); }
 .site-rules {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(150px, .62fr) minmax(0, 1.15fr);
-  grid-template-areas: "entry pass video" "booking booking video" "partners partners partners";
+  grid-template-areas: "entry pass video" "booking booking video" "photos photos photos" "partners partners partners";
   grid-template-rows: max-content 1fr auto;
   gap: clamp(20px, 3vw, 42px) clamp(20px, 3vw, 46px);
   margin-top: 24px;
@@ -444,7 +448,7 @@ a:hover .bar { transform: rotate(-62deg); }
   .pass { width: min(100%, 290px); }
 }
 @media (min-width: 701px) and (max-width: 1050px) {
-  .site-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "entry pass" "video video" "booking booking" "partners partners"; grid-template-rows: auto; }
+  .site-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "entry pass" "video video" "booking booking" "photos photos" "partners partners"; grid-template-rows: auto; }
   #video { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; align-items: start; }
   .cctv__demo { grid-row: span 3; margin-bottom: 0; }
   .contact__direct .links { justify-content: center; }
@@ -455,12 +459,10 @@ a:hover .bar { transform: rotate(-62deg); }
   .top__menu { padding-inline: 12px; }
   .top__tel { font-size: 18px; padding: 0 12px; }
   .estate, .site-rules, .rentals, .contact__grid { grid-template-columns: minmax(0, 1fr); }
-  .site-rules { grid-template-areas: "entry" "video" "partners" "booking"; grid-template-rows: auto; }
+  .site-rules { grid-template-areas: "entry" "video" "photos" "partners" "booking"; grid-template-rows: auto; }
   .site-rules .pass { display: none; }
-  .estate__map { padding: 18px 0 0; border-left: 0; border-top: var(--rule); }
   .estate__map-tools { justify-content: center; gap: 8px 14px; }
   .estate__credit { margin-left: 0; }
-  .estate__aside { padding-top: 10px; text-align: center; }
   .hero__intro { margin-inline: auto; }
   .estate__index { text-align: left; }
   .room-list { --room-card-inset: 12px; gap: 8px; }
@@ -797,7 +799,7 @@ button.floor-unit:hover { background: #d7dfcd; }
   .estate__secondary { justify-content: center; }
 }
 @media (min-width: 701px) and (max-width: 1050px) and (orientation: portrait) {
-  .site-rules { grid-template-areas: "entry pass" "video video" "partners partners" "booking booking"; }
+  .site-rules { grid-template-areas: "entry pass" "video video" "photos photos" "partners partners" "booking booking"; }
 }
 
 .section-intro { max-width: 62ch; margin-top: 10px; color: var(--grey); }
@@ -952,7 +954,7 @@ body:has(.archive-map[open]) { overflow: hidden; }
   position: absolute; inset: auto auto 0 0; max-width: 100%; padding: 7px 12px;
   color: #fff; background: #111d; font-size: clamp(12px, 1.3vw, 15px);
 }
-.territory-photos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(18px, 4vw, 64px); align-items: start; border-top: var(--rule); }
+.territory-photos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(18px, 4vw, 64px); align-items: center; grid-area: photos; min-width: 0; padding: clamp(18px, 3vw, 42px); background: #e4e0d6; border-block: var(--rule); }
 .territory-photos .pitch-carousel__track { aspect-ratio: 16 / 9; }
 .partner-strip__description { margin: 10px 0 16px; }
 .cookie-notice {
@@ -967,4 +969,16 @@ body:has(.archive-map[open]) { overflow: hidden; }
 .cookie-notice button { border: 0; background: var(--ink); color: var(--paper); min-height: 44px; padding: 0 12px; font: inherit; font-weight: 700; cursor: pointer; }
 @media (max-width: 700px) {
   .territory-photos { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 700px), (max-width: 900px) and (orientation: portrait) {
+  .estate {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "map" "links";
+    grid-template-rows: auto;
+  }
+  .estate__intro, .estate__links { text-align: center; }
+  .estate__intro::after, .hero__intro { margin-inline: auto; }
+  .estate__map { padding: 0; border: 0; }
+  .estate__secondary { justify-content: center; }
 }
