@@ -238,6 +238,7 @@
   var floorUnits = $('#floor-units');
   var floorUnitsSecondary = $('#floor-units-secondary');
   var floorRoomList = $('#floor-room-list');
+  var floorRoomSelect = $('#floor-room-select');
   var floorStairs = $('#floor-stair-links');
   var floorSpecPanel = $('#floor-spec-panel');
   var floorSpecs = $('#floor-specs');
@@ -267,7 +268,8 @@
     var levels = Array.from(new Set(rooms.map(function (room) { return String(room.floor); })));
     levels.sort(function (a, b) { return a.localeCompare(b, 'ru', { numeric: true }); });
     var levelButtons = new Map();
-    $('#floor-title').textContent = building.label + ' / Планировка';
+    $('#floor-title').textContent = building.label;
+    $('#floor-address').textContent = 'Софийская улица, ' + building.address;
     floorLevels.replaceChildren();
     setFloorZoom(100);
     function showLevel(level, initialRoom) {
@@ -289,6 +291,9 @@
       });
       floorRoomList.replaceChildren();
       floorRoomList.scrollTop = 0;
+      $('#floor-room-count').textContent = String(units.length).padStart(2, '0');
+      floorRoomSelect.replaceChildren(new Option('Нет свободных помещений', ''));
+      floorRoomSelect.disabled = units.every(function (room) { return Boolean(room.resident); });
       $('#floor-list-help').hidden = units.length <= 3;
       floorStairs.replaceChildren();
       var levelIndex = levels.indexOf(level);
@@ -306,9 +311,10 @@
         controls.forEach(function (buttons, item) {
           buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(item === room)); });
         });
+        floorRoomSelect.value = room ? room.unit : '';
         floorSpecPanel.hidden = !room;
         $('#floor-detail-room').textContent = room
-          ? room.unit + ' / ' + room.type + ' / Свободно в демо-каталоге'
+          ? room.unit + ' · ' + room.type
           : 'На этом этаже нет свободных помещений';
         if (!room) return;
 
@@ -354,10 +360,19 @@
         if (room.type === 'Офис' || room.type === 'Свободная') shape.classList.add('floor-unit--window');
         var row = document.createElement(tag);
         row.className = 'floor-room-row' + (occupied ? ' floor-room-row--occupied' : '');
-        row.textContent = room.unit + ' · ' + fmt(room.area) + ' м²' + (occupied ? ' · Занято' : '');
+        var number = document.createElement('span');
+        number.className = 'floor-room-number';
+        number.textContent = room.unit;
+        var kind = document.createElement('span');
+        kind.textContent = occupied ? 'Занято' : room.type === 'Свободная' ? 'Свободная планировка' : room.type;
+        var area = document.createElement('span');
+        area.className = 'floor-room-area';
+        area.textContent = fmt(room.area) + ' м²';
+        row.append(number, kind, area);
         if (!occupied) {
           shape.setAttribute('aria-label', room.unit + ', ' + room.type + ', ' + fmt(room.area) + ' м²');
           controls.set(room, [shape, row]);
+          floorRoomSelect.add(new Option(room.unit + ' · ' + fmt(room.area) + ' м²', room.unit));
           [shape, row].forEach(function (button) {
             button.type = 'button';
             button.addEventListener('click', function () { selectUnit(room); });
@@ -366,6 +381,10 @@
         (index < split ? floorUnits : floorUnitsSecondary).appendChild(shape);
         floorRoomList.appendChild(row);
       });
+      if (!floorRoomSelect.disabled) floorRoomSelect.remove(0);
+      floorRoomSelect.onchange = function () {
+        selectUnit(units.find(function (room) { return room.unit === floorRoomSelect.value && !room.resident; }));
+      };
       selectUnit(controls.has(initialRoom) ? initialRoom : units.find(function (room) { return !room.resident; }));
     }
 
@@ -379,6 +398,8 @@
     });
     showLevel(preferredRoom ? String(preferredRoom.floor) : levels[0], preferredRoom);
     floorDialog.showModal();
+    floorDialog.scrollTop = 0;
+    floorViewport.scrollLeft = 0;
   }
 
   $('#building-floor').addEventListener('click', function () { openFloor(buildingSelect.value); });

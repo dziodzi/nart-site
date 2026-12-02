@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/FiraSansExtraCondensed-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -991,19 +991,14 @@
 
 <dialog class="floor-dialog" id="floor-dialog" aria-labelledby="floor-title" aria-describedby="floor-disclaimer">
   <header class="floor-header">
-    <h2 id="floor-title">Планировка корпуса</h2>
-    <form method="dialog"><button class="floor-close" type="submit" autofocus>Закрыть</button></form>
-    <p id="floor-disclaimer">Демонстрационная схема. Контуры и расположение помещений условные.</p>
+    <div><p class="floor-kicker" id="floor-address"></p><h2 id="floor-title">Планировка корпуса</h2></div>
+    <form method="dialog"><button class="floor-close" type="submit" autofocus aria-label="Закрыть"><span>Закрыть</span><b aria-hidden="true">×</b></button></form>
   </header>
   <div class="floor-layout">
     <section class="floor-drawing" aria-label="Схема этажа">
       <div class="floor-tools">
         <div class="floor-levels" id="floor-levels" role="group" aria-label="Этаж"></div>
-        <div class="floor-zoom" role="group" aria-label="Масштаб схемы">
-          <button type="button" id="floor-zoom-out" aria-label="Уменьшить схему">−</button>
-          <output id="floor-zoom-value" aria-live="polite">100%</output>
-          <button type="button" id="floor-zoom-in" aria-label="Увеличить схему">+</button>
-        </div>
+
       </div>
       <div class="floor-viewport" id="floor-viewport" tabindex="0" role="region" aria-label="Схема помещений. Выберите помещение">
         <div class="floor-sheet" id="floor-sheet">
@@ -1019,10 +1014,20 @@
           <div class="floor-units" id="floor-units-secondary" role="group" aria-label="Помещения по нижней стороне прохода" hidden></div>
         </div>
       </div>
-      <p class="floor-legend">Дуга у стены обозначает дверь. Двойная линия на фасаде обозначает окно.</p>
+      <div class="floor-drawing-foot">
+        <p class="floor-legend"><span>Двери и окна обозначены на плане</span><small id="floor-disclaimer">Демонстрационная схема</small></p>
+        <div class="floor-zoom" role="group" aria-label="Масштаб схемы">
+          <button type="button" id="floor-zoom-out" aria-label="Уменьшить схему">−</button>
+          <output id="floor-zoom-value" aria-live="polite">100%</output>
+          <button type="button" id="floor-zoom-in" aria-label="Увеличить схему">+</button>
+        </div>
+      </div>
     </section>
     <section class="floor-index" aria-labelledby="floor-index-title">
-      <h3 id="floor-index-title">Помещения на этаже</h3>
+      <div class="floor-index-head"><h3 id="floor-index-title">Помещения на этаже</h3><span id="floor-room-count"></span></div>
+      <label class="floor-picker">Выбрать помещение
+        <select id="floor-room-select"></select>
+      </label>
       <p class="floor-list-help" id="floor-list-help" hidden>Список прокручивается</p>
       <div class="floor-room-list" id="floor-room-list" tabindex="0" role="region" aria-label="Список помещений на этаже"></div>
       <div class="floor-detail">
@@ -1069,6 +1074,6 @@
 
 <script type="application/json" id="building-data">[{"key": "4", "address": "60 к4 литА", "label": "Корпус 4"}, {"key": "5", "address": "60 к5", "label": "Корпус 5"}, {"key": "6", "address": "60 к6", "label": "Корпус 6"}, {"key": "7", "address": "60 к7", "label": "Корпус 7"}, {"key": "8", "address": "60 к8", "label": "Корпус 8"}, {"key": "9", "address": "60 к9", "label": "Корпус 9"}, {"key": "10", "address": "60 к10", "label": "Корпус 10"}, {"key": "12", "address": "60 к12", "label": "Корпус 12"}, {"key": "16", "address": "60 к16", "label": "Корпус 16"}, {"key": "17", "address": "60 к17", "label": "Корпус 17"}, {"key": "18", "address": "60 к18", "label": "Корпус 18"}, {"key": "19", "address": "60 к19", "label": "Корпус 19"}, {"key": "21", "address": "60 к21", "label": "Корпус 21"}, {"key": "22", "address": "60 к22", "label": "Корпус 22"}, {"key": "23", "address": "60 к23", "label": "Корпус 23"}, {"key": "24", "address": "60 к24", "label": "Корпус 24"}, {"key": "25", "address": "60 к25", "label": "Корпус 25"}, {"key": "26", "address": "60 к26", "label": "Корпус 26"}, {"key": "28", "address": "60 к28", "label": "Корпус 28"}, {"key": "29", "address": "60 к29", "label": "Корпус 29"}, {"key": "30", "address": "60 к30", "label": "Корпус 30"}, {"key": "31", "address": "60 к31", "label": "Корпус 31"}, {"key": "32", "address": "60 к32", "label": "Корпус 32"}, {"key": "33-34", "address": "60 к33-34", "label": "Корпус 33-34"}, {"key": "35", "address": "60 к35", "label": "Корпус 35"}, {"key": "60АЯ", "address": "60АЯ", "label": "60АЯ"}, {"key": "60Б", "address": "60Б", "label": "60Б"}]</script>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/main.js?v=2"></script>
+<script src="assets/js/main.js?v=3"></script>
 </body>
 </html>
