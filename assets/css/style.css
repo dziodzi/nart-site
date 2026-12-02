@@ -856,7 +856,7 @@ body:has(.floor-dialog[open]) { overflow: hidden; }
 .room-search__advanced { border-top: 1px solid #bcb6a9; }
 .room-search__advanced summary { justify-content: start; }
 #room-search-reset { border: 0; background: none; padding: 4px 0; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.partner-strip { display: block; padding: clamp(14px, 2vw, 26px) 0 0; border-top: var(--rule); border-bottom: 0; background: transparent; }
+.partner-strip { display: block; padding: 0; background: transparent; }
 .partner-strip__intro, .partner-strip__case {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
   padding: 12px 0; gap: 6px 16px;
@@ -958,7 +958,18 @@ body:has(.archive-map[open]) { overflow: hidden; }
   position: absolute; inset: auto auto 0 0; max-width: 100%; padding: 7px 12px;
   color: #fff; background: #111d; font-size: clamp(12px, 1.3vw, 15px);
 }
-.territory-photos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(18px, 4vw, 64px); align-items: center; grid-area: photos; min-width: 0; padding: clamp(18px, 3vw, 42px); background: var(--paper); }
+.territory-photos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(18px, 4vw, 64px);
+  align-items: center;
+  grid-area: photos;
+  min-width: 0;
+  margin-inline: calc(-1 * var(--pad));
+  padding: clamp(18px, 3vw, 42px) var(--pad);
+  background: var(--paper);
+  border-block: var(--section-rule, var(--rule));
+}
 .territory-photos .pitch-carousel__track { aspect-ratio: 16 / 9; }
 .partner-strip__description { margin: 10px 0 16px; }
 .cookie-notice {
@@ -1001,7 +1012,6 @@ body:has(.archive-map[open]) { overflow: hidden; }
   body:not(.pitch) #content > section { border-bottom: 0; }
   .estate__index { border-bottom: var(--section-rule); }
   .estate__index a:not(:first-child) { border-top: var(--section-rule); }
-  .partner-strip { border-top: var(--section-rule); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
