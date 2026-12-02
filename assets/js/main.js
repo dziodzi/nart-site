@@ -442,7 +442,10 @@
     panel.setAttribute('aria-labelledby', title.id);
     filter.setAttribute('aria-controls', panel.id);
     title.textContent = filter.textContent;
-    $('.room-description', panel).textContent = filter.dataset.description;
+    title.classList.toggle('visually-hidden', !filter.dataset.f);
+    var description = $('.room-description', panel);
+    description.textContent = filter.dataset.description;
+    description.hidden = !filter.dataset.description;
     $('.room-note', panel).hidden = !demoOffers || !list.length;
     $('.room-empty', panel).hidden = list.length > 0;
     var roomList = $('.room-list', panel);

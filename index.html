@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/FiraSansExtraCondensed-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=13">
+  <link rel="stylesheet" href="assets/css/style.css?v=15">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -882,13 +882,9 @@
 
   <div class="room-picker" id="free">
     <div class="room-search" id="room-search" role="search" aria-label="Поиск и фильтры помещений" hidden>
-      <label class="room-search__query">Найти помещение<input type="search" id="room-search-query" placeholder="Номер помещения, например О-207"></label>
-      <div class="room-search__top">
-        <h3>Фильтры</h3>
-        <span id="room-search-count"></span>
-      </div>
+      <label class="room-search__query">Найти по номеру<input type="search" id="room-search-query" placeholder="Например, О-207"></label>
       <div class="filter" role="group" aria-label="Тип помещения">
-        <button type="button" aria-pressed="false" aria-controls="room-results" data-f="" data-description="Все типы помещений на Софийской, 60.">Все типы</button>
+        <button type="button" aria-pressed="false" aria-controls="room-results" data-f="" data-description="">Все типы</button>
         <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Склад" data-description="Подойдут для хранения, сортировки и сборки заказов. Грузовик может подъехать прямо к воротам.">Склады</button>
         <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Офис" data-description="Можно снять небольшой кабинет или целый этаж рядом со складом или цехом.">Офисы</button>
         <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Производство" data-description="Сдаём цеха и мастерские для технического и пищевого производства. Условия для оборудования обсудим при просмотре.">Производство</button>
@@ -899,12 +895,18 @@
         <div class="room-search__form" id="room-search-fields">
           <label>Корпус<select name="building"><option value="">Все корпуса</option></select></label>
           <label>Этаж<select name="floor"><option value="">Все этажи</option></select></label>
-          <label>Площадь от, м²<input type="number" name="minArea" min="0" step="any" inputmode="decimal"></label>
-          <label>Площадь до, м²<input type="number" name="maxArea" min="0" step="any" inputmode="decimal"></label>
           <label>Статус<select name="status"><option value="">Любой</option><option value="free">Свободно</option><option value="occupied">Занято</option></select></label>
+          <fieldset class="room-search__range">
+            <legend>Площадь, м²</legend>
+            <input type="number" name="minArea" min="0" step="any" inputmode="decimal" aria-label="Площадь от, м²" placeholder="От">
+            <input type="number" name="maxArea" min="0" step="any" inputmode="decimal" aria-label="Площадь до, м²" placeholder="До">
+          </fieldset>
         </div>
       </details>
-      <button type="button" id="room-search-reset" hidden>Сбросить фильтры</button>
+      <div class="room-search__results">
+        <span id="room-search-count"></span>
+        <button type="button" id="room-search-reset" hidden>Сбросить фильтры</button>
+      </div>
       <p id="room-search-error" role="status" hidden>Площадь «до» должна быть не меньше площади «от».</p>
     </div>
     <div class="room-results" id="room-results" hidden></div>
@@ -1148,7 +1150,7 @@
 
 <script type="application/json" id="building-data">[{"key": "4", "address": "60 к4 литА", "label": "Корпус 4"}, {"key": "5", "address": "60 к5", "label": "Корпус 5"}, {"key": "6", "address": "60 к6", "label": "Корпус 6"}, {"key": "7", "address": "60 к7", "label": "Корпус 7"}, {"key": "8", "address": "60 к8", "label": "Корпус 8"}, {"key": "9", "address": "60 к9", "label": "Корпус 9"}, {"key": "10", "address": "60 к10", "label": "Корпус 10"}, {"key": "12", "address": "60 к12", "label": "Корпус 12"}, {"key": "16", "address": "60 к16", "label": "Корпус 16"}, {"key": "17", "address": "60 к17", "label": "Корпус 17"}, {"key": "18", "address": "60 к18", "label": "Корпус 18"}, {"key": "19", "address": "60 к19", "label": "Корпус 19"}, {"key": "21", "address": "60 к21", "label": "Корпус 21"}, {"key": "22", "address": "60 к22", "label": "Корпус 22"}, {"key": "23", "address": "60 к23", "label": "Корпус 23"}, {"key": "24", "address": "60 к24", "label": "Корпус 24"}, {"key": "25", "address": "60 к25", "label": "Корпус 25"}, {"key": "26", "address": "60 к26", "label": "Корпус 26"}, {"key": "28", "address": "60 к28", "label": "Корпус 28"}, {"key": "29", "address": "60 к29", "label": "Корпус 29"}, {"key": "30", "address": "60 к30", "label": "Корпус 30"}, {"key": "31", "address": "60 к31", "label": "Корпус 31"}, {"key": "32", "address": "60 к32", "label": "Корпус 32"}, {"key": "33-34", "address": "60 к33-34", "label": "Корпус 33-34"}, {"key": "35", "address": "60 к35", "label": "Корпус 35"}, {"key": "60АЯ", "address": "60АЯ", "label": "60АЯ"}, {"key": "60Б", "address": "60Б", "label": "60Б"}]</script>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/main.js?v=12"></script>
+<script src="assets/js/main.js?v=13"></script>
 <script src="assets/js/archive-map.js" defer></script>
 </body>
 </html>

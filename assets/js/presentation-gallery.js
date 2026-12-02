@@ -3,24 +3,17 @@
   document.querySelectorAll('[data-carousel]').forEach(carousel => {
     const track = carousel.querySelector('.pitch-carousel__track');
     const slides = Array.from(track.children);
-    const pause = carousel.querySelector('.pitch-carousel__pause');
     let index = 0;
     let visible = false;
-    let paused = reducedMotion.matches;
     let pointerInside = false;
     let timer;
 
-    function updatePauseButton() {
-      pause.textContent = paused ? '▶' : 'Ⅱ';
-      pause.setAttribute('aria-label', paused ? 'Возобновить автоматическое листание' : 'Остановить автоматическое листание');
-    }
-
     function restart() {
       clearTimeout(timer);
-      if (paused || !visible || document.hidden || pointerInside || carousel.contains(document.activeElement) || document.querySelector('dialog[open]')) return;
+      if (reducedMotion.matches || !visible || document.hidden || pointerInside || carousel.contains(document.activeElement) || document.querySelector('dialog[open]')) return;
       timer = setTimeout(() => {
         if (!document.querySelector('dialog[open]')) advance(1);
-      }, 6500);
+      }, 7000);
     }
 
     function advance(direction) {
@@ -31,11 +24,6 @@
 
     carousel.querySelector('.pitch-carousel__prev').addEventListener('click', () => advance(-1));
     carousel.querySelector('.pitch-carousel__next').addEventListener('click', () => advance(1));
-    pause.addEventListener('click', () => {
-      paused = !paused;
-      updatePauseButton();
-      restart();
-    });
     track.addEventListener('scroll', () => {
       index = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
       restart();
@@ -53,12 +41,7 @@
     carousel.addEventListener('focusout', () => requestAnimationFrame(restart));
     document.addEventListener('visibilitychange', restart);
     document.addEventListener('close', restart, true);
-    reducedMotion.addEventListener('change', event => {
-      paused = event.matches;
-      updatePauseButton();
-      restart();
-    });
+    reducedMotion.addEventListener('change', restart);
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; restart(); }, { threshold: .35 }).observe(carousel);
-    updatePauseButton();
   });
 })();

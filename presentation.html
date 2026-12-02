@@ -8,8 +8,8 @@
   <title>Софийская, 60 — инвесторам и партнёрам · НАРТ</title>
   <link rel="icon" href="assets/img/favicon.svg">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=13">
-  <link rel="stylesheet" href="assets/css/presentation.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=15">
+  <link rel="stylesheet" href="assets/css/presentation.css?v=6">
 </head>
 <body class="pitch">
   <a class="skip" href="#content">К содержанию</a>
@@ -36,7 +36,6 @@
         </div>
         <button type="button" class="pitch-carousel__prev" aria-label="Предыдущий кадр">‹</button>
         <button type="button" class="pitch-carousel__next" aria-label="Следующий кадр">›</button>
-        <button type="button" class="pitch-carousel__pause" aria-label="Остановить автоматическое листание">Ⅱ</button>
       </div>
     </section>
     <section class="pitch-evidence" aria-labelledby="pitch-evidence-title">
@@ -45,7 +44,7 @@
         <h2 id="pitch-evidence-title">Склады, офисы и производство по одному адресу</h2>
         <p>Сдаём помещения напрямую. Помогаем подобрать корпус под работу арендатора, согласовать осмотр и организовать въезд через КПП.</p>
         <p>Софийская овощебаза работала здесь десятилетиями. После переезда оптовой торговли в 2024 году часть площадей заняла логистика.</p>
-        <button class="pitch-text-link pitch-history-trigger" id="pitch-history-open" type="button" aria-haspopup="dialog">История Софийской, 60</button>
+        <a class="pitch-text-link" href="#history">История Софийской, 60</a>
       </div>
       <aside class="pitch-lease" aria-label="Пример сделки на площадке">
         <p class="pitch-kicker">Пример аренды · 2025</p>
@@ -53,6 +52,17 @@
         <p>Компания «Орбис» арендовала площади под логистику в комплексе НАРТ.</p>
         <a class="pitch-text-link" href="https://www.dp.ru/a/2025/08/14/na-zakrivshejsja-sofijskoj-ovoshhebaze">Деловой Петербург · 14 августа 2025</a>
       </aside>
+    </section>
+    <section class="sec territory-history" id="history" aria-labelledby="history-title">
+      <div>
+        <h2 class="sec__a" id="history-title">История Софийской, 60</h2>
+        <p>Петербуржцы знают этот адрес как Софийскую овощебазу. Здесь десятилетиями принимали, хранили и развозили овощи и фрукты. После переезда оптовой торговли в 2024 году территория получила новое назначение. Сегодня НАРТ сдаёт здесь склады, офисы и помещения под производство.</p>
+      </div>
+      <ol class="history-years">
+        <li><time datetime="1939">1939</time><p>На карте Ленинграда в этом районе отмечен овощной комбинат № 4. <button class="archive-trigger" type="button" data-archive-map aria-haspopup="dialog">Открыть карту 1939 года</button></p></li>
+        <li><time datetime="1976">1976</time><p>В справочнике автобусных маршрутов есть остановка «4-й овощной комбинат». <a href="https://www.kupsilla.ru/archive/tram/bus76r.pdf#page=17">Автобусный справочник</a></p></li>
+        <li><time datetime="1988">1988</time><p>В телефонном справочнике по адресу Софийская, 60 указана база «Невская». <a href="https://www.edu-4.narod.ru/LGTS-88-101-200.pdf#page=12">Телефонный справочник</a></p></li>
+      </ol>
     </section>
     <section class="pitch-location" id="location" aria-labelledby="pitch-location-title">
       <div>
@@ -107,7 +117,6 @@
           </div>
           <button type="button" class="pitch-carousel__prev" aria-label="Предыдущий кадр">‹</button>
           <button type="button" class="pitch-carousel__next" aria-label="Следующий кадр">›</button>
-          <button type="button" class="pitch-carousel__pause" aria-label="Остановить автоматическое листание">Ⅱ</button>
         </div>
         <dl>
           <div><dt>Корпуса и инженерия</dt><dd>Обновлять корпуса под конкретные задачи арендаторов, от тёплого хранения до производства с повышенными требованиями к мощности.</dd></div>
@@ -128,31 +137,7 @@
     </section>
   </main>
   <footer class="pitch-footer"><a href="index.html#territoriya">План территории НАРТ</a><a href="index.html">На главную</a></footer>
-  <dialog class="pitch-history" id="pitch-history" aria-labelledby="pitch-history-title">
-    <header>
-      <h2 id="pitch-history-title">История Софийской, 60</h2>
-      <form method="dialog"><button type="submit" class="pitch-history-close" aria-label="Закрыть историю" autofocus>×</button></form>
-    </header>
-    <div class="pitch-history__body">
-      <p>Петербуржцы знают этот адрес как Софийскую овощебазу. Здесь десятилетиями принимали, хранили и развозили овощи и фрукты.</p>
-  <ol class="history-years">
-    <li><time datetime="1939">1939</time><p>На карте Ленинграда в этом районе отмечен овощной комбинат № 4. <button class="archive-trigger" type="button" data-archive-map aria-haspopup="dialog">Открыть карту 1939 года</button></p></li>
-    <li><time datetime="1976">1976</time><p>В справочнике автобусных маршрутов есть остановка «4-й овощной комбинат». <a href="https://www.kupsilla.ru/archive/tram/bus76r.pdf#page=17">Автобусный справочник</a></p></li>
-    <li><time datetime="1988">1988</time><p>В телефонном справочнике по адресу Софийская, 60 указана база «Невская». <a href="https://www.edu-4.narod.ru/LGTS-88-101-200.pdf#page=12">Телефонный справочник</a></p></li>
-  </ol>
-      <p>После переезда оптовой торговли в 2024 году НАРТ стал развивать площадку для складов, офисов и производства.</p>
-    </div>
-  </dialog>
-  <script>
-    const historyDialog = document.getElementById('pitch-history');
-    document.getElementById('pitch-history-open').addEventListener('click', () => historyDialog.showModal());
-    historyDialog.addEventListener('click', event => {
-      if (event.target !== historyDialog) return;
-      const bounds = historyDialog.getBoundingClientRect();
-      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) historyDialog.close();
-    });
-  </script>
 <script src="assets/js/archive-map.js" defer></script>
-<script src="assets/js/presentation-gallery.js" defer></script>
+<script src="assets/js/presentation-gallery.js?v=2" defer></script>
 </body>
 </html>
