@@ -869,7 +869,7 @@
       <button type="button" class="floor-trigger" id="room-more" aria-controls="room-results">Показать ещё помещения</button>
     </div>
     <template id="room-panel-template">
-      <section class="room-panel" inert>
+      <section class="room-panel" hidden>
         <h3></h3>
         <p class="room-description"></p>
         <p class="room-note" hidden>Площади и статусы приведены для примера. Фактическое наличие уточняйте у отдела аренды.</p>
@@ -998,7 +998,8 @@
         <div class="floor-sheet" id="floor-sheet">
           <div class="floor-units" id="floor-units" role="group" aria-label="Помещения по верхней стороне прохода"></div>
           <div class="floor-circulation">
-            <p>Проход</p>
+            <p class="floor-passage"><span id="floor-entry" hidden>Вход</span><span>Проход</span></p>
+            <div class="floor-services" id="floor-services" role="group" aria-label="Служебные зоны" hidden></div>
             <div class="floor-stairs">
               <span class="floor-stairs__symbol" aria-hidden="true"></span>
               <span>Лестница</span>
@@ -1006,13 +1007,14 @@
             </div>
           </div>
           <div class="floor-units" id="floor-units-secondary" role="group" aria-label="Помещения по нижней стороне прохода" hidden></div>
-          <div class="floor-services" id="floor-services" role="group" aria-label="Служебные зоны" hidden></div>
         </div>
       </div>
+      <p class="floor-legend">Дуга у стены обозначает дверь. Двойная линия на фасаде обозначает окно.</p>
     </section>
     <section class="floor-index" aria-labelledby="floor-index-title">
       <h3 id="floor-index-title">Помещения на этаже</h3>
-      <div class="floor-room-list" id="floor-room-list" role="group" aria-label="Выбрать помещение из списка"></div>
+      <p class="floor-list-help" id="floor-list-help" hidden>Список прокручивается</p>
+      <div class="floor-room-list" id="floor-room-list" tabindex="0" role="region" aria-label="Список помещений на этаже"></div>
       <div class="floor-detail">
         <p id="floor-detail-room" role="status"></p>
         <div id="floor-spec-panel" hidden>
