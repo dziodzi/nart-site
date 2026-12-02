@@ -31,7 +31,14 @@ window.NART = {
     { type: "Производство", building: "12", unit: "П-120", area: 290, floor: "1", height: 5.5, power: 60, note: "Отдельный вход" },
     { type: "Свободная", building: "25", unit: "У-307", area: 108, floor: "3", height: 3.2, power: 20, note: "Открытая планировка" },
     { type: "Свободная", building: "30", unit: "У-206", area: 142, floor: "2", height: 3.4, power: 24, note: "Отдельная лестница со двора" },
-    { type: "Свободная", building: "21", unit: "У-105", area: 120, floor: "1", height: 3.5, power: 20, note: "Вход со двора" }
+    { type: "Свободная", building: "21", unit: "У-105", area: 120, floor: "1", height: 3.5, power: 20, note: "Вход со двора" },
+    { type: "Офис", building: "25", unit: "О-208", area: 45, floor: "2", height: 3, power: 8, note: "Кабинет рядом с лестницей" },
+    { type: "Офис", building: "25", unit: "О-209", area: 62, floor: "2", height: 3, power: 12, note: "Два кабинета" },
+    { type: "Офис", building: "25", unit: "О-308", area: 29, floor: "3", height: 3, power: 6, note: "Окна во двор" },
+    { type: "Офис", building: "25", unit: "О-408", area: 36, floor: "4", height: 3, power: 8, note: "Кабинет с отдельным входом с этажа" },
+    { type: "Офис", building: "24", unit: "О-205", area: 52, floor: "2", height: 3, power: 10, note: "Два кабинета" },
+    { type: "Офис", building: "24", unit: "О-305", area: 34, floor: "3", height: 3, power: 8, note: "Окна на улицу" },
+    { type: "Офис", building: "35", unit: "О-214", area: 38, floor: "2", height: 3, power: 8, note: "Кабинет рядом с лестницей" }
   ],
 
   occupied: [
@@ -59,6 +66,13 @@ window.NART = {
     { type: "Офис", building: "21", unit: "О-210", area: 47, floor: "2", resident: "svet" },
     { type: "Офис", building: "21", unit: "О-314", area: 55, floor: "3", resident: "svet" }
   ],
+
+  // Служебные зоны только для указанных демонстрационных этажей.
+  floorServices: {
+    "24": { "1": ["Санузел"], "2": ["Санузел", "Кухня"], "3": ["Санузел"] },
+    "25": { "1": ["Санузел", "Тамбур"], "2": ["Санузел", "Кухня"], "3": ["Санузел"], "4": ["Санузел"] },
+    "35": { "1": ["Санузел", "Тамбур"], "2": ["Санузел"] }
+  },
 
   residents: [
     { id: "red-bull", name: "Red Bull Racing", logo: "red-bull-racing.svg", logoSize: 68 },

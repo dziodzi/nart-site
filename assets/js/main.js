@@ -164,6 +164,9 @@
     });
   }
 
+  var yandexMaps = $$('[data-yandex-map]');
+  var defaultYandexUrls = yandexMaps.map(function (link) { return link.href; });
+
   function selectBuilding(key) {
     var building = buildingData.find(function (item) { return item.key === key; });
     buildingSelect.value = building ? building.key : '';
@@ -180,6 +183,13 @@
       summary.textContent = 'Этажи на схеме: ' + levels.join(', ') + ' · Помещений: ' + rooms.length;
     }
     renderBuildingResidents(building ? building.key : null);
+    yandexMaps.forEach(function (link, index) {
+      link.href = building
+        ? 'https://yandex.ru/maps/?text=' + encodeURIComponent('Санкт-Петербург, Софийская улица, ' + building.address)
+        : defaultYandexUrls[index];
+      if (building) link.setAttribute('aria-label', 'Яндекс Карты: ' + building.label);
+      else link.removeAttribute('aria-label');
+    });
     if (!building) return;
     $('#building-label').textContent = building.label;
     $('#building-address').textContent = 'Софийская улица, ' + building.address;
@@ -214,6 +224,8 @@
   var floorDialog = $('#floor-dialog');
   var floorLevels = $('#floor-levels');
   var floorUnits = $('#floor-units');
+  var floorUnitsSecondary = $('#floor-units-secondary');
+  var floorServices = $('#floor-services');
   var floorRoomList = $('#floor-room-list');
   var floorStairs = $('#floor-stair-links');
   var floorSpecPanel = $('#floor-spec-panel');
@@ -254,7 +266,23 @@
       });
       var units = rooms.filter(function (room) { return String(room.floor) === level; });
       var controls = new Map();
-      floorUnits.replaceChildren();
+      var split = Math.ceil(units.length / 2);
+      [floorUnits, floorUnitsSecondary].forEach(function (band, index) {
+        var roomsInBand = index ? units.slice(split) : units.slice(0, split);
+        band.replaceChildren();
+        band.hidden = !roomsInBand.length;
+        band.style.gridTemplateColumns = roomsInBand.map(function (room) {
+          return 'minmax(88px, ' + Math.max(1, Math.sqrt(Number(room.area) || 0)) + 'fr)';
+        }).join(' ');
+      });
+      var services = ((D.floorServices || {})[buildingKey] || {})[level] || [];
+      floorServices.hidden = !services.length;
+      floorServices.replaceChildren();
+      services.forEach(function (name) {
+        var service = document.createElement('span');
+        service.textContent = name;
+        floorServices.appendChild(service);
+      });
       floorRoomList.replaceChildren();
       floorStairs.replaceChildren();
       var levelIndex = levels.indexOf(level);
@@ -268,10 +296,6 @@
         });
         floorStairs.appendChild(step);
       });
-      floorUnits.style.gridTemplateColumns = units.map(function (room) {
-        return 'minmax(0, ' + Math.max(1, Math.sqrt(Number(room.area) || 0)) + 'fr)';
-      }).join(' ');
-
       function selectUnit(room) {
         controls.forEach(function (buttons, item) {
           buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(item === room)); });
@@ -285,7 +309,7 @@
         floorSpecs.replaceChildren();
         [
           ['Площадь', room.area ? fmt(room.area) + ' м²' : ''],
-          ['Электромощность', room.power ? fmt(room.power) + ' кВт' : ''],
+          ['Мощность', room.power ? fmt(room.power) + ' кВт' : ''],
           ['Высота потолка', room.height ? room.height.toLocaleString('ru-RU') + ' м' : ''],
           ['Этаж', room.floor],
           ['Отопление', room.heating],
@@ -306,24 +330,29 @@
         );
       }
 
-      units.forEach(function (room) {
+      units.forEach(function (room, index) {
         var occupied = Boolean(room.resident);
         var tag = occupied ? 'div' : 'button';
         var shape = document.createElement(tag);
         shape.className = 'floor-unit' + (occupied ? ' floor-unit--occupied' : '');
-        shape.textContent = room.unit + (occupied ? ' · Занято' : '');
+        var name = document.createElement('span');
+        name.className = 'floor-unit-id';
+        name.textContent = room.unit;
+        var meta = document.createElement('small');
+        meta.textContent = occupied ? 'Занято' : fmt(room.area) + ' м²';
+        shape.append(name, meta);
         var row = document.createElement(tag);
         row.className = 'floor-room-row' + (occupied ? ' floor-room-row--occupied' : '');
         row.textContent = room.unit + ' · ' + fmt(room.area) + ' м²' + (occupied ? ' · Занято' : '');
         if (!occupied) {
-          shape.setAttribute('aria-label', room.unit + ', ' + room.type);
+          shape.setAttribute('aria-label', room.unit + ', ' + room.type + ', ' + fmt(room.area) + ' м²');
           controls.set(room, [shape, row]);
           [shape, row].forEach(function (button) {
             button.type = 'button';
             button.addEventListener('click', function () { selectUnit(room); });
           });
         }
-        floorUnits.appendChild(shape);
+        (index < split ? floorUnits : floorUnitsSecondary).appendChild(shape);
         floorRoomList.appendChild(row);
       });
       selectUnit(controls.has(initialRoom) ? initialRoom : units.find(function (room) { return !room.resident; }));
