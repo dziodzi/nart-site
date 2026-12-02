@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/FiraSansExtraCondensed-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -845,6 +845,10 @@
       <a href="#video">Видеонаблюдение</a>
     </div>
     <a class="estate__phone" href="tel:+79819845555">+7 981 984-55-55</a>
+    <div class="estate__secondary">
+      <a href="#history">История базы</a>
+      <a class="estate__investment" href="presentation.html">Презентация для инвесторов</a>
+    </div>
   </div>
 </section>
 
@@ -987,7 +991,37 @@
 </section>
 
 
+<section class="sec territory-history" id="history" aria-labelledby="history-title">
+  <div>
+    <h2 class="sec__a" id="history-title">История Софийской базы</h2>
+    <p>До появления складов и офисов на Софийской, 60 здесь работала плодоовощная база. Следы её истории сохранились на карте Ленинграда, в городских справочниках и в названиях остановок.</p>
+  </div>
+  <ol class="history-years">
+    <li><time datetime="1939">1939</time><p>На карте Ленинграда в этом районе отмечен овощной комбинат № 4. <a href="https://nart.mitusov.com/v5/#history">Историческая справка</a></p></li>
+    <li><time datetime="1976">1976</time><p>В справочнике автобусных маршрутов есть остановка «4-й овощной комбинат». <a href="https://www.kupsilla.ru/archive/tram/bus76r.pdf#page=17">Автобусный справочник</a></p></li>
+    <li><time datetime="1988">1988</time><p>В телефонном справочнике по адресу Софийская, 60 указана база «Невская». <a href="https://www.edu-4.narod.ru/LGTS-88-101-200.pdf#page=12">Телефонный справочник</a></p></li>
+  </ol>
+</section>
+
+<section class="sec territory-news" id="news" aria-labelledby="news-title">
+  <h2 class="sec__a" id="news-title">Новости территории</h2>
+  <div class="territory-news__list">
+    <article><time datetime="2025-08-14">14 августа 2025</time><h3><a href="https://www.dp.ru/a/2025/08/14/na-zakrivshejsja-sofijskoj-ovoshhebaze">На Софийскую, 60 пришла логистическая компания</a></h3><p>«Орбис» арендовал 3,5 тыс. м² в производственно-складском комплексе НАРТ.</p></article>
+    <article><time datetime="2025-04-10">10 апреля 2025</time><h3><a href="https://www.fontanka.ru/2025/04/10/75326927/">Что известно о переустройстве площадки</a></h3><p>«Фонтанка» собрала сведения о демонтаже корпусов и статусе документов по площадке.</p></article>
+    <article><time datetime="2025-03-22">22 марта 2025</time><h3><a href="https://mr-7.ru/articles/2025/03/22/v-peterburge-snosiat-byvshie-sklady-ovoshchebazy-na-sofiiskoi-ulitse-news">Начался демонтаж части бывших хранилищ</a></h3><p>В публикации перечислены старые здания, для которых были выданы разрешения на снос.</p></article>
+    <article><time datetime="2024-10-23">23 октября 2024</time><h3><a href="https://www.fontanka.ru/2024/10/23/74246390/">Оптовая торговля переехала в Петро-Славянку</a></h3><p>НАРТ завершал перенос овощебазы на новую площадку. Этот переезд изменил назначение территории на Софийской, 60.</p></article>
+  </div>
+</section>
+
 </main>
+
+<template id="floor-door-template">
+  <svg class="floor-door" viewBox="0 0 32 30" aria-hidden="true" focusable="false">
+    <path class="floor-door-gap" d="M3 27h25"/>
+    <path class="floor-door-leaf" d="M4 27V4"/>
+    <path class="floor-door-arc" d="M4 4a23 23 0 0 1 23 23"/>
+  </svg>
+</template>
 
 <dialog class="floor-dialog" id="floor-dialog" aria-labelledby="floor-title" aria-describedby="floor-disclaimer">
   <header class="floor-header">
@@ -1002,7 +1036,6 @@
       </div>
       <div class="floor-viewport" id="floor-viewport" tabindex="0" role="region" aria-label="Схема помещений. Выберите помещение">
         <div class="floor-sheet" id="floor-sheet">
-          <div class="floor-axis" aria-hidden="true"><span>А</span><span>Б</span><span>В</span><span>Г</span></div>
           <div class="floor-footprint">
             <div class="floor-units" id="floor-units" role="group" aria-label="Помещения по верхней стороне прохода"></div>
             <div class="floor-circulation">
@@ -1059,7 +1092,9 @@
       <a href="#chto">Помещения в аренду</a>
       <a href="#infrastruktura">Инфраструктура</a>
       <a href="#otlichie">Доступ и охрана</a>
-      <a href="development/">Инвесторам и партнёрам</a>
+      <a href="#history">История базы</a>
+      <a href="#news">Новости территории</a>
+      <a href="presentation.html">Инвесторам и партнёрам</a>
     </nav>
     <div class="foot__group">
       <h2>Отдел аренды</h2>
@@ -1079,6 +1114,6 @@
 
 <script type="application/json" id="building-data">[{"key": "4", "address": "60 к4 литА", "label": "Корпус 4"}, {"key": "5", "address": "60 к5", "label": "Корпус 5"}, {"key": "6", "address": "60 к6", "label": "Корпус 6"}, {"key": "7", "address": "60 к7", "label": "Корпус 7"}, {"key": "8", "address": "60 к8", "label": "Корпус 8"}, {"key": "9", "address": "60 к9", "label": "Корпус 9"}, {"key": "10", "address": "60 к10", "label": "Корпус 10"}, {"key": "12", "address": "60 к12", "label": "Корпус 12"}, {"key": "16", "address": "60 к16", "label": "Корпус 16"}, {"key": "17", "address": "60 к17", "label": "Корпус 17"}, {"key": "18", "address": "60 к18", "label": "Корпус 18"}, {"key": "19", "address": "60 к19", "label": "Корпус 19"}, {"key": "21", "address": "60 к21", "label": "Корпус 21"}, {"key": "22", "address": "60 к22", "label": "Корпус 22"}, {"key": "23", "address": "60 к23", "label": "Корпус 23"}, {"key": "24", "address": "60 к24", "label": "Корпус 24"}, {"key": "25", "address": "60 к25", "label": "Корпус 25"}, {"key": "26", "address": "60 к26", "label": "Корпус 26"}, {"key": "28", "address": "60 к28", "label": "Корпус 28"}, {"key": "29", "address": "60 к29", "label": "Корпус 29"}, {"key": "30", "address": "60 к30", "label": "Корпус 30"}, {"key": "31", "address": "60 к31", "label": "Корпус 31"}, {"key": "32", "address": "60 к32", "label": "Корпус 32"}, {"key": "33-34", "address": "60 к33-34", "label": "Корпус 33-34"}, {"key": "35", "address": "60 к35", "label": "Корпус 35"}, {"key": "60АЯ", "address": "60АЯ", "label": "60АЯ"}, {"key": "60Б", "address": "60Б", "label": "60Б"}]</script>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/main.js?v=3"></script>
+<script src="assets/js/main.js?v=4"></script>
 </body>
 </html>

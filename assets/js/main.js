@@ -245,6 +245,7 @@
   var floorInquiry = $('#floor-inquiry');
   var floorViewport = $('#floor-viewport');
   var floorSheet = $('#floor-sheet');
+  var floorDoor = $('#floor-door-template');
   var zoomOut = $('#floor-zoom-out');
   var zoomIn = $('#floor-zoom-in');
   var floorZoom = 100;
@@ -351,12 +352,12 @@
         name.className = 'floor-unit-id';
         name.textContent = room.unit;
         var meta = document.createElement('small');
-        meta.textContent = occupied ? 'Занято' : fmt(room.area) + ' м²';
+        meta.textContent = occupied ? 'Занято' : room.type;
         var fixture = document.createElement('span');
         fixture.className = 'floor-fixture';
         fixture.dataset.kind = room.type === 'Офис' ? 'desk' : room.type === 'Склад' ? 'rack' : 'workbench';
         fixture.setAttribute('aria-hidden', 'true');
-        shape.append(name, meta, fixture);
+        shape.append(name, meta, fixture, floorDoor.content.cloneNode(true));
         if (room.type === 'Офис' || room.type === 'Свободная') shape.classList.add('floor-unit--window');
         var row = document.createElement(tag);
         row.className = 'floor-room-row' + (occupied ? ' floor-room-row--occupied' : '');
