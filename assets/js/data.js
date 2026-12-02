@@ -18,7 +18,20 @@ window.NART = {
     { type: "Производство", building: "35", unit: "П-115", area: 360, floor: "1", note: "грузовые ворота", height: 6, power: 75, heating: "Отапливается", access: "Грузовые ворота" },
     { type: "Свободная", building: "30", unit: "У-102", area: 300, floor: "1", note: "открытая планировка", height: 4, power: 40, heating: "Отапливается", access: "Отдельный вход" },
     { type: "Свободная", building: "24", unit: "У-105", area: 110, floor: "1", note: "вход со двора", height: 3.2, power: 22, heating: "Центральное", access: "Вход со двора" },
-    { type: "Свободная", building: "32", unit: "У-204", area: 180, floor: "2", note: "угловое помещение", height: 3.4, power: 28, heating: "Уточнить", access: "Вход через общий холл" }
+    { type: "Свободная", building: "32", unit: "У-204", area: 180, floor: "2", note: "угловое помещение", height: 3.4, power: 28, heating: "Уточнить", access: "Вход через общий холл" },
+    { type: "Склад", building: "35", unit: "С-117", area: 250, floor: "1", height: 6, power: 40, note: "Зона разгрузки у ворот" },
+    { type: "Склад", building: "6", unit: "С-209", area: 190, floor: "2", height: 4.2, power: 25, note: "Подъём груза на этаж согласуется отдельно" },
+    { type: "Склад", building: "10", unit: "С-128", area: 480, floor: "1", height: 6, power: 55, note: "Прямой подъезд к воротам" },
+    { type: "Офис", building: "25", unit: "О-304", area: 51, floor: "3", height: 2.9, power: 10, note: "Два кабинета" },
+    { type: "Офис", building: "25", unit: "О-406", area: 83, floor: "4", height: 3, power: 14, note: "Кабинеты вдоль фасада" },
+    { type: "Офис", building: "24", unit: "О-301", area: 65, floor: "3", height: 3, power: 12, note: "Три кабинета" },
+    { type: "Офис", building: "35", unit: "О-210", area: 64, floor: "2", height: 3, power: 12, note: "Кабинеты над цехом" },
+    { type: "Производство", building: "35", unit: "П-118", area: 175, floor: "1", height: 5, power: 45, note: "Место под вытяжку" },
+    { type: "Производство", building: "29", unit: "П-205", area: 160, floor: "2", height: 3.8, power: 36, note: "Помещение под лёгкое производство" },
+    { type: "Производство", building: "12", unit: "П-120", area: 290, floor: "1", height: 5.5, power: 60, note: "Отдельный вход" },
+    { type: "Свободная", building: "25", unit: "У-307", area: 108, floor: "3", height: 3.2, power: 20, note: "Открытая планировка" },
+    { type: "Свободная", building: "30", unit: "У-206", area: 142, floor: "2", height: 3.4, power: 24, note: "Отдельная лестница со двора" },
+    { type: "Свободная", building: "21", unit: "У-105", area: 120, floor: "1", height: 3.5, power: 20, note: "Вход со двора" }
   ],
 
   occupied: [
@@ -30,7 +43,21 @@ window.NART = {
     { type: "Производство", building: "29", unit: "П-104", area: 280, floor: "1", resident: "sever" },
     { type: "Производство", building: "35", unit: "П-116", area: 240, floor: "1", resident: "forma" },
     { type: "Свободная", building: "30", unit: "У-101", area: 144, floor: "1", resident: "liniya" },
-    { type: "Свободная", building: "32", unit: "У-201", area: 126, floor: "2", resident: "kadr" }
+    { type: "Свободная", building: "32", unit: "У-201", area: 126, floor: "2", resident: "kadr" },
+    { type: "Офис", building: "25", unit: "О-306", area: 56, floor: "3", resident: "grafit" },
+    { type: "Офис", building: "25", unit: "О-407", area: 48, floor: "4", resident: "grafit" },
+    { type: "Офис", building: "24", unit: "О-307", area: 42, floor: "3", resident: "mayak" },
+    { type: "Свободная", building: "24", unit: "У-106", area: 86, floor: "1", resident: "mayak" },
+    { type: "Склад", building: "6", unit: "С-207", area: 150, floor: "2", resident: "neva" },
+    { type: "Склад", building: "10", unit: "С-129", area: 310, floor: "1", resident: "neva" },
+    { type: "Производство", building: "35", unit: "П-119", area: 150, floor: "1", resident: "reika" },
+    { type: "Офис", building: "35", unit: "О-212", area: 46, floor: "2", resident: "reika" },
+    { type: "Производство", building: "12", unit: "П-122", area: 220, floor: "1", resident: "promves" },
+    { type: "Производство", building: "29", unit: "П-207", area: 155, floor: "2", resident: "promves" },
+    { type: "Свободная", building: "30", unit: "У-207", area: 96, floor: "2", resident: "fokus" },
+    { type: "Свободная", building: "21", unit: "У-106", area: 80, floor: "1", resident: "fokus" },
+    { type: "Офис", building: "21", unit: "О-210", area: 47, floor: "2", resident: "svet" },
+    { type: "Офис", building: "21", unit: "О-314", area: 55, floor: "3", resident: "svet" }
   ],
 
   residents: [
@@ -41,6 +68,13 @@ window.NART = {
     { id: "sever", name: "Северный Пакет", mark: "СП" },
     { id: "forma", name: "Форма Цех", mark: "ФЦ" },
     { id: "liniya", name: "Линия Объект", mark: "ЛО" },
-    { id: "kadr", name: "Кадр Студио", mark: "КС" }
+    { id: "kadr", name: "Кадр Студио", mark: "КС" },
+    { id: "grafit", name: "Графит Проект", mark: "ГП" },
+    { id: "mayak", name: "Маяк Сервис", mark: "МС" },
+    { id: "neva", name: "Невская Тара", mark: "НТ" },
+    { id: "reika", name: "Рейка Мебель", mark: "РМ" },
+    { id: "promves", name: "Промвес", mark: "ПВ" },
+    { id: "fokus", name: "Фокус Студия", mark: "ФС" },
+    { id: "svet", name: "Световая Линия", mark: "СЛ" }
   ]
 };

@@ -157,7 +157,9 @@
         unit.textContent = [room.unit, room.type, fmt(room.area) + ' м²'].filter(Boolean).join(' · ');
         units.appendChild(unit);
       });
-      card.append(logo, name, units);
+      var details = document.createElement('div');
+      details.append(name, units);
+      card.append(logo, details);
       list.appendChild(card);
     });
   }
@@ -169,7 +171,14 @@
       shape.setAttribute('aria-pressed', String(Boolean(building && shape.dataset.building === building.key)));
     });
     buildingInfo.hidden = !building;
-    $('#building-floor').hidden = !building || !floorRooms.has(building.key);
+    var rooms = building ? floorRooms.get(building.key) : null;
+    $('#building-floor').hidden = !rooms;
+    var summary = $('#building-summary');
+    summary.hidden = !rooms;
+    if (rooms) {
+      var levels = Array.from(new Set(rooms.map(function (room) { return Number(room.floor); }))).sort(function (a, b) { return a - b; });
+      summary.textContent = 'Этажи на схеме: ' + levels.join(', ') + ' · Помещений: ' + rooms.length;
+    }
     renderBuildingResidents(building ? building.key : null);
     if (!building) return;
     $('#building-label').textContent = building.label;

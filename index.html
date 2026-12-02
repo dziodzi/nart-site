@@ -824,15 +824,18 @@
         <div role="status">
           <h2 id="building-label"></h2>
           <p id="building-address"></p>
+          <p class="building-summary" id="building-summary" hidden></p>
         </div>
         <div class="building-actions">
           <button type="button" class="floor-trigger" id="building-floor" aria-haspopup="dialog" hidden>Планировка</button>
-          <a id="building-inquiry" href="mailto:info@nart.ru">Спросить о свободных помещениях</a>
+          <a id="building-inquiry" href="mailto:info@nart.ru">Написать по аренде</a>
         </div>
       </div>
       <section class="building-example" id="building-resident-example" aria-labelledby="building-example-title" hidden>
-        <h3 id="building-example-title">Резиденты корпуса</h3>
-        <p id="building-resident-note" hidden>Демо-данные. Компании здесь показаны для примера.</p>
+        <div class="building-resident-heading">
+          <h3 id="building-example-title">Резиденты</h3>
+          <p id="building-resident-note" hidden>Демо-данные</p>
+        </div>
         <ul class="resident-cards" id="building-residents" role="list"></ul>
       </section>
     </div>
