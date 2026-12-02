@@ -206,6 +206,10 @@
   var floorLevels = $('#floor-levels');
   var floorUnits = $('#floor-units');
   var floorRoomList = $('#floor-room-list');
+  var floorStairs = $('#floor-stair-links');
+  var floorSpecPanel = $('#floor-spec-panel');
+  var floorSpecs = $('#floor-specs');
+  var floorInquiry = $('#floor-inquiry');
   var floorViewport = $('#floor-viewport');
   var floorSheet = $('#floor-sheet');
   var zoomOut = $('#floor-zoom-out');
@@ -243,6 +247,18 @@
       var controls = new Map();
       floorUnits.replaceChildren();
       floorRoomList.replaceChildren();
+      floorStairs.replaceChildren();
+      var levelIndex = levels.indexOf(level);
+      [levels[levelIndex - 1], levels[levelIndex + 1]].filter(Boolean).forEach(function (target) {
+        var step = document.createElement('button');
+        step.type = 'button';
+        step.textContent = 'На ' + target + ' этаж';
+        step.addEventListener('click', function () {
+          showLevel(target);
+          levelButtons.get(target).focus();
+        });
+        floorStairs.appendChild(step);
+      });
       floorUnits.style.gridTemplateColumns = units.map(function (room) {
         return 'minmax(0, ' + Math.max(1, Math.sqrt(Number(room.area) || 0)) + 'fr)';
       }).join(' ');
@@ -251,29 +267,57 @@
         controls.forEach(function (buttons, item) {
           buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(item === room)); });
         });
-        $('#floor-detail-room').textContent = room.unit + ' / ' + room.type + ', ' + fmt(room.area) + ' м²';
-        var note = $('#floor-detail-note');
-        note.textContent = (room.resident ? 'Занято' : 'Свободно в демо-каталоге') + (room.note ? ' · ' + room.note : '');
-        note.hidden = false;
+        floorSpecPanel.hidden = !room;
+        $('#floor-detail-room').textContent = room
+          ? room.unit + ' / ' + room.type + ' / Свободно в демо-каталоге'
+          : 'На этом этаже нет свободных помещений';
+        if (!room) return;
+
+        floorSpecs.replaceChildren();
+        [
+          ['Площадь', room.area ? fmt(room.area) + ' м²' : ''],
+          ['Электромощность', room.power ? fmt(room.power) + ' кВт' : ''],
+          ['Высота потолка', room.height ? room.height.toLocaleString('ru-RU') + ' м' : ''],
+          ['Этаж', room.floor],
+          ['Отопление', room.heating],
+          ['Доступ', room.access],
+          ['Особенности', room.note]
+        ].forEach(function (spec) {
+          if (!spec[1]) return;
+          var entry = document.createElement('div');
+          var key = document.createElement('dt');
+          var value = document.createElement('dd');
+          key.textContent = spec[0];
+          value.textContent = spec[1];
+          entry.append(key, value);
+          floorSpecs.appendChild(entry);
+        });
+        floorInquiry.href = 'mailto:info@nart.ru?subject=' + encodeURIComponent(
+          'Параметры помещения ' + room.unit + ', ' + building.label
+        );
       }
 
       units.forEach(function (room) {
-        var shape = document.createElement('button');
-        shape.type = 'button';
-        shape.className = 'floor-unit';
-        shape.textContent = room.unit;
-        shape.setAttribute('aria-label', room.unit + ', ' + room.type);
-        var row = document.createElement('button');
-        row.type = 'button';
-        row.textContent = room.unit + ' · ' + fmt(room.area) + ' м²' + (room.resident ? ' · Занято' : '');
-        controls.set(room, [shape, row]);
-        [shape, row].forEach(function (button) {
-          button.addEventListener('click', function () { selectUnit(room); });
-        });
+        var occupied = Boolean(room.resident);
+        var tag = occupied ? 'div' : 'button';
+        var shape = document.createElement(tag);
+        shape.className = 'floor-unit' + (occupied ? ' floor-unit--occupied' : '');
+        shape.textContent = room.unit + (occupied ? ' · Занято' : '');
+        var row = document.createElement(tag);
+        row.className = 'floor-room-row' + (occupied ? ' floor-room-row--occupied' : '');
+        row.textContent = room.unit + ' · ' + fmt(room.area) + ' м²' + (occupied ? ' · Занято' : '');
+        if (!occupied) {
+          shape.setAttribute('aria-label', room.unit + ', ' + room.type);
+          controls.set(room, [shape, row]);
+          [shape, row].forEach(function (button) {
+            button.type = 'button';
+            button.addEventListener('click', function () { selectUnit(room); });
+          });
+        }
         floorUnits.appendChild(shape);
         floorRoomList.appendChild(row);
       });
-      selectUnit(units.includes(initialRoom) ? initialRoom : units[0]);
+      selectUnit(controls.has(initialRoom) ? initialRoom : units.find(function (room) { return !room.resident; }));
     }
 
     levels.forEach(function (level) {

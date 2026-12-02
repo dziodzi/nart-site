@@ -991,16 +991,27 @@
       <div class="floor-viewport" id="floor-viewport" tabindex="0" role="region" aria-label="Схема помещений. Выберите помещение">
         <div class="floor-sheet" id="floor-sheet">
           <div class="floor-units" id="floor-units" role="group" aria-label="Помещения на схеме"></div>
-          <p>ПРОХОД</p>
+          <div class="floor-circulation">
+            <p>Проход</p>
+            <div class="floor-stairs">
+              <span class="floor-stairs__symbol" aria-hidden="true"></span>
+              <span>Лестница</span>
+              <div id="floor-stair-links" class="floor-stair-links"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
     <section class="floor-index" aria-labelledby="floor-index-title">
       <h3 id="floor-index-title">Помещения на этаже</h3>
       <div class="floor-room-list" id="floor-room-list" role="group" aria-label="Выбрать помещение из списка"></div>
-      <div class="floor-detail" role="status">
-        <p id="floor-detail-room"></p>
-        <p id="floor-detail-note" hidden></p>
+      <div class="floor-detail">
+        <p id="floor-detail-room" role="status"></p>
+        <div id="floor-spec-panel" hidden>
+          <p class="floor-spec-caption">Демонстрационные характеристики</p>
+          <dl class="floor-specs" id="floor-specs"></dl>
+          <a class="floor-inquiry" id="floor-inquiry" href="mailto:info@nart.ru">Уточнить параметры у отдела аренды</a>
+        </div>
       </div>
     </section>
   </div>
