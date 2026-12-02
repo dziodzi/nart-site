@@ -434,7 +434,7 @@
   var panelTemplate = $('#room-panel-template');
 
   function buildRoomPanel(filter, index) {
-    var list = catalog.filter(function (room) { return room.type === filter.dataset.f; });
+    var list = catalog.filter(function (room) { return !filter.dataset.f || room.type === filter.dataset.f; });
     var panel = panelTemplate.content.firstElementChild.cloneNode(true);
     var title = $('h3', panel);
     panel.id = 'room-panel-' + index;
@@ -466,7 +466,7 @@
       status.textContent = label + ' · ' + (occupied ? 'Занято' : 'Свободно');
       item.append(title, status);
       var detail = document.createElement('p');
-      detail.textContent = [room.floor ? 'Этаж ' + room.floor : '', room.note].filter(Boolean).join(' · ');
+      detail.textContent = [!filter.dataset.f ? (room.type === 'Свободная' ? 'Свободная планировка' : room.type) : '', room.floor ? 'Этаж ' + room.floor : '', room.note].filter(Boolean).join(' · ');
       if (detail.textContent) item.appendChild(detail);
       roomList.appendChild(item);
       cards.push({ room: room, element: item });
@@ -507,8 +507,12 @@
   var activeRoomPanel = roomPanels[0];
   var roomMore = $('#room-more');
   var roomMoreWrap = $('#room-more-wrap');
-  var search = $('#room-search-form');
-  var searchFields = search.elements;
+  var search = $('#room-search');
+  var searchFields = Object.fromEntries($$('#room-search-fields [name]').map(function (field) {
+    return [field.name, field];
+  }));
+  searchFields.query = $('#room-search-query');
+  var searchReset = $('#room-search-reset');
   var matches = [];
   var buildingsWithRooms = new Set(catalog.map(function (room) { return String(room.building); }));
   buildingData.forEach(function (building) {
@@ -548,19 +552,19 @@
     $('.room-note', activeRoomPanel.panel).hidden = !demoOffers || !matches.length;
     roomMoreWrap.hidden = matches.length <= activeRoomPanel.limit;
     $('#room-search-count').textContent = 'Найдено: ' + matches.length;
+    searchReset.hidden = activeRoomPanel === roomPanels[0] && Object.values(searchFields).every(function (field) { return !field.value; });
     if (announce) $('#freeStatus').textContent = activeRoomPanel.filter.textContent + '. Найдено: ' + matches.length;
   }
 
-  search.addEventListener('submit', function (event) { event.preventDefault(); });
   search.addEventListener('input', function () {
     activeRoomPanel.limit = 6;
     updateRoomCardLimit(true);
   });
-  search.addEventListener('reset', function () {
-    requestAnimationFrame(function () {
-      activeRoomPanel.limit = 6;
-      updateRoomCardLimit(true);
-    });
+  searchReset.addEventListener('click', function () {
+    Object.values(searchFields).forEach(function (field) { field.value = ''; });
+    roomPanels[0].limit = 6;
+    showRoomPanel(roomPanels[0], true);
+    searchFields.query.focus();
   });
   function showRoomPanel(selected, announce) {
     activeRoomPanel = selected;
@@ -585,14 +589,17 @@
     }
   });
   showRoomPanel(roomPanels[0], false);
-  $('.filter').hidden = false;
   $('#room-search').hidden = false;
   results.hidden = false;
 
   if (D.residents.length) {
     $('#resident-directory-label').textContent = demoOffers ? 'Примеры в демо-каталоге' : 'Все резиденты';
     var directory = $('#resident-directory-list');
-    D.residents.forEach(function (resident) { directory.appendChild(createResidentCard(resident)); });
+    D.residents.forEach(function (resident) {
+      var name = document.createElement('li');
+      name.textContent = resident.name;
+      directory.appendChild(name);
+    });
     $('#resident-directory').hidden = false;
   }
 })();

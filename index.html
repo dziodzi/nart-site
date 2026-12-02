@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/FiraSansExtraCondensed-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <link rel="stylesheet" href="assets/css/style.css?v=13">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -866,7 +866,7 @@
     <p>Петербуржцы знают этот адрес как Софийскую овощебазу. Здесь десятилетиями принимали, хранили и развозили овощи и фрукты. После переезда оптовой торговли в 2024 году территория получила новое назначение. Сегодня НАРТ сдаёт здесь склады, офисы и помещения под производство.</p>
   </div>
   <ol class="history-years">
-    <li><time datetime="1939">1939</time><p>На карте Ленинграда в этом районе отмечен овощной комбинат № 4. <a href="https://nart.mitusov.com/v5/#history">Историческая справка</a></p></li>
+    <li><time datetime="1939">1939</time><p>На карте Ленинграда в этом районе отмечен овощной комбинат № 4. <button class="archive-trigger" type="button" data-archive-map aria-haspopup="dialog">Открыть карту 1939 года</button></p></li>
     <li><time datetime="1976">1976</time><p>В справочнике автобусных маршрутов есть остановка «4-й овощной комбинат». <a href="https://www.kupsilla.ru/archive/tram/bus76r.pdf#page=17">Автобусный справочник</a></p></li>
     <li><time datetime="1988">1988</time><p>В телефонном справочнике по адресу Софийская, 60 указана база «Невская». <a href="https://www.edu-4.narod.ru/LGTS-88-101-200.pdf#page=12">Телефонный справочник</a></p></li>
   </ol>
@@ -881,25 +881,32 @@
   </div>
 
   <div class="room-picker" id="free">
-    <div class="filter" hidden role="group" aria-label="Тип помещения">
-      <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Склад" data-description="Подойдут для хранения, сортировки и сборки заказов. Грузовик может подъехать прямо к воротам.">Склады</button>
-      <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Офис" data-description="Можно снять небольшой кабинет или целый этаж рядом со складом или цехом.">Офисы</button>
-      <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Производство" data-description="Сдаём цеха и мастерские для технического и пищевого производства. Условия для оборудования обсудим при просмотре.">Производство</button>
-      <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Свободная" data-description="Под шоурум, кафе или мастерскую. Если нужна перепланировка, обсудим её до заключения договора.">Свободная планировка</button>
+    <div class="room-search" id="room-search" role="search" aria-label="Поиск и фильтры помещений" hidden>
+      <label class="room-search__query">Найти помещение<input type="search" id="room-search-query" placeholder="Номер помещения, например О-207"></label>
+      <div class="room-search__top">
+        <h3>Фильтры</h3>
+        <span id="room-search-count"></span>
+      </div>
+      <div class="filter" role="group" aria-label="Тип помещения">
+        <button type="button" aria-pressed="false" aria-controls="room-results" data-f="" data-description="Все типы помещений на Софийской, 60.">Все типы</button>
+        <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Склад" data-description="Подойдут для хранения, сортировки и сборки заказов. Грузовик может подъехать прямо к воротам.">Склады</button>
+        <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Офис" data-description="Можно снять небольшой кабинет или целый этаж рядом со складом или цехом.">Офисы</button>
+        <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Производство" data-description="Сдаём цеха и мастерские для технического и пищевого производства. Условия для оборудования обсудим при просмотре.">Производство</button>
+        <button type="button" aria-pressed="false" aria-controls="room-results" data-f="Свободная" data-description="Под шоурум, кафе или мастерскую. Если нужна перепланировка, обсудим её до заключения договора.">Свободная планировка</button>
+      </div>
+      <details class="room-search__advanced">
+        <summary>Корпус, этаж, площадь и статус</summary>
+        <div class="room-search__form" id="room-search-fields">
+          <label>Корпус<select name="building"><option value="">Все корпуса</option></select></label>
+          <label>Этаж<select name="floor"><option value="">Все этажи</option></select></label>
+          <label>Площадь от, м²<input type="number" name="minArea" min="0" step="any" inputmode="decimal"></label>
+          <label>Площадь до, м²<input type="number" name="maxArea" min="0" step="any" inputmode="decimal"></label>
+          <label>Статус<select name="status"><option value="">Любой</option><option value="free">Свободно</option><option value="occupied">Занято</option></select></label>
+        </div>
+      </details>
+      <button type="button" id="room-search-reset" hidden>Сбросить фильтры</button>
+      <p id="room-search-error" role="status" hidden>Площадь «до» должна быть не меньше площади «от».</p>
     </div>
-    <details class="room-search" id="room-search" hidden>
-      <summary>Фильтры и поиск <span id="room-search-count"></span></summary>
-      <form class="room-search__form" id="room-search-form" role="search" aria-label="Поиск помещений">
-        <label>Номер помещения<input type="search" name="query" placeholder="Например, О-207"></label>
-        <label>Корпус<select name="building"><option value="">Все корпуса</option></select></label>
-        <label>Этаж<select name="floor"><option value="">Все этажи</option></select></label>
-        <label>Площадь от, м²<input type="number" name="minArea" min="0" step="any" inputmode="decimal"></label>
-        <label>Площадь до, м²<input type="number" name="maxArea" min="0" step="any" inputmode="decimal"></label>
-        <label>Статус<select name="status"><option value="">Любой</option><option value="free">Свободно</option><option value="occupied">Занято</option></select></label>
-        <button type="reset">Сбросить фильтры</button>
-        <p id="room-search-error" role="status" hidden>Площадь «до» должна быть не меньше площади «от».</p>
-      </form>
-    </details>
     <div class="room-results" id="room-results" hidden></div>
     <div id="room-more-wrap" class="room-more-wrap" hidden>
       <button type="button" class="floor-trigger" id="room-more" aria-controls="room-results">Показать ещё помещения</button>
@@ -1002,21 +1009,18 @@
       <a class="link" href="mailto:info@nart.ru?subject=Видеонаблюдение">Спросить о подключении камер</a>
     </div>
     <section class="partner-strip" id="rezidenty" aria-labelledby="res-h">
-      <div class="partner-strip__intro">
+      <header class="partner-strip__intro">
         <h3 id="res-h">Резиденты и партнёры</h3>
-        <p>Посмотрите, кто уже работает на Софийской, 60. Если ищете площадку для своего проекта, обсудим, какой корпус подойдёт.</p>
         <a href="mailto:info@nart.ru?subject=Партнёрство%20на%20Софийской%2C%2060">Обсудить партнёрство</a>
+      </header>
+      <div class="partner-strip__case">
+        <div><strong>Орбис</strong><span>Логистика</span></div>
+        <a href="https://www.dp.ru/a/2025/08/14/na-zakrivshejsja-sofijskoj-ovoshhebaze">Об аренде 3 500 м²</a>
       </div>
-      <div class="partner-strip__companies">
-        <div class="partner-strip__case">
-          <div class="partner-strip__case-name"><strong>Орбис</strong><span>Логистика</span></div>
-          <a href="https://www.dp.ru/a/2025/08/14/na-zakrivshejsja-sofijskoj-ovoshhebaze">Об аренде 3 500 м²</a>
-        </div>
-        <details id="resident-directory" hidden>
-          <summary id="resident-directory-label">Резиденты</summary>
-          <ul class="resident-cards" id="resident-directory-list" role="list"></ul>
-        </details>
-      </div>
+      <details id="resident-directory" hidden>
+        <summary id="resident-directory-label">Резиденты</summary>
+        <ul id="resident-directory-list" role="list"></ul>
+      </details>
     </section>
   </div>
 </section>
@@ -1144,6 +1148,7 @@
 
 <script type="application/json" id="building-data">[{"key": "4", "address": "60 к4 литА", "label": "Корпус 4"}, {"key": "5", "address": "60 к5", "label": "Корпус 5"}, {"key": "6", "address": "60 к6", "label": "Корпус 6"}, {"key": "7", "address": "60 к7", "label": "Корпус 7"}, {"key": "8", "address": "60 к8", "label": "Корпус 8"}, {"key": "9", "address": "60 к9", "label": "Корпус 9"}, {"key": "10", "address": "60 к10", "label": "Корпус 10"}, {"key": "12", "address": "60 к12", "label": "Корпус 12"}, {"key": "16", "address": "60 к16", "label": "Корпус 16"}, {"key": "17", "address": "60 к17", "label": "Корпус 17"}, {"key": "18", "address": "60 к18", "label": "Корпус 18"}, {"key": "19", "address": "60 к19", "label": "Корпус 19"}, {"key": "21", "address": "60 к21", "label": "Корпус 21"}, {"key": "22", "address": "60 к22", "label": "Корпус 22"}, {"key": "23", "address": "60 к23", "label": "Корпус 23"}, {"key": "24", "address": "60 к24", "label": "Корпус 24"}, {"key": "25", "address": "60 к25", "label": "Корпус 25"}, {"key": "26", "address": "60 к26", "label": "Корпус 26"}, {"key": "28", "address": "60 к28", "label": "Корпус 28"}, {"key": "29", "address": "60 к29", "label": "Корпус 29"}, {"key": "30", "address": "60 к30", "label": "Корпус 30"}, {"key": "31", "address": "60 к31", "label": "Корпус 31"}, {"key": "32", "address": "60 к32", "label": "Корпус 32"}, {"key": "33-34", "address": "60 к33-34", "label": "Корпус 33-34"}, {"key": "35", "address": "60 к35", "label": "Корпус 35"}, {"key": "60АЯ", "address": "60АЯ", "label": "60АЯ"}, {"key": "60Б", "address": "60Б", "label": "60Б"}]</script>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/main.js?v=11"></script>
+<script src="assets/js/main.js?v=12"></script>
+<script src="assets/js/archive-map.js" defer></script>
 </body>
 </html>
