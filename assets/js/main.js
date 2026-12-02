@@ -27,7 +27,7 @@
   });
 
   // Подсветка текущего вопроса в навигации
-  var navMap = { kto: 'kto', history: 'history', news: 'news', chto: 'chto', infrastruktura: 'infrastruktura', otlichie: 'infrastruktura', vyezd: 'infrastruktura', video: 'infrastruktura', rezidenty: 'infrastruktura', svyaz: 'svyaz' };
+  var navMap = { kto: 'kto', history: 'history', news: 'news', photos: 'photos', chto: 'chto', infrastruktura: 'infrastruktura', otlichie: 'infrastruktura', vyezd: 'infrastruktura', video: 'infrastruktura', rezidenty: 'infrastruktura', svyaz: 'svyaz' };
   if ('IntersectionObserver' in window) {
     var secObs;
     function observeNavigation() {

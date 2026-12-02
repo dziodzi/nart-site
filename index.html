@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/FiraSansExtraCondensed-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=15">
+  <link rel="stylesheet" href="assets/css/style.css?v=16">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -84,6 +84,7 @@
     <a href="#chto">Помещения</a>
     <a href="#infrastruktura">Условия</a>
     <a href="#svyaz">Контакты</a>
+    <a href="#photos">Фото</a>
     <a href="#news">Новости</a>
   </nav>
   <a class="top__tel" href="tel:+79819845555">+7 981 984-55-55</a>
@@ -94,6 +95,40 @@
 
 <!-- 01 КТО -->
 <section class="estate" id="kto" aria-labelledby="h1">
+  <div class="estate__aside">
+    <p class="hero__address">Санкт-Петербург</p>
+    <h1 id="h1">Софийская, 60</h1>
+    <p class="hero__intro">Сдаём склады, офисы и помещения под производство напрямую, без посредников.</p>
+    <div class="estate__selection" id="mapInfo" hidden>
+      <div class="estate__selection-head">
+        <div role="status">
+          <h2 id="building-label"></h2>
+          <p id="building-address"></p>
+          <p class="building-summary" id="building-summary" hidden></p>
+        </div>
+        <div class="building-actions">
+          <button type="button" class="floor-trigger" id="building-floor" aria-haspopup="dialog" hidden>Планировка</button>
+          <a id="building-inquiry" href="mailto:info@nart.ru">Написать по аренде</a>
+        </div>
+      </div>
+      <section class="building-example" id="building-resident-example" aria-labelledby="building-example-title" hidden>
+        <div class="building-resident-heading">
+          <h3 id="building-example-title">Резиденты</h3>
+          <p id="building-resident-note" hidden>Демо-данные</p>
+        </div>
+        <ul class="resident-cards" id="building-residents" role="list"></ul>
+      </section>
+    </div>
+    <div class="estate__index">
+      <a href="#chto">Помещения в аренду</a>
+      <a href="#vyezd">Въезд и пропуска</a>
+      <a href="#video">Видеонаблюдение</a>
+    </div>
+    <a class="estate__phone" href="tel:+79819845555">+7 981 984-55-55</a>
+    <div class="estate__secondary">
+      <a class="estate__investment" href="presentation.html">Презентация для инвесторов</a>
+    </div>
+  </div>
   <div class="estate__map" id="territoriya">
     <div class="estate__map-head">
       <h2>План территории</h2>
@@ -822,40 +857,7 @@
     </div>
   </div>
 
-  <div class="estate__aside">
-    <p class="hero__address">Санкт-Петербург</p>
-    <h1 id="h1">Софийская, 60</h1>
-    <p class="hero__intro">Сдаём склады, офисы и помещения под производство напрямую, без посредников.</p>
-    <div class="estate__selection" id="mapInfo" hidden>
-      <div class="estate__selection-head">
-        <div role="status">
-          <h2 id="building-label"></h2>
-          <p id="building-address"></p>
-          <p class="building-summary" id="building-summary" hidden></p>
-        </div>
-        <div class="building-actions">
-          <button type="button" class="floor-trigger" id="building-floor" aria-haspopup="dialog" hidden>Планировка</button>
-          <a id="building-inquiry" href="mailto:info@nart.ru">Написать по аренде</a>
-        </div>
-      </div>
-      <section class="building-example" id="building-resident-example" aria-labelledby="building-example-title" hidden>
-        <div class="building-resident-heading">
-          <h3 id="building-example-title">Резиденты</h3>
-          <p id="building-resident-note" hidden>Демо-данные</p>
-        </div>
-        <ul class="resident-cards" id="building-residents" role="list"></ul>
-      </section>
-    </div>
-    <div class="estate__index">
-      <a href="#chto">Помещения в аренду</a>
-      <a href="#vyezd">Въезд и пропуска</a>
-      <a href="#video">Видеонаблюдение</a>
-    </div>
-    <a class="estate__phone" href="tel:+79819845555">+7 981 984-55-55</a>
-    <div class="estate__secondary">
-      <a class="estate__investment" href="presentation.html">Презентация для инвесторов</a>
-    </div>
-  </div>
+
 </section>
 
 <div class="tape" aria-hidden="true"></div>
@@ -1015,6 +1017,7 @@
         <h3 id="res-h">Резиденты и партнёры</h3>
         <a href="mailto:info@nart.ru?subject=Партнёрство%20на%20Софийской%2C%2060">Обсудить партнёрство</a>
       </header>
+      <p class="section-intro partner-strip__description">На территории НАРТ работают компании из сферы логистики, производства и услуг.</p>
       <div class="partner-strip__case">
         <div><strong>Орбис</strong><span>Логистика</span></div>
         <a href="https://www.dp.ru/a/2025/08/14/na-zakrivshejsja-sofijskoj-ovoshhebaze">Об аренде 3 500 м²</a>
@@ -1032,6 +1035,22 @@
   <p>Для записи на просмотр свяжитесь с отделом аренды. Укажите тип помещения, необходимую площадь и желаемую дату начала аренды. Если есть требования к отоплению, высоте ворот или электрической мощности, сообщите их при обращении.</p>
   <p>Отдел аренды согласует время просмотра и сообщит порядок въезда через КПП.</p>
   <a class="btn" href="mailto:info@nart.ru?subject=Просмотр%20помещения%20на%20Софийской%2C%2060">Написать по аренде</a>
+</section>
+
+<section class="sec territory-photos" id="photos" aria-labelledby="photos-title">
+  <header>
+    <h2 class="sec__a" id="photos-title">Виды территории</h2>
+    <p class="section-intro">Складские корпуса и проезды между ними с высоты.</p>
+  </header>
+      <div class="pitch-carousel" data-carousel role="region" aria-label="Виды территории">
+        <div class="pitch-carousel__track" tabindex="0">
+          <figure><img src="assets/img/territory.webp" alt="Общий вид производственно-складской территории" loading="lazy"><figcaption>Общий вид · материалы НАРТ</figcaption></figure>
+          <figure><img src="assets/img/territory-west.webp" alt="Ближний вид складских корпусов" loading="lazy"><figcaption>Складские корпуса · фрагмент панорамы</figcaption></figure>
+          <figure><img src="assets/img/territory-east.webp" alt="Вид на проезды между корпусами" loading="lazy"><figcaption>Проезды · фрагмент панорамы</figcaption></figure>
+        </div>
+        <button type="button" class="pitch-carousel__prev" aria-label="Предыдущий кадр">‹</button>
+        <button type="button" class="pitch-carousel__next" aria-label="Следующий кадр">›</button>
+      </div>
 </section>
 
 <section class="sec territory-news" id="news" aria-labelledby="news-title">
@@ -1129,6 +1148,7 @@
       <a href="#infrastruktura">Инфраструктура</a>
       <a href="#otlichie">Доступ и охрана</a>
       <a href="#history">История Софийской, 60</a>
+      <a href="#photos">Виды территории</a>
       <a href="#news">Новости территории</a>
       <a href="presentation.html">Инвесторам и партнёрам</a>
     </nav>
@@ -1150,7 +1170,13 @@
 
 <script type="application/json" id="building-data">[{"key": "4", "address": "60 к4 литА", "label": "Корпус 4"}, {"key": "5", "address": "60 к5", "label": "Корпус 5"}, {"key": "6", "address": "60 к6", "label": "Корпус 6"}, {"key": "7", "address": "60 к7", "label": "Корпус 7"}, {"key": "8", "address": "60 к8", "label": "Корпус 8"}, {"key": "9", "address": "60 к9", "label": "Корпус 9"}, {"key": "10", "address": "60 к10", "label": "Корпус 10"}, {"key": "12", "address": "60 к12", "label": "Корпус 12"}, {"key": "16", "address": "60 к16", "label": "Корпус 16"}, {"key": "17", "address": "60 к17", "label": "Корпус 17"}, {"key": "18", "address": "60 к18", "label": "Корпус 18"}, {"key": "19", "address": "60 к19", "label": "Корпус 19"}, {"key": "21", "address": "60 к21", "label": "Корпус 21"}, {"key": "22", "address": "60 к22", "label": "Корпус 22"}, {"key": "23", "address": "60 к23", "label": "Корпус 23"}, {"key": "24", "address": "60 к24", "label": "Корпус 24"}, {"key": "25", "address": "60 к25", "label": "Корпус 25"}, {"key": "26", "address": "60 к26", "label": "Корпус 26"}, {"key": "28", "address": "60 к28", "label": "Корпус 28"}, {"key": "29", "address": "60 к29", "label": "Корпус 29"}, {"key": "30", "address": "60 к30", "label": "Корпус 30"}, {"key": "31", "address": "60 к31", "label": "Корпус 31"}, {"key": "32", "address": "60 к32", "label": "Корпус 32"}, {"key": "33-34", "address": "60 к33-34", "label": "Корпус 33-34"}, {"key": "35", "address": "60 к35", "label": "Корпус 35"}, {"key": "60АЯ", "address": "60АЯ", "label": "60АЯ"}, {"key": "60Б", "address": "60Б", "label": "60Б"}]</script>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/main.js?v=13"></script>
+<script src="assets/js/main.js?v=14"></script>
 <script src="assets/js/archive-map.js" defer></script>
+<script src="assets/js/presentation-gallery.js?v=3" defer></script>
+<aside class="cookie-notice" id="cookie-notice" aria-label="Информация о файлах cookie" hidden>
+  <div><p>На сайте НАРТ нет аналитических и рекламных cookie.</p><a href="documents/cookies/">О файлах cookie</a></div>
+  <button type="button">Понятно</button>
+</aside>
+<script src="assets/js/cookie-notice.js" defer></script>
 </body>
 </html>
