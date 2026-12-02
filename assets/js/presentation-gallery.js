@@ -19,15 +19,17 @@
     let moving = false;
     let trackWidth = 0;
     let visible = false;
-    let pointerInside = false;
+    const interval = 5000;
+    let nextAdvance = 0;
     let timer;
 
     function restart() {
       clearTimeout(timer);
-      if (moving || reducedMotion.matches || !visible || document.hidden || pointerInside || carousel.contains(document.activeElement) || document.querySelector('dialog[open]')) return;
+      if (moving || reducedMotion.matches || !visible || document.hidden || carousel.matches(':has(:focus-visible)') || document.querySelector('dialog[open]')) return;
+      const remaining = nextAdvance - performance.now();
       timer = setTimeout(() => {
         if (!document.querySelector('dialog[open]')) advance(1);
-      }, 5000);
+      }, remaining > 0 ? remaining : interval);
     }
 
     function jumpTo(position, behavior = 'instant') {
@@ -45,6 +47,7 @@
     function advance(direction) {
       if (moving) return;
       clearTimeout(timer);
+      nextAdvance = performance.now() + interval;
       index += direction;
       moving = true;
       jumpTo(index, reducedMotion.matches ? 'instant' : 'smooth');
@@ -72,10 +75,6 @@
       event.preventDefault();
       advance(event.key === 'ArrowLeft' ? -1 : 1);
     });
-    carousel.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') { pointerInside = true; restart(); }
-    });
-    carousel.addEventListener('pointerleave', () => { pointerInside = false; restart(); });
     carousel.addEventListener('focusin', restart);
     carousel.addEventListener('focusout', () => requestAnimationFrame(restart));
     document.addEventListener('visibilitychange', restart);

@@ -25,7 +25,7 @@
       window.addEventListener('load', () => setTimeout(finishEntrance, 3300), { once: true });
     }
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=17">
+  <link rel="stylesheet" href="assets/css/style.css?v=18">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,7 +45,7 @@
   }
   </script>
 </head>
-<body>
+<body id="top">
 
 <!-- Логотип: перекладина «Н» — шлагбаум. Группа .bar поднимается анимацией. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -86,7 +86,7 @@
 
 <a class="skip" href="#content">К содержанию</a>
 
-<header class="top" id="top">
+<header class="top">
   <a class="top__logo" href="#kto" aria-label="НАРТ — в начало"><svg viewBox="-1 -1 60 22" aria-hidden="true"><use href="#logo"/></svg></a>
   <nav class="top__nav" id="nav" aria-label="Разделы">
     <a href="#kto">Объект</a>
@@ -115,6 +115,7 @@
       <h2>План территории</h2>
       <a data-yandex-map href="https://yandex.ru/maps/?text=Санкт-Петербург%2C%20Софийская%2060" target="_blank" rel="noopener">Яндекс Карты</a>
     </div>
+    <p class="estate__map-guide">Выберите корпус на схеме или в списке под ней.</p>
     <div class="estate__drawing">
 <svg id="plan" xmlns="http://www.w3.org/2000/svg" viewBox="-590 -555 1120 740" aria-labelledby="map-title map-desc"><title id="map-title">План корпусов НАРТ на Софийской, 60</title><desc id="map-desc">Выберите корпус на плане или в списке, чтобы узнать его адрес.</desc><defs><pattern id="gate-stripes" width="12" height="8" patternUnits="userSpaceOnUse"><rect width="12" height="8" fill="#fff"/><path d="M0 0h6v8H0z" fill="#d1251c"/></pattern><pattern id="roof" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0H6" fill="none" stroke="currentColor" stroke-width=".45"/></pattern></defs><rect x="-2000" y="-2000" width="4000" height="4000" fill="#e8e9df"/>
 <path d="M1029.5 591.7L1034.6 590.9L1039.2 589.5L1042.8 588.7L1046.8 604.7L1168.8 579.6L1185.0 600.1L1118.3 796.4L1109.4 816.4L1098.4 817.9L1098.2 815.1L1093.6 814.9L1087.8 804.6L1084.8 806.4L1063.2 817.0L1055.1 823.5L813.1 869.0L794.5 868.5L542.3 912.7L533.9 904.1L502.8 906.0L494.3 912.8L471.3 917.0L469.2 925.0L350.3 946.0L345.3 941.8L330.6 937.4L309.6 940.7L302.9 946.1L81.5 985.4L62.6 979.6L48.4 940.8L-35.7 733.6L-86.0 604.2L-138.8 471.0L-155.4 426.0L-150.5 415.8L-148.0 415.1L151.6 359.0L259.4 337.8L272.1 335.5L284.8 335.3L310.0 330.3L351.0 323.0L507.5 295.1L657.4 268.6L688.2 265.9L688.3 263.5L886.0 230.6L886.3 229.8L921.6 222.6L926.1 223.4L954.6 261.6L990.6 435.8L991.4 438.9L994.8 457.1L990.7 460.8L985.6 466.4L981.4 472.1L978.8 480.3L979.2 487.7L980.5 495.5L982.6 502.5L989.0 512.0L996.1 517.9L1005.9 521.5L1014.4 522.2L1029.5 591.7Z" fill="#d7dfcd"/>
@@ -1181,7 +1182,10 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/main.js?v=14"></script>
 <script src="assets/js/archive-map.js" defer></script>
-<script src="assets/js/presentation-gallery.js?v=3" defer></script>
+<script src="assets/js/presentation-gallery.js?v=4" defer></script>
+<a class="back-to-top" href="#top" aria-label="Вернуться наверх" title="Наверх">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V5m-6 6 6-6 6 6"/></svg>
+</a>
 <aside class="cookie-notice" id="cookie-notice" aria-label="Информация о файлах cookie" hidden>
   <div><p>На сайте НАРТ нет аналитических и рекламных cookie.</p><a href="documents/cookies/">О файлах cookie</a></div>
   <button type="button">Понятно</button>
