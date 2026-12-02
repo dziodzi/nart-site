@@ -320,13 +320,6 @@
       floorRoomSelect.replaceChildren(new Option('Нет свободных помещений', ''));
       floorRoomSelect.disabled = units.every(function (room) { return Boolean(room.resident); });
       $('#floor-list-help').hidden = units.length <= 3;
-      function revealRoomDetails() {
-        var mobilePicker = floorRoomSelect.offsetWidth > 0;
-        var panel = floorSpecPanel.parentElement;
-        if (mobilePicker && !floorSpecPanel.hidden && panel.getBoundingClientRect().bottom > floorDialog.getBoundingClientRect().bottom) {
-          panel.scrollIntoView({ block: 'end', behavior: 'instant' });
-        }
-      }
       function selectUnit(room) {
         controls.forEach(function (buttons, item) {
           buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(item === room)); });
@@ -398,7 +391,7 @@
           floorRoomSelect.add(new Option(room.unit + ' · ' + fmt(room.area) + ' м²', room.unit));
           [shape, row].forEach(function (button) {
             button.type = 'button';
-            button.addEventListener('click', function () { selectUnit(room); revealRoomDetails(); });
+            button.addEventListener('click', function () { selectUnit(room); });
           });
         }
         (index < split ? floorUnits : lowerSides[index - split < leftCount ? 0 : 1]).appendChild(shape);
@@ -407,7 +400,6 @@
       if (!floorRoomSelect.disabled) floorRoomSelect.remove(0);
       floorRoomSelect.onchange = function () {
         selectUnit(units.find(function (room) { return room.unit === floorRoomSelect.value && !room.resident; }));
-        revealRoomDetails();
       };
       selectUnit(controls.has(initialRoom) ? initialRoom : units.find(function (room) { return !room.resident; }));
     }

@@ -57,6 +57,8 @@
   border-bottom: var(--pitch-rule);
 }
 .pitch-location p:not(.pitch-kicker) { max-width: 40ch; margin-bottom: 20px; }
+.pitch-location__actions { display: flex; justify-content: center; margin-block: 24px clamp(14px, 2.2vw, 32px); }
+.pitch-location__actions .btn { text-align: center; }
 .pitch-location__map svg { width: 100%; }
 .pitch-location__map figcaption { position: static; padding: 6px 0; background: none; color: var(--grey); }
 @media (max-width: 780px) {
