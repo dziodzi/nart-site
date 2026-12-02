@@ -825,7 +825,10 @@
           <h2 id="building-label"></h2>
           <p id="building-address"></p>
         </div>
-        <a id="building-inquiry" href="mailto:info@nart.ru">Спросить о свободных помещениях</a>
+        <div class="building-actions">
+          <button type="button" class="floor-trigger" id="building-floor" aria-haspopup="dialog" hidden>Планировка</button>
+          <a id="building-inquiry" href="mailto:info@nart.ru">Спросить о свободных помещениях</a>
+        </div>
       </div>
       <section class="building-example" id="building-resident-example" aria-labelledby="building-example-title" hidden>
         <h3 id="building-example-title">Резиденты корпуса</h3>
@@ -968,6 +971,40 @@
 
 
 </main>
+
+<dialog class="floor-dialog" id="floor-dialog" aria-labelledby="floor-title" aria-describedby="floor-disclaimer">
+  <header class="floor-header">
+    <h2 id="floor-title">Планировка корпуса</h2>
+    <form method="dialog"><button class="floor-close" type="submit" autofocus>Закрыть</button></form>
+    <p id="floor-disclaimer">Демонстрационная схема. Контуры и расположение помещений условные.</p>
+  </header>
+  <div class="floor-layout">
+    <section class="floor-drawing" aria-label="Схема этажа">
+      <div class="floor-tools">
+        <div class="floor-levels" id="floor-levels" role="group" aria-label="Этаж"></div>
+        <div class="floor-zoom" role="group" aria-label="Масштаб схемы">
+          <button type="button" id="floor-zoom-out" aria-label="Уменьшить схему">−</button>
+          <output id="floor-zoom-value" aria-live="polite">100%</output>
+          <button type="button" id="floor-zoom-in" aria-label="Увеличить схему">+</button>
+        </div>
+      </div>
+      <div class="floor-viewport" id="floor-viewport" tabindex="0" role="region" aria-label="Схема помещений. Выберите помещение">
+        <div class="floor-sheet" id="floor-sheet">
+          <div class="floor-units" id="floor-units" role="group" aria-label="Помещения на схеме"></div>
+          <p>ПРОХОД</p>
+        </div>
+      </div>
+    </section>
+    <section class="floor-index" aria-labelledby="floor-index-title">
+      <h3 id="floor-index-title">Помещения на этаже</h3>
+      <div class="floor-room-list" id="floor-room-list" role="group" aria-label="Выбрать помещение из списка"></div>
+      <div class="floor-detail" role="status">
+        <p id="floor-detail-room"></p>
+        <p id="floor-detail-note" hidden></p>
+      </div>
+    </section>
+  </div>
+</dialog>
 
 <footer class="foot">
   <div class="tape tape--thin" aria-hidden="true"></div>

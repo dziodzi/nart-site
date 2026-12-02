@@ -241,7 +241,7 @@ a:hover .bar { transform: rotate(-62deg); }
 .room-list li p { margin-top: 6px; }
 .room-links { position: absolute; inset-inline: var(--room-card-inset); inset-block-end: var(--room-card-inset); display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; line-height: 1.25; }
 .room-links a { font-weight: 600; text-underline-offset: 3px; }
-.room-links a[href="#territoriya"] { order: 1; white-space: nowrap; }
+.room-links a[href="#territoriya"] { white-space: nowrap; }
 
 /* ---------- Доступ и охрана ---------- */
 .site-rules {
@@ -429,4 +429,44 @@ a:hover .bar { transform: rotate(-62deg); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Планировка корпуса ---------- */
+.building-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-top: 10px; }
+.estate__selection-head .building-actions a { margin-top: 0; }
+.floor-trigger { min-height: 42px; padding: 7px 12px; border: 0; background: var(--ink); color: var(--paper); font-size: 15px; font-weight: 600; cursor: pointer; }
+.floor-trigger:hover { background: var(--action); }
+.room-links button { padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+body:has(.floor-dialog[open]) { overflow: hidden; }
+.floor-dialog { width: min(940px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); }
+.floor-dialog::backdrop { background: #111b; }
+.floor-header { position: sticky; top: 0; z-index: 1; background: var(--paper); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; padding: clamp(14px, 3vw, 26px); border-bottom: var(--rule); }
+.floor-header h2 { font: 800 clamp(28px, 4vw, 48px)/1 var(--f-cond); align-self: center; }
+.floor-header p { grid-column: 1 / -1; color: var(--grey); font-size: 14px; }
+.floor-close, .floor-tools button, .floor-room-list button { min-height: 44px; padding: 6px 12px; border: 1px solid #8e887c; background: var(--paper); cursor: pointer; }
+.floor-tools button[aria-pressed="true"], .floor-room-list button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.floor-tools button:disabled { opacity: .48; cursor: default; }
+.floor-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(14px, 3vw, 26px); padding: clamp(14px, 3vw, 26px); }
+.floor-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.floor-levels, .floor-zoom { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.floor-zoom output { min-width: 46px; text-align: center; font: 400 12px var(--f-mono); }
+.floor-viewport { overflow: auto; padding: 12px; border: 1px solid #bcb6a9; background: #e4e0d7; }
+.floor-sheet { width: var(--floor-zoom, 100%); background: #f7f5ef; border: var(--rule); padding: 8px; }
+.floor-sheet p { margin-top: 5px; padding: 5px; text-align: center; border: 1px dashed #8e887c; color: var(--grey); font: 400 12px var(--f-mono); }
+.floor-units { display: grid; gap: 4px; min-height: clamp(94px, 22vw, 180px); }
+.floor-unit { padding: 5px; border: var(--rule); background: #ded8ca; overflow-wrap: anywhere; font: 400 clamp(13px, 1.8vw, 18px) var(--f-mono); cursor: pointer; }
+.floor-unit:hover { background: #ead9a2; }
+.floor-unit[aria-pressed="true"] { background: #efc747; }
+.floor-unit:focus-visible { outline-offset: -5px; }
+.floor-index h3 { margin-bottom: 8px; font: 800 24px/1.1 var(--f-cond); }
+.floor-room-list { display: grid; gap: 4px; }
+.floor-room-list button { text-align: left; }
+.floor-detail { margin-top: 12px; padding-top: 10px; border-top: 1px solid #bcb6a9; }
+#floor-detail-room { font-weight: 600; }
+#floor-detail-note { margin-top: 4px; color: var(--grey); font-size: 14px; }
+@media (max-width: 700px) {
+  .floor-dialog { width: calc(100% - 16px); max-height: calc(100dvh - 16px); }
+  .floor-layout { grid-template-columns: minmax(0, 1fr); }
+  .floor-header { gap: 8px; }
 }
