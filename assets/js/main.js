@@ -293,14 +293,14 @@
       var split = Math.ceil(units.length / 2);
       var roomColumns = function (roomsOnSide) {
         return roomsOnSide.map(function (room) {
-          return 'minmax(0, ' + Math.max(1, Math.sqrt(Number(room.area) || 0)) + 'fr)';
+          return 'minmax(38px, ' + Math.max(1, Math.sqrt(Number(room.area) || 0)) + 'fr)';
         });
       };
       floorUnits.replaceChildren();
       floorUnits.style.gridTemplateColumns = roomColumns(units.slice(0, split)).join(' ');
       var lowerRooms = units.slice(split);
       var lowerColumns = roomColumns(lowerRooms);
-      lowerColumns.splice(Math.min(1, lowerColumns.length), 0, 'minmax(116px, 1.5fr)');
+      lowerColumns.splice(Math.min(1, lowerColumns.length), 0, 'minmax(104px, 1.5fr)');
       floorUnitsSecondary.replaceChildren();
       floorUnitsSecondary.style.gridTemplateColumns = lowerColumns.join(' ');
       var core = floorCore.content.firstElementChild.cloneNode(true);

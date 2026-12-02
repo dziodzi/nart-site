@@ -776,3 +776,15 @@ button.floor-unit:hover { background: #d7dfcd; }
   .floor-index { grid-template-columns: minmax(0,1fr); }
   .floor-dialog.show-details .floor-layout { grid-template-columns: minmax(0,1fr); }
 }
+
+.floor-header { isolation: isolate; z-index: 4; }
+.floor-header > div { min-width: 0; }
+.floor-header form { flex: 0 0 auto; }
+.floor-header h2 { overflow-wrap: anywhere; }
+.floor-drawing { isolation: isolate; }
+.floor-viewport { isolation: isolate; }
+.floor-unit-label { width: 100%; grid-template-rows: auto auto; }
+.floor-unit-id, .floor-unit small { display: block; line-height: 1.18; }
+.floor-unit small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.floor-inquiry { display: flex; width: fit-content; max-width: 100%; margin-inline: auto; justify-content: center; text-align: center; }
+.floor-unit { grid-template-columns: minmax(0,1fr); justify-content: stretch; }

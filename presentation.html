@@ -9,20 +9,20 @@
   <link rel="icon" href="assets/img/favicon.svg">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css?v=5">
-  <link rel="stylesheet" href="assets/css/presentation.css">
+  <link rel="stylesheet" href="assets/css/presentation.css?v=2">
 </head>
 <body class="pitch">
   <a class="skip" href="#content">К содержанию</a>
   <header class="pitch-header">
-    <a href="./" aria-label="НАРТ — на главную"><img src="assets/img/logo-inverse.svg" width="82" height="32" alt=""></a>
-    <a href="./#territoriya">На сайт НАРТ</a>
+    <a href="index.html" aria-label="НАРТ — на главную"><img src="assets/img/logo-inverse.svg" width="82" height="32" alt=""></a>
+    <a href="index.html#territoriya">На сайт НАРТ</a>
   </header>
   <main id="content">
     <section class="pitch-hero" aria-labelledby="pitch-title">
       <div class="pitch-hero__copy">
         <p class="pitch-kicker">Инвесторам и партнёрам · Санкт-Петербург</p>
         <h1 id="pitch-title">Софийская, 60</h1>
-        <p>Площадка уже принимает арендаторов. Ищем партнёров для обновления корпусов, инженерных сетей и грузового доступа.</p>
+        <p>НАРТ сдаёт склады, офисы и помещения под производство на юге Петербурга. Ищем партнёров для развития действующего комплекса на Софийской.</p>
         <div class="pitch-actions">
           <a class="btn" href="#contact">Обсудить участие</a>
           <a href="#projects">Посмотреть направления</a>
@@ -32,33 +32,76 @@
     </section>
     <section class="pitch-evidence" aria-labelledby="pitch-evidence-title">
       <div>
-        <h2 id="pitch-evidence-title">Площадка в работе</h2>
-        <p>Склады, офисы и производство по одному адресу. После переезда овощебазы часть площадей используется под логистику.</p>
-        <a href="./#history">История Софийской, 60</a> · <a href="./#news">Новости территории</a>
-        <p><a href="https://uk-tor.ru/catalog/nart/">Фотографии бизнес-центра на Софийской, 60</a></p>
+        <p class="pitch-kicker">НАРТ сегодня</p>
+        <h2 id="pitch-evidence-title">Склады, офисы и производство по одному адресу</h2>
+        <p>Сдаём помещения напрямую. Помогаем подобрать корпус под работу арендатора, согласовать осмотр и организовать въезд через КПП.</p>
+        <p>Софийская овощебаза работала здесь десятилетиями. После переезда оптовой торговли в 2024 году часть площадей заняла логистика.</p>
+        <a class="pitch-text-link" href="index.html#history">История Софийской, 60</a>
       </div>
-      <div class="pitch-lease">
+      <aside class="pitch-lease" aria-label="Пример сделки на площадке">
+        <p class="pitch-kicker">Пример аренды · 2025</p>
         <strong>3 500 м²</strong>
-        <p>площадей арендовала логистическая компания «Орбис» в 2025 году.</p>
-        <a href="https://www.dp.ru/a/2025/08/14/na-zakrivshejsja-sofijskoj-ovoshhebaze">Деловой Петербург, 14 августа 2025</a>
+        <p>Компания «Орбис» арендовала площади под логистику в комплексе НАРТ.</p>
+        <a class="pitch-text-link" href="https://www.dp.ru/a/2025/08/14/na-zakrivshejsja-sofijskoj-ovoshhebaze">Деловой Петербург · 14 августа 2025</a>
+      </aside>
+    </section>
+    <section class="pitch-location" id="location" aria-labelledby="pitch-location-title">
+      <div>
+        <p class="pitch-kicker">Фрунзенский район · Санкт-Петербург</p>
+        <h2 id="pitch-location-title">Где находится НАРТ</h2>
+        <p>Софийская улица, 60. Для грузового транспорта ориентир на юге — Софийская развязка КАД. Для поездок сотрудников — станции метро «Проспект Славы» и «Дунайская».</p>
+        <a class="btn" href="https://yandex.com/maps/2/saint-petersburg/house/Z0kYcgVkSUwAQFtjfXR0dnVkYA%3D%3D/">Открыть в Яндекс Картах</a>
       </div>
+      <figure class="pitch-location__map">
+        <svg viewBox="0 0 640 410" role="img" aria-labelledby="pitch-map-title pitch-map-desc">
+          <title id="pitch-map-title">Схема расположения НАРТ</title>
+          <desc id="pitch-map-desc">НАРТ выделен красным. Проспект Славы расположен западнее, Дунайская юго-западнее, развязка КАД южнее.</desc>
+          <defs><pattern id="pitch-map-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#cbc5b7" stroke-width="1"/></pattern></defs>
+          <rect width="640" height="410" fill="#e9e5d9"/>
+          <rect width="640" height="410" fill="url(#pitch-map-grid)"/>
+          <g fill="none" stroke="#a9a798" stroke-width="6">
+            <path d="M408 0 410 96 442 218 461 410"/>
+            <path d="M0 94 410 96 640 75"/>
+            <path d="M0 225 442 218 640 194"/>
+          </g>
+          <path d="M0 366 260 360 454 337 640 313" fill="none" stroke="#3d443d" stroke-width="10"/>
+          <g fill="#4a355d" stroke="#f8f6f0" stroke-width="3">
+            <circle cx="98" cy="94" r="10"/><circle cx="240" cy="222" r="10"/>
+          </g>
+          <circle cx="454" cy="337" r="9" fill="#f8f6f0" stroke="#3d443d" stroke-width="4"/>
+          <path d="M425 125h64" stroke="#b71f16" stroke-width="2"/>
+          <circle cx="425" cy="125" r="15" fill="#b71f16" stroke="#fff" stroke-width="4"/>
+          <g font-family="Golos Text, Arial, sans-serif" font-weight="600" font-size="21" fill="#33362c">
+            <text x="55" y="62">м. Проспект Славы</text>
+            <text x="111" y="263">м. Дунайская</text>
+            <text x="27" y="203">Дунайский проспект</text>
+            <text x="409" y="383">Развязка КАД</text>
+            <text x="480" y="277">Софийская ул.</text>
+          </g>
+          <rect x="484" y="99" width="128" height="56" fill="#b71f16"/>
+          <g font-family="Golos Text, Arial, sans-serif" fill="#fff" font-weight="700">
+            <text x="496" y="122" font-size="22">НАРТ</text><text x="496" y="143" font-size="15">Софийская, 60</text>
+          </g>
+        </svg>
+        <figcaption>Схема ориентиров · расстояния условны</figcaption>
+      </figure>
     </section>
     <section class="pitch-projects" id="projects" aria-labelledby="pitch-projects-title">
       <p class="pitch-kicker">Направления для обсуждения</p>
-      <h2 id="pitch-projects-title">Куда можно вложиться</h2>
+      <h2 id="pitch-projects-title">Что хотим развивать</h2>
       <div class="pitch-projects__body">
         <figure><img src="assets/img/development-warehouses.webp" width="1024" height="577" loading="lazy" alt="Концепция складских корпусов с крупными номерами на фасадах"><figcaption>Концепция оформления корпусов</figcaption></figure>
         <dl>
-          <div><dt>Корпуса и инженерия</dt><dd>Оценить состояние зданий и подобрать форматы под хранение и производство с учётом мощности, отопления и подъезда.</dd></div>
-          <div><dt>Грузовой доступ</dt><dd>Проработать въезд, разворот и разгрузку с учётом работы действующих арендаторов.</dd></div>
+          <div><dt>Корпуса и инженерия</dt><dd>Обновлять корпуса под конкретные задачи арендаторов, от тёплого хранения до производства с повышенными требованиями к мощности.</dd></div>
+          <div><dt>Грузовой доступ</dt><dd>Пересмотреть проезды, места разворота и разгрузки, чтобы грузовой транспорт и сотрудники могли пользоваться территорией одновременно.</dd></div>
           <div><dt>Навигация</dt><dd>Связать указатели на проездах и номера зданий с картой, чтобы водители и посетители быстрее находили корпус.</dd></div>
         </dl>
       </div>
     </section>
     <section class="pitch-contact" id="contact" aria-labelledby="pitch-contact-title">
       <div>
-        <h2 id="pitch-contact-title">Обсудим конкретный корпус</h2>
-        <p>Напишите, какой объект или направление вам интересно. На первой встрече обсудим состояние площадки, объём работ и формат участия.</p>
+        <h2 id="pitch-contact-title">От знакомства с объектом к проекту</h2>
+        <p>Начнём с осмотра территории. Вместе выберем корпус или задачу, уточним объём работ и обсудим, какой формат участия подходит сторонам.</p>
         <div class="pitch-actions">
           <a class="btn" href="mailto:info@nart.ru?subject=Софийская%2060%20%E2%80%94%20инвестиционное%20партнёрство">Написать о проекте</a>
           <a href="tel:+79819845555">+7 981 984-55-55</a>
@@ -67,6 +110,6 @@
       <figure><img src="assets/img/development-drive.webp" width="1024" height="576" loading="lazy" alt="Концепция проезда и навигации между складами"><figcaption>Концепция проезда и навигации</figcaption></figure>
     </section>
   </main>
-  <footer class="pitch-footer"><a href="./#territoriya">План территории НАРТ</a><a href="./">На главную</a></footer>
+  <footer class="pitch-footer"><a href="index.html#territoriya">План территории НАРТ</a><a href="index.html">На главную</a></footer>
 </body>
 </html>
