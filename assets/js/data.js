@@ -38,7 +38,21 @@ window.NART = {
     { type: "Офис", building: "25", unit: "О-408", area: 36, floor: "4", height: 3, power: 8, note: "Кабинет с отдельным входом с этажа" },
     { type: "Офис", building: "24", unit: "О-205", area: 52, floor: "2", height: 3, power: 10, note: "Два кабинета" },
     { type: "Офис", building: "24", unit: "О-305", area: 34, floor: "3", height: 3, power: 8, note: "Окна на улицу" },
-    { type: "Офис", building: "35", unit: "О-214", area: 38, floor: "2", height: 3, power: 8, note: "Кабинет рядом с лестницей" }
+    { type: "Офис", building: "35", unit: "О-214", area: 38, floor: "2", height: 3, power: 8, note: "Кабинет рядом с лестницей" },
+    { type: "Офис", building: "25", unit: "О-211", area: 28, floor: "2", height: 3, power: 8, heating: "Центральное" },
+    { type: "Офис", building: "25", unit: "О-212", area: 31, floor: "2", height: 3, power: 8, heating: "Центральное" },
+    { type: "Офис", building: "25", unit: "О-309", area: 42, floor: "3", height: 3, power: 12, heating: "Центральное" },
+    { type: "Офис", building: "25", unit: "О-310", area: 36, floor: "3", height: 3, power: 8, heating: "Центральное" },
+    { type: "Офис", building: "25", unit: "О-311", area: 53, floor: "3", height: 3, power: 12, heating: "Центральное" },
+    { type: "Офис", building: "25", unit: "О-410", area: 32, floor: "4", height: 3, power: 8, heating: "Центральное" },
+    { type: "Офис", building: "25", unit: "О-411", area: 49, floor: "4", height: 3, power: 12, heating: "Центральное" },
+    { type: "Офис", building: "25", unit: "О-412", area: 41, floor: "4", height: 3, power: 12, heating: "Центральное" },
+    { type: "Офис", building: "24", unit: "О-206", area: 33, floor: "2", height: 3, power: 8, heating: "Центральное" },
+    { type: "Офис", building: "24", unit: "О-209", area: 49, floor: "2", height: 3, power: 12, heating: "Центральное" },
+    { type: "Офис", building: "24", unit: "О-308", area: 58, floor: "3", height: 3, power: 12, heating: "Центральное" },
+    { type: "Офис", building: "24", unit: "О-309", area: 27, floor: "3", height: 3, power: 8, heating: "Центральное" },
+    { type: "Офис", building: "35", unit: "О-215", area: 29, floor: "2", height: 3, power: 8, heating: "Центральное" },
+    { type: "Офис", building: "35", unit: "О-216", area: 43, floor: "2", height: 3, power: 12, heating: "Центральное" }
   ],
 
   occupied: [

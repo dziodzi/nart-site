@@ -259,6 +259,10 @@
     $('#floor-title').textContent = building.label + ' / Планировка';
     floorLevels.replaceChildren();
     setFloorZoom(100);
+    var largestBand = Math.max.apply(null, levels.map(function (level) {
+      return Math.ceil(rooms.filter(function (room) { return String(room.floor) === level; }).length / 2);
+    }));
+    floorSheet.style.setProperty('--floor-min-width', Math.max(230, largestBand * 92 + 20) + 'px');
 
     function showLevel(level, initialRoom) {
       levelButtons.forEach(function (button, key) {
@@ -270,13 +274,15 @@
       [floorUnits, floorUnitsSecondary].forEach(function (band, index) {
         var roomsInBand = index ? units.slice(split) : units.slice(0, split);
         band.replaceChildren();
-        band.hidden = !roomsInBand.length;
+        band.hidden = false;
+        band.classList.toggle('is-empty', !roomsInBand.length);
         band.style.gridTemplateColumns = roomsInBand.map(function (room) {
           return 'minmax(88px, ' + Math.max(1, Math.sqrt(Number(room.area) || 0)) + 'fr)';
         }).join(' ');
       });
       var services = ((D.floorServices || {})[buildingKey] || {})[level] || [];
-      floorServices.hidden = !services.length;
+      floorServices.hidden = false;
+      floorServices.classList.toggle('is-empty', !services.length);
       floorServices.replaceChildren();
       services.forEach(function (name) {
         var service = document.createElement('span');
@@ -340,7 +346,11 @@
         name.textContent = room.unit;
         var meta = document.createElement('small');
         meta.textContent = occupied ? 'Занято' : fmt(room.area) + ' м²';
-        shape.append(name, meta);
+        var fixture = document.createElement('span');
+        fixture.className = 'floor-fixture';
+        fixture.dataset.kind = room.type === 'Офис' ? 'desk' : room.type === 'Склад' ? 'rack' : 'workbench';
+        fixture.setAttribute('aria-hidden', 'true');
+        shape.append(name, meta, fixture);
         var row = document.createElement(tag);
         row.className = 'floor-room-row' + (occupied ? ' floor-room-row--occupied' : '');
         row.textContent = room.unit + ' · ' + fmt(room.area) + ' м²' + (occupied ? ' · Занято' : '');
@@ -442,22 +452,44 @@
       if (building || !demoOffers) item.appendChild(links);
     });
     results.appendChild(panel);
-    return { filter: filter, panel: panel, count: list.length };
+    return { filter: filter, panel: panel, count: list.length, cards: Array.from(roomList.children) };
   }
 
   var roomPanels = filters.map(buildRoomPanel);
+  var activeRoomPanel = roomPanels[0];
+  var roomMore = $('#room-more');
+  var roomMoreWrap = $('#room-more-wrap');
+  var visibleRoomCount = 6;
+  function updateRoomCardLimit() {
+    roomPanels.forEach(function (entry) {
+      entry.cards.forEach(function (card, index) { card.hidden = index >= visibleRoomCount; });
+    });
+    roomMoreWrap.hidden = roomPanels.every(function (entry) { return entry.count <= visibleRoomCount; });
+    roomMore.disabled = activeRoomPanel.count <= visibleRoomCount;
+  }
   function showRoomPanel(selected, announce) {
+    activeRoomPanel = selected;
     roomPanels.forEach(function (entry) {
       var active = entry === selected;
       entry.filter.setAttribute('aria-pressed', String(active));
       entry.panel.inert = !active;
       entry.panel.classList.toggle('is-current', active);
     });
+    updateRoomCardLimit();
     if (announce) $('#freeStatus').textContent = selected.filter.textContent + '. Вариантов в списке: ' + selected.count;
   }
 
   roomPanels.forEach(function (entry) {
     entry.filter.addEventListener('click', function () { showRoomPanel(entry, true); });
+  });
+  roomMore.addEventListener('click', function () {
+    var firstNewCard = activeRoomPanel.cards[visibleRoomCount];
+    visibleRoomCount += 6;
+    updateRoomCardLimit();
+    if (firstNewCard) {
+      firstNewCard.tabIndex = -1;
+      firstNewCard.focus();
+    }
   });
   showRoomPanel(roomPanels[0], false);
   $('.filter').hidden = false;
