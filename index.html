@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/FiraSansExtraCondensed-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -1002,16 +1002,19 @@
       </div>
       <div class="floor-viewport" id="floor-viewport" tabindex="0" role="region" aria-label="Схема помещений. Выберите помещение">
         <div class="floor-sheet" id="floor-sheet">
-          <div class="floor-units" id="floor-units" role="group" aria-label="Помещения по верхней стороне прохода"></div>
-          <div class="floor-circulation">
-            <p class="floor-passage"><span id="floor-entry" hidden>Вход</span><span>Проход</span></p>
-            <div class="floor-stairs">
-              <span class="floor-stairs__symbol" aria-hidden="true"></span>
-              <span>Лестница</span>
-              <div id="floor-stair-links" class="floor-stair-links"></div>
+          <div class="floor-axis" aria-hidden="true"><span>А</span><span>Б</span><span>В</span><span>Г</span></div>
+          <div class="floor-footprint">
+            <div class="floor-units" id="floor-units" role="group" aria-label="Помещения по верхней стороне прохода"></div>
+            <div class="floor-circulation">
+              <p class="floor-passage"><span id="floor-entry" hidden>Вход</span><span>Проход</span></p>
+              <div class="floor-stairs">
+                <span class="floor-stairs__symbol" aria-hidden="true"></span>
+                <span>Лестница</span>
+                <div id="floor-stair-links" class="floor-stair-links"></div>
+              </div>
             </div>
+            <div class="floor-units" id="floor-units-secondary" role="group" aria-label="Помещения по нижней стороне прохода" hidden></div>
           </div>
-          <div class="floor-units" id="floor-units-secondary" role="group" aria-label="Помещения по нижней стороне прохода" hidden></div>
         </div>
       </div>
       <div class="floor-drawing-foot">
@@ -1056,6 +1059,7 @@
       <a href="#chto">Помещения в аренду</a>
       <a href="#infrastruktura">Инфраструктура</a>
       <a href="#otlichie">Доступ и охрана</a>
+      <a href="development/">Инвесторам и партнёрам</a>
     </nav>
     <div class="foot__group">
       <h2>Отдел аренды</h2>
@@ -1067,6 +1071,7 @@
     <div class="foot__bottom">
       <p>© <span id="year">2026</span> НАРТ</p>
       <a id="site-privacy" href="documents/privacy/index.html">Политика конфиденциальности</a>
+      <a id="site-cookies" href="documents/cookies/">Файлы cookie</a>
       <a href="#top">Наверх</a>
     </div>
   </div>

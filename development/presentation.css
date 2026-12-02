@@ -1,0 +1,42 @@
+.development-bar, .development-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 14px var(--pad);
+  border-bottom: var(--rule);
+}
+.development-bar img { display: block; }
+.development-slide { padding: clamp(32px, 6vw, 88px) var(--pad); border-bottom: var(--rule); }
+.development h1, .development h2 { font: 800 clamp(36px, 6vw, 96px)/.95 var(--f-cond); text-wrap: balance; }
+.development-label { margin-bottom: 15px; color: var(--grey); font: 400 13px/1.5 var(--f-mono); }
+.development-lead { max-width: 39ch; margin-top: 18px; font-size: clamp(19px, 2.2vw, 30px); line-height: 1.3; }
+.development-cover { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
+.development figure { min-width: 0; margin: 0; }
+.development figure img { display: block; width: 100%; height: auto; }
+.development figcaption { margin-top: 7px; color: var(--grey); font-size: 13px; }
+.development-nav { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 15px var(--pad); border-bottom: 1px solid #bfb8ab; }
+.development-next { display: inline-flex; align-items: center; min-height: 44px; margin: 18px 12px 0 0; padding: 7px 14px; background: var(--action); color: var(--white); font-weight: 600; text-decoration: none; }
+.development-next:hover { background: var(--ink); }
+.development-facts, .development-projects { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; margin: 26px 0 0; }
+.development-facts p, .development-projects div { border-top: 1px solid var(--ink); padding-top: 12px; }
+.development-facts strong, .development-projects dt { display: block; margin-bottom: 8px; font: 800 clamp(23px,3vw,40px)/1.05 var(--f-cond); }
+.development-projects dd { margin: 0; }
+.development-images { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 30px; }
+.development-contact { background: #e4e0d7; }
+.development-contact > p:not(.development-lead) { max-width: 68ch; margin-top: 12px; }
+.development-footer { border-bottom: 0; }
+@media (max-width: 760px) {
+  .development-cover, .development-facts, .development-projects { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 480px) { .development-images { grid-template-columns: minmax(0,1fr); } }
+@media print {
+  .development-bar, .development-nav, .development-footer, .development-next, .skip { display: none; }
+  .development-slide { padding: 12mm; border: 0; break-after: page; }
+  .development-slide:last-child { break-after: auto; }
+  .development h1, .development h2 { font-size: 40pt; }
+  .development-cover { grid-template-columns: 1fr 1.3fr; }
+  .development-facts, .development-projects { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .development-images { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
